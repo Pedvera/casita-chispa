@@ -7,7 +7,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 
 ## Edificios que faltan (en orden; cada uno se sube solo)
 - [x] Banco (commit de mundo 9600 + fachada + 7 muebles + interior)
-- [ ] Gasolinera
+- [x] Gasolinera (6 muebles, fachada, interior por defecto, probado y subido)
 - [ ] Minimercado
 - [ ] Almacén
 - [ ] Centro Comercial
