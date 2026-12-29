@@ -1,25 +1,31 @@
 # Casita Chispa
 
-Guía rápida. La documentación completa (con capturas y notas técnicas) está en **[README.md](README.md)**.
+Guía rápida. La documentación completa (con capturas, notas técnicas y cómo instalar en el celular) está en **[README.md](README.md)**.
 
-## Cómo jugar
+## En la PC
 
-1. Hacé doble clic en **`Jugar Casita Chispa.bat`** (abre el juego en una ventana propia de Edge/Chrome).
-2. Si tu navegador no lo abre, hacé doble clic en **`index.html`**.
-3. No hace falta internet ni instalar nada.
+1. Hacé doble clic en **`Jugar Casita Chispa.bat`** (o en **`index.html`**).
+2. No hace falta internet ni instalar nada. Se cierra con **Alt + F4**.
 
-## Atajos
+## En el celular
 
-- **Botón de pantalla** (arriba a la derecha): pantalla completa.
-- **Botón de nota musical**: activa o silencia todo el sonido.
-- **Mayúsculas + R dos veces seguidas**: reinicia los personajes a su aspecto original.
-- **Alt + F4**: cierra la ventana del juego.
+- **Link:** https://pedvera.github.io/casita-chispa/ (se juega en horizontal).
+- **Como app:** en Chrome, menú → “Instalar app” o “Agregar a pantalla de inicio”. Después de la primera vez funciona sin conexión.
+- **APK Android:** descargalo desde https://github.com/Pedvera/casita-chispa/releases/latest
+
+## Atajos y botones
+
+- **Pantalla completa:** botón de pantalla (arriba a la derecha).
+- **Sonido:** botón de nota musical.
+- **Reiniciar personajes:** Mayúsculas + R dos veces seguidas (no borra la casa).
+- **Mi Casa:** botón **Diseñar** para agregar muebles (Muebles, Navidad, Halloween, Mascotas, Fiesta), moverlos, cambiarles el tamaño y sumar hasta 4 pisos; **Jugar** para divertirte con ellos.
 
 ## Escenas
 
-- **El Barrio**: elegí Mi Casa, Salón Mágico o Heladería; tocá un personaje para abrir el Vestidor.
-- **Salón Mágico**: cambiá pelo, color, cara, accesorios y ropa; probá el secador, la varita y ¡Listo!.
-- **Heladería**: armá el helado (envase + sabores + toppings) y apretá ¡Probar!.
-- **Mi Casa**: arrastrá personajes (se sientan en el sillón), dales galletas, cambiá la tele, prendé la radio, la lámpara, la ventana día/noche y hacé florecer la planta.
+- **El Barrio** → Mi Casa, Salón Mágico y Heladería.
+- **Vestidor** → pelo, color, caras, 12 extras (incluye gorro navideño, gorro de bruja y antifaz), 6 estilos de ropa y 6 tonos de piel.
+- **Salón Mágico** → secador, varita y ¡Listo!.
+- **Heladería** → envase + sabores + toppings y ¡Probar!.
+- **Mi Casa** → jugar y diseñar la casa.
 
 ¡Que lo disfruten!

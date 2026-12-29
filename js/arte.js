@@ -79,10 +79,10 @@
 
   const ESTILOS_PELO = ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas'];
   const NOMBRES_PELO = ['Bob', 'Coletas', 'Moño', 'Rizos', 'Corto', 'Largo', 'Chongos', 'Trenzas'];
-  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol'];
-  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol'];
-  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio'];
-  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio'];
+  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita'];
+  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol', 'Pijama', 'Superhéroe', 'Brujita'];
+  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz'];
+  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio', 'Gorro navideño', 'Gorro de bruja', 'Antifaz'];
   const CARAS = ['feliz', 'risa', 'guino', 'sorpresa', 'lengua', 'enamorado'];
   const NOMBRES_CARAS = ['Feliz', 'Risa', 'Guiño', 'Sorpresa', 'Lengua', 'Enamorada'];
 
@@ -260,7 +260,39 @@
       <path d="M103 48 L120 -14 L137 48 Z" fill="#FFC83D" stroke="#FFC83D" stroke-width="10" stroke-linejoin="round"/>
       <path d="M108 38 L132 28 M113 22 L127 15" stroke="#E0A31C" stroke-width="6" stroke-linecap="round"/>
       <circle cx="120" cy="-10" r="7" fill="#FFE08A"/>`,
+    gorroNavidad: () => `
+      <g transform="translate(120 14) rotate(-7)">
+        <path d="M-66 16 C-68 -16 -24 -64 22 -70 C46 -46 62 -14 68 16 Z" fill="#E8505B"/>
+        <path d="M-44 4 Q-38 -26 -10 -46" stroke="#FF8B7B" stroke-width="9" fill="none" stroke-linecap="round" opacity=".6"/>
+        <rect x="-82" y="6" width="158" height="32" rx="16" fill="#FFFDF8"/>
+        <circle cx="24" cy="-70" r="19" fill="#FFFDF8"/><circle cx="18" cy="-76" r="6" fill="#FFFFFF" opacity=".9"/>
+      </g>`,
+    gorroBruja: () => `
+      <g transform="translate(120 26) rotate(-5)">
+        <path d="M-64 4 C-40 -34 2 -86 44 -122 C60 -82 76 -36 92 4 Z" fill="#5B3E9E"/>
+        <path d="M-26 -10 Q4 -46 30 -78" stroke="#8A6BE0" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M-72 2 Q10 30 98 2 Q10 12 -72 2 Z" fill="#4A3190"/>
+        <ellipse cx="10" cy="4" rx="104" ry="20" fill="#5B3E9E"/>
+        <path d="M-40 -6 Q10 10 62 -8 L64 8 Q10 24 -42 10 Z" fill="#FFC83D"/>
+        <rect x="-8" y="-6" width="22" height="24" rx="5" fill="#FFF7E8" stroke="#E0A31C" stroke-width="4"/>
+        ${A_estrella_inline(30, -34, 9, '#FFE08A')}
+      </g>`,
+    antifaz: () => `
+      <g>
+        <path d="M46 130 Q68 104 120 122 Q172 104 194 130 Q186 160 152 154 Q136 150 120 138 Q104 150 88 154 Q54 160 46 130 Z" fill="#6C4CE0"/>
+        <path d="M58 124 Q80 114 100 122 M182 124 Q160 114 140 122" stroke="#9C82F0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="88" cy="134" rx="8.5" ry="11" fill="#2B2233"/><circle cx="85.4" cy="130" r="3" fill="#fff"/>
+        <ellipse cx="152" cy="134" rx="8.5" ry="11" fill="#2B2233"/><circle cx="149.4" cy="130" r="3" fill="#fff"/>
+      </g>`,
   };
+  function A_estrella_inline(cx, cy, R, fill) {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const a = ((-90 + i * 36) * Math.PI) / 180, rad = i % 2 === 0 ? R : R * 0.48;
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rad).toFixed(1) + ' ' + (cy + Math.sin(a) * rad).toFixed(1) + ' ';
+    }
+    return `<path d="${d}Z" fill="${fill}"/>`;
+  }
 
   // ---------------------------------------------------------------- caras
   function caraSVG(piel, cara) {
@@ -415,6 +447,30 @@
         <circle cx="88" cy="240" r="7" fill="#FFC83D"/><circle cx="152" cy="240" r="7" fill="#FFC83D"/>
         <rect x="100" y="258" width="40" height="30" rx="10" fill="${ropa.luz}" opacity=".65"/>
         <path d="M100 190 Q120 207 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    } else if (estiloRopa === 'pijama') {
+      cuerpo = `
+        <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L180 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="${ropa.base}"/>
+        <path d="M100 190 Q120 208 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M120 204 V314" stroke="${ropa.luz}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="120" cy="236" r="5" fill="#FFF7E8"/><circle cx="120" cy="268" r="5" fill="#FFF7E8"/><circle cx="120" cy="300" r="5" fill="#FFF7E8"/>
+        ${estrella(84, 250, 11, ropa.luz, 'opacity=".9"')}${estrella(156, 270, 9, ropa.luz, 'opacity=".9"')}${estrella(94, 292, 7, ropa.luz, 'opacity=".8"')}
+        <path d="M60 296 C90 306 150 306 180 296 L180 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="${ropa.sombra}" opacity=".4"/>`;
+    } else if (estiloRopa === 'superheroe') {
+      cuerpo = `
+        <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L180 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="${ropa.base}"/>
+        <path d="M62 284 L178 284 L180 302 L60 302 Z" fill="#FFC83D"/>
+        <rect x="108" y="279" width="24" height="28" rx="6" fill="#FFF7E8" stroke="#E0A31C" stroke-width="4"/>
+        ${estrella(120, 242, 23, ropa.luz, 'stroke="#FFF7E8" stroke-width="4" stroke-linejoin="round"')}
+        <path d="M100 190 Q120 208 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M60 296 C90 306 150 306 180 296 L180 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="${ropa.sombra}" opacity=".4"/>`;
+    } else if (estiloRopa === 'brujita') {
+      cuerpo = `
+        <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L164 254 L76 254 Z" fill="${ropa.sombra}"/>
+        <path d="M76 250 L164 250 C176 284 190 318 196 342 C198 352 188 360 176 357 C150 368 90 368 64 357 C52 360 42 352 44 342 C50 318 64 284 76 250 Z" fill="${ropa.base}"/>
+        <path d="M70 336 C98 350 142 350 170 336 L178 354 C150 366 90 366 62 354 Z" fill="${ropa.luz}" opacity=".6"/>
+        <path d="M76 252 L164 252" stroke="#FFC83D" stroke-width="7" stroke-linecap="round"/>
+        <path d="M100 190 Q120 207 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        ${estrella(120, 296, 14, '#FFE08A')}${estrella(84, 322, 9, '#FFE08A', 'opacity=".85"')}${estrella(156, 316, 9, '#FFE08A', 'opacity=".85"')}`;
     } else {
       cuerpo = `
         <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L182 300 C183 310 175 316 164 316 L76 316 C65 316 57 310 58 300 Z" fill="${ropa.base}"/>
@@ -432,8 +488,15 @@
     if (estiloRopa === 'overol') {
       s += `<path d="M98 300 L96 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/><path d="M142 300 L144 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/>`;
       s += `<path d="M96 370 L96 386 M144 370 L144 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>`;
-    } else if (estiloRopa === 'vestido') {
+    } else if (estiloRopa === 'vestido' || estiloRopa === 'brujita') {
       s += pierna(98, 96) + pierna(142, 144);
+    } else if (estiloRopa === 'pijama') {
+      s += `<path d="M98 300 L96 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/><path d="M142 300 L144 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/>`;
+      s += `<path d="M96 370 L96 386 M144 370 L144 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>`;
+      s += `<circle cx="90" cy="340" r="4.5" fill="${ropa.luz}"/><circle cx="148" cy="356" r="4.5" fill="${ropa.luz}"/><circle cx="104" cy="358" r="3.5" fill="${ropa.luz}"/>`;
+    } else if (estiloRopa === 'superheroe') {
+      s += `<path d="M98 310 L96 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/><path d="M142 310 L144 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/>`;
+      s += `<path d="M96 358 L96 372 M144 358 L144 372" stroke="${ropa.luz}" stroke-width="32" stroke-linecap="round"/>`;
     } else {
       s += pierna(98, 96) + pierna(142, 144);
       s += `<path d="M74 300 L162 300 C168 300 170 304 170 310 L168 326 C168 334 160 338 152 338 L126 338 C122 338 120 334 120 330 L118 326 L116 330 C116 334 114 338 110 338 L84 338 C76 338 68 334 68 326 L66 310 C66 304 68 300 74 300 Z" fill="${ropa.sombra}"/>`;
@@ -444,8 +507,11 @@
   function cuerpoDePie(piel, pelo, ropa, cfg, pose, cara) {
     const estiloRopa = cfg.estiloRopa || 'camiseta';
     const estiloPelo = ESTILOS_PELO[cfg.pelo] || 'bob';
+    const capaExtra = (estiloRopa === 'superheroe' || estiloRopa === 'brujita')
+      ? `<g class="capa-extra"><path d="M80 196 C34 228 8 304 16 380 C56 390 98 358 110 296 Z" fill="${ropa.sombra}"/><path d="M160 196 C206 228 232 304 224 380 C184 390 142 358 130 296 Z" fill="${ropa.sombra}"/></g>` : '';
     return `
       <g class="pelo-atras">${peloAtras(cfg)}</g>
+      ${capaExtra}
       <g class="piernas">${piernas(pose, piel, ropa, estiloRopa)}${zapato(92, -1, ropa.base)}${zapato(148, 1, ropa.base)}</g>
       ${torso(piel, ropa, estiloRopa)}
       <g class="brazos">${brazos(pose, piel, ropa, estiloRopa)}</g>
@@ -576,6 +642,19 @@
     foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.3-2h5.4L16 6"/>',
     lapiz: '<path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8Z"/><path d="M14.6 6.4l3 3"/>',
     altavoz: '<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5Z"/><path d="M16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a7.8 7.8 0 0 1 0 11"/>',
+    copiar: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/>',
+    voltear: '<path d="M12 3v18" stroke-dasharray="3 3"/><path d="M9 7 4 12l5 5ZM15 7l5 5-5 5Z"/>',
+    mas: '<path d="M12 5v14M5 12h14"/>',
+    menos: '<path d="M5 12h14"/>',
+    pincel: '<rect x="3.5" y="4" width="13" height="7" rx="2.5"/><path d="M16.5 6.5H20V11h-7.5v3"/><rect x="10.5" y="14" width="4" height="7" rx="2"/>',
+    sol: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',
+    luna: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8.2 8.2 0 1 0 10 10Z"/>',
+    play: '<path d="M7 4.5v15l12-7.5Z"/>',
+    regalo: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3.5 6.5h17V10h-17ZM12 6.5v13.5M12 6.5C10 2 5.5 3 6.4 5.5 7 7 10 6.5 12 6.5Zm0 0c2-4.5 6.5-3.5 5.6-1C17 7 14 6.5 12 6.5Z"/>',
+    fiesta: '<path d="M4.5 19.5l4.5-11 6.5 6.5Z"/><path d="M13 4.5c1.8 0 3 1.2 3 3M16.5 2.5c2.6 0 4.8 2 5 4.8M14.5 9.5l1.5-1.5M17.5 11.5l2-2"/>',
+    nota2: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="16.5" cy="16" r="2.8"/>',
+    camara2: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z"/><circle cx="12" cy="13.3" r="3.4"/>',
+    piso: '<path d="M4 20V8l8-5 8 5v12"/><path d="M4 12h16M4 16h16M9 3.6V20M15 3.6V20"/>',
   };
   function icono(nombre, tam = 28, color = 'currentColor', extra = '') {
     return `<svg class="icono" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONOS[nombre] || ''}</svg>`;

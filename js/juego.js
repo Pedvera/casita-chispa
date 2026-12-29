@@ -9,8 +9,14 @@
   // ================================================================ estado
   const CLAVE = 'casita-chispa-v1';
   function crewPorDefecto() { return JSON.parse(JSON.stringify(A.CREW_INICIAL)); }
+  function casaPorDefecto() {
+    if (CC.Muebles && CC.Muebles.casaDefecto) return CC.Muebles.casaDefecto();
+    if (CC.casaDefecto) return CC.casaDefecto();
+    return null;
+  }
+  CC.casaPorDefecto = casaPorDefecto;
   function cargarEstado() {
-    const base = { version: 1, sonido: true, crew: crewPorDefecto() };
+    const base = { version: 1, sonido: true, crew: crewPorDefecto(), casa: casaPorDefecto() };
     try {
       const crudo = localStorage.getItem(CLAVE);
       if (!crudo) return base;
@@ -29,7 +35,10 @@
           cara: A.CARAS.includes(c.cara) ? c.cara : d.cara,
         };
       });
-      return { version: 1, sonido: g.sonido !== false, crew };
+      let casa = base.casa;
+      if (CC.Muebles && CC.Muebles.normalizarCasa) casa = CC.Muebles.normalizarCasa(g.casa);
+      else if (CC.normalizarCasa) casa = CC.normalizarCasa(g.casa);
+      return { version: 1, sonido: g.sonido !== false, crew, casa };
     } catch (e) { return base; }
   }
   CC.estado = cargarEstado();
@@ -361,6 +370,9 @@
     camiseta: (c) => `<path d="M-24 -24 L-12 -34 Q0 -22 12 -34 L24 -24 L16 -8 L10 -12 L12 30 L-12 30 L-10 -12 L-16 -8 Z" fill="${c.base}"/>${A.estrella(0, 10, 8, '#FFF7E8')}`,
     vestido: (c) => `<path d="M-11 -34 L0 -24 L11 -34 L23 -24 L15 -8 L28 32 L-28 32 L-15 -8 L-23 -24 Z" fill="${c.base}"/>${A.corazon(0, 14, 7, '#FFF7E8')}`,
     overol: (c) => `<path d="M-24 -24 L-12 -34 Q0 -22 12 -34 L24 -24 L16 -8 L10 -12 L12 8 L-12 8 L-10 -12 L-16 -8 Z" fill="${c.luz}"/><path d="M-12 -12 L12 -12 L14 30 L-14 30 Z" fill="${c.base}"/><circle cx="-7" cy="-6" r="3" fill="#FFC83D"/><circle cx="7" cy="-6" r="3" fill="#FFC83D"/>`,
+    pijama: (c) => `<path d="M-24 -24 L-12 -34 Q0 -22 12 -34 L24 -24 L16 -8 L10 -12 L12 30 L-12 30 L-10 -12 L-16 -8 Z" fill="${c.base}"/><path d="M0 -20 V30" stroke="${c.luz}" stroke-width="4"/><circle cx="0" cy="-6" r="2.6" fill="#FFF7E8"/><circle cx="0" cy="8" r="2.6" fill="#FFF7E8"/><circle cx="0" cy="22" r="2.6" fill="#FFF7E8"/>${A.estrella(-12, 12, 5, c.luz)}`,
+    superheroe: (c) => `<path d="M-26 -22 C-38 0 -38 20 -34 32 L-18 26 L-12 -6 Z" fill="${c.sombra}"/><path d="M26 -22 C38 0 38 20 34 32 L18 26 L12 -6 Z" fill="${c.sombra}"/><path d="M-24 -24 L-12 -34 Q0 -22 12 -34 L24 -24 L16 -8 L10 -12 L12 30 L-12 30 L-10 -12 L-16 -8 Z" fill="${c.base}"/><rect x="-14" y="12" width="28" height="9" rx="3" fill="#FFC83D"/>${A.estrella(0, -2, 10, c.luz)}`,
+    brujita: (c) => `<path d="M-11 -34 L0 -24 L11 -34 L23 -24 L15 -8 L28 32 L-28 32 L-15 -8 L-23 -24 Z" fill="${c.base}"/>${A.corazon(0, -22, 7, c.sombra)}${A.estrella(0, 12, 9, '#FFE08A')}`,
   };
 
   function renderEditor(grupo, op, estadoEd) {
@@ -417,30 +429,30 @@
           <g class="btn-cuerpo"><circle r="${r}" fill="${sel ? '#FFD45C' : '#FFE9C9'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="6"/>${mini}</g></g>`;
       });
     } else if (tab === 'extras') {
-      const n = A.EXTRAS.length, esp = 108, r = 42;
+      const n = A.EXTRAS.length, esp = 96, r = 37;
       const inicio = 800 - ((n - 1) * esp) / 2;
       A.EXTRAS.forEach((e, i) => {
         const sel = (cfg.extra || 'ninguno') === e;
-        const mini = A.mini(Object.assign({}, cabezaBase, { extra: e, cara: 'feliz' }), { x: -39, y: -43, ancho: 78, alto: 84 });
+        const mini = A.mini(Object.assign({}, cabezaBase, { extra: e, cara: 'feliz' }), { x: -36, y: -41, ancho: 72, alto: 80 });
         s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="extra" data-val="${i}" role="button" tabindex="0" aria-label="Extra ${A.NOMBRES_EXTRAS[i]}" transform="translate(${inicio + i * esp} ${cy})">
           <g class="btn-cuerpo"><circle r="${r}" fill="${sel ? '#FFD45C' : '#FFE9C9'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="6"/>${mini}</g></g>`;
       });
     } else if (tab === 'ropa') {
-      const r = 41, esp = 92;
-      const inicio = 800 - (10 * esp) / 2;
+      const r = 34, esp = 75;
+      const s0 = 800 - 6.7 * esp;
+      const c = A.ROPAS[cfg.ropa];
       A.ESTILOS_ROPA.forEach((e, i) => {
         const sel = cfg.estiloRopa === e;
-        const c = A.ROPAS[cfg.ropa];
-        s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="estiloRopa" data-val="${i}" role="button" tabindex="0" aria-label="Ropa ${A.NOMBRES_ROPA[i]}" transform="translate(${inicio + i * esp} ${cy})">
-          <g class="btn-cuerpo"><circle r="${r}" fill="${sel ? '#FFD45C' : '#FFE9C9'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="6"/>${ICONO_ROPA[e](c)}</g></g>`;
+        s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="estiloRopa" data-val="${i}" role="button" tabindex="0" aria-label="Ropa ${A.NOMBRES_ROPA[i]}" transform="translate(${(s0 + i * esp).toFixed(1)} ${cy})">
+          <g class="btn-cuerpo"><circle r="${r}" fill="${sel ? '#FFD45C' : '#FFE9C9'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="6"/><g transform="scale(.84)">${ICONO_ROPA[e](c)}</g></g></g>`;
       });
-      const xDiv = inicio + 2 * esp + esp / 2;
-      s += `<rect x="${xDiv - 3}" y="${cy - 34}" width="6" height="68" rx="3" fill="#E8D6B8"/>`;
-      A.ROPAS.forEach((c, i) => {
+      const xDiv = s0 + 5.5 * esp + 4;
+      s += `<rect x="${xDiv - 3}" y="${cy - 30}" width="6" height="60" rx="3" fill="#E8D6B8"/>`;
+      A.ROPAS.forEach((rc, i) => {
         const sel = cfg.ropa === i;
-        s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="ropa" data-val="${i}" role="button" tabindex="0" aria-label="Color de ropa ${c.nombre}" transform="translate(${inicio + (i + 4) * esp - 4} ${cy})">
+        s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="ropa" data-val="${i}" role="button" tabindex="0" aria-label="Color de ropa ${rc.nombre}" transform="translate(${(s0 + (i + 6.9) * esp).toFixed(1)} ${cy})">
           <g class="btn-cuerpo"><circle r="${r}" fill="${sel ? '#FFD45C' : '#FFE9C9'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="6"/>
-            <circle r="30" fill="${c.base}"/><path d="M-16 -11 Q-9 -21 4 -22" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+            <circle r="24" fill="${rc.base}"/><path d="M-13 -9 Q-7 -17 3 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
           </g></g>`;
       });
     } else if (tab === 'piel') {

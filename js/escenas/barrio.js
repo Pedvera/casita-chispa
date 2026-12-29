@@ -221,7 +221,7 @@
       <ellipse cx="800" cy="592" rx="182" ry="28" fill="#FFD45C"/>
       <ellipse cx="800" cy="588" rx="144" ry="18" fill="#FFE08A" opacity=".7"/>
       <g id="vestidor-preview"></g>
-      <g class="pill" transform="translate(800 66)">
+      <g class="pill" transform="translate(248 68)">
         <rect x="-108" y="4" width="216" height="56" rx="28" fill="#E0CBA7"/>
         <rect x="-108" y="-2" width="216" height="56" rx="28" fill="#FFFDF8"/>
         ${A.iconoSVG('lapiz', -82, 10, 28, C.tinta)}

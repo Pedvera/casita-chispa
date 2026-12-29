@@ -2,9 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="description" content="Casita Chispa: un mundo de juegos para crear, vestir, cocinar y jugar sin conexión.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Casita Chispa: un mundo de juegos para crear, vestir, cocinar, armar tu casa y jugar sin conexión.">
+  <meta name="theme-color" content="#FF6B57">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Casita Chispa">
   <title>Casita Chispa · Un barrio para imaginar</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFF4E0'/%3E%3Cpath d='M10 32 32 12l22 20' fill='none' stroke='%23FF6B57' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 30v22h30V30' fill='%23FFC83D' stroke='%23FF6B57' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='41' r='4.5' fill='%232E2545'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/fredoka.css">
   <link rel="stylesheet" href="css/estilo.css">
@@ -23,6 +30,12 @@
     <div class="cargando-sub">Preparando el barrio…</div>
   </div>
 
+  <div id="rotar" aria-hidden="true">
+    <div class="telefono"></div>
+    <strong>Girá el celular para jugar</strong>
+    <span>Casita Chispa se juega con el teléfono acostado (horizontal).</span>
+  </div>
+
   <noscript>
     <div style="position:fixed;inset:0;display:grid;place-items:center;background:#FFF4E0;color:#2E2545;font-family:sans-serif;font-size:22px;text-align:center;padding:24px">
       Casita Chispa necesita JavaScript activado para funcionar.
@@ -30,11 +43,19 @@
   </noscript>
 
   <script src="js/arte.js"></script>
+  <script src="js/muebles.js"></script>
   <script src="js/sonido.js"></script>
   <script src="js/juego.js"></script>
   <script src="js/escenas/barrio.js"></script>
   <script src="js/escenas/salon.js"></script>
   <script src="js/escenas/heladeria.js"></script>
   <script src="js/escenas/casa.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

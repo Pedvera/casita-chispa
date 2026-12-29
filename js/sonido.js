@@ -130,6 +130,24 @@
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
       src.stop(ctx.currentTime + 0.16);
     },
+    // ---- mascotas, fiesta y música ----
+    ladrido() {
+      for (let i = 0; i < 2; i++) {
+        tono(330, 0.09, { tipo: 'triangle', vol: 0.28, freqFin: 190, delay: i * 0.17 });
+        tono(660, 0.05, { tipo: 'sawtooth', vol: 0.05, freqFin: 420, delay: i * 0.17 });
+        ruido(0.05, { vol: 0.07, tipo: 'bandpass', freq: 900, delay: i * 0.17 });
+      }
+    },
+    burbujas() { for (let i = 0; i < 6; i++) tono(260 + Math.random() * 180, 0.12, { tipo: 'sine', vol: 0.14, freqFin: 520 + Math.random() * 320, delay: i * 0.09 }); },
+    buu() { tono(300, 0.55, { tipo: 'sine', vol: 0.22, freqFin: 170 }); tono(340, 0.5, { tipo: 'sine', vol: 0.1, freqFin: 200, delay: 0.05 }); },
+    jojojo() { for (let i = 0; i < 3; i++) { tono(190 - i * 12, 0.13, { tipo: 'triangle', vol: 0.28, freqFin: 150 - i * 8, delay: i * 0.15 }); tono(380, 0.08, { tipo: 'sine', vol: 0.1, freqFin: 300, delay: i * 0.15 }); } },
+    grunido() { tono(120, 0.3, { tipo: 'sawtooth', vol: 0.13, freqFin: 85 }); ruido(0.25, { vol: 0.06, tipo: 'lowpass', freq: 320 }); },
+    nota(f, dur = 0.28, vol = 0.2) { tono(f, dur, { tipo: 'triangle', vol }); tono(f * 2, dur * 0.5, { tipo: 'sine', vol: vol * 0.35 }); tono(f * 3, dur * 0.25, { tipo: 'sine', vol: vol * 0.12 }); },
+    tambor() { tono(110, 0.16, { tipo: 'sine', vol: 0.4, freqFin: 55 }); ruido(0.09, { vol: 0.12, tipo: 'lowpass', freq: 900 }); },
+    maraca() { ruido(0.07, { vol: 0.2, tipo: 'highpass', freq: 5200 }); ruido(0.06, { vol: 0.16, tipo: 'highpass', freq: 6500, delay: 0.08 }); },
+    trompeta(f, dur = 0.3, vol = 0.15) { tono(f, dur, { tipo: 'sawtooth', vol, ataque: 0.03 }); tono(f, dur, { tipo: 'square', vol: vol * 0.32, ataque: 0.03 }); },
+    microfono() { [392, 523, 440, 587, 523].forEach((f, i) => tono(f, 0.2, { tipo: 'triangle', vol: 0.2, freqFin: i % 2 ? f * 0.94 : f * 1.05, delay: i * 0.14 })); },
+    aplausos() { for (let i = 0; i < 7; i++) ruido(0.05, { vol: 0.1, tipo: 'bandpass', freq: 1400 + Math.random() * 800, q: 1, delay: i * 0.055 + Math.random() * 0.02 }); },
   };
 
   // ------------------------------------------------------------ música

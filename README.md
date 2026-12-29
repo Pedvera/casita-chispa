@@ -1,10 +1,11 @@
 # Casita Chispa
 
-Un mundo de juegos para niños y niñas de 3 a 8 años, inspirado en el estilo de los juegos de Toca Boca: ilustración plana, colorida, personajes grandes y expresivos, sin texto obligatorio, sin puntajes, sin relojes y sin final.
+Un mundo de juegos para niños y niñas de 3 a 8 años, inspirado en el estilo de los juegos de Toca Boca: ilustración plana y colorida, personajes grandes y expresivos, sin texto obligatorio, sin puntajes, sin relojes y sin final.
 
 Todo el arte es original, dibujado con SVG y animado con código. No se usó ningún recurso, sprite ni personaje de Toca Boca.
 
-Funciona **100 % sin conexión** en una PC con Windows y un navegador moderno (Edge o Chrome). No envía datos a ningún lado.
+- **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Casita Chispa.bat` (Windows + Edge/Chrome).
+- **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión; también hay un **APK para Android** en [Releases](https://github.com/Pedvera/casita-chispa/releases/latest).
 
 ![El Barrio](capturas/01-barrio.png)
 
@@ -12,95 +13,88 @@ Funciona **100 % sin conexión** en una PC con Windows y un navegador moderno (E
 |---|---|
 | ![Vestidor](capturas/02-vestidor.png) | ![Salón Mágico](capturas/04-salon-listo.png) |
 | ![Heladería](capturas/06-heladeria-probar.png) | ![Mi Casa](capturas/07-casa.png) |
+| ![Constructor de la casa](capturas/10-casa-diseno.png) | ![Piso de Navidad](capturas/11-casa-navidad.png) |
 
 ---
 
 ## Cómo jugar
 
-- **Doble clic en `Jugar Casita Chispa.bat`**: abre el juego en una ventana sin pestañas ni barra de direcciones (modo app de Edge/Chrome). Si querés salir, `Alt + F4` o `Esc`/`F11` según el navegador.
+### En la PC
+
+- **Doble clic en `Jugar Casita Chispa.bat`**: abre el juego en una ventana sin pestañas (modo app de Edge/Chrome). Se cierra con `Alt + F4`.
 - También podés abrir directamente `index.html` con doble clic.
-- El botón redondo con el dibujo de pantalla (arriba a la derecha) pone pantalla completa.
-- El botón con la nota musical activa o silencia todo el sonido (efectos y música).
+- Arriba a la derecha: botón de **pantalla completa** y botón de **sonido** (activa o silencia todo).
+- En el celular o tablet, el juego pide girar el teléfono (se juega en horizontal).
+
+### En el celular
+
+1. Abrí **https://pedvera.github.io/casita-chispa/** en Chrome (Android) o Safari (iPhone).
+2. Para tenerlo como app: menú de Chrome → **“Instalar app” / “Agregar a pantalla de inicio”**; en iPhone: Compartir → **“Agregar a inicio”**.
+3. La primera vez necesita internet; después queda guardado en el celular y se abre sin conexión, a pantalla completa y en horizontal.
+4. **APK Android:** descargá `CasitaChispa.apk` desde [Releases](https://github.com/Pedvera/casita-chispa/releases/latest), abrilo en el celular y aceptá instalar de “origen desconocido”. El APK ya trae el juego adentro: no usa internet ni pide permisos.
 
 ### El Barrio (pantalla principal)
 
 - Tres lugares para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**.
-- Los cuatro personajes de la parte inferior son la "familia" del juego. Tocá cualquiera (o el lápiz) para abrir el **Vestidor**.
+- Los cuatro personajes de abajo son la “familia”. Tocá cualquiera (o el lápiz) para abrir el **Vestidor**.
 - El gatito también responde si lo tocás.
 
-### Vestidor
+### Vestidor (y Salón Mágico)
 
-- Elegí **Pelo** (8 peinados), **Color** (8 colores), **Caras** (6 expresiones), **Extras** (corona, lazo, flor, gafas, gafas de corazón, orejas de gato, estrellas, unicornio), **Ropa** (camiseta, vestido u overol y 8 colores) y **Piel** (6 tonos).
-- El botón violeta del dado hace un cambio al azar.
-- Los cambios se guardan solos: tus personajes quedan así en todas las escenas, incluso después de cerrar el juego.
+- **Pelo** (8 peinados), **Color** (8 colores), **Caras** (6 expresiones).
+- **Extras** (12): corona, lazo, flor, gafas, gafas de corazón, orejas de gato, estrellas, unicornio, **gorro navideño, gorro de bruja y antifaz**.
+- **Ropa**: 6 estilos (**camiseta, vestido, overol, pijama, superhéroe y brujita**) y 8 colores.
+- **Piel**: 6 tonos.
+- El dado violeta hace un cambio al azar. Todo se guarda solo y se mantiene en todas las escenas.
 
 ### Salón Mágico
 
-- Elegí a quién peinar tocando los avatares de arriba.
-- Cambiá peinado, color, cara, accesorio y ropa con la bandeja de abajo.
-- **Varita** (botón violeta): cambio sorpresa completo.
-- **Secador** (botón turquesa): activalo y mantené apretado el mouse sobre el personaje para soplarle el pelo (hace viento, suena el secador y salen chispas).
-- **¡Listo!** (botón verde): flash de cámara, confeti, cumplido y salto.
+- Elegí a quién peinar arriba a la izquierda y cambiá todo en vivo.
+- **Varita** (violeta): cambio sorpresa. **Secador** (turquesa): activalo y mantené apretado sobre el personaje. **¡Listo!** (verde): flash, confeti y cumplido.
 
 ### Heladería
 
-- Elegí el cliente arriba a la izquierda.
-- Armá el helado: **Envase** (cono, vaso o copa), **Sabores** (fresa, chocolate, vainilla, menta, mango, arándano; hasta 4 bolas) y **Toppings** (chispas, salsa de chocolate, salsa de fresa, nube de crema, cereza, galleta, sombrillita y estrellitas). Los botones de topping se activan y desactivan; el de basura empieza de nuevo.
-- **¡Probar!**: el helado vuela hasta el cliente, que lo sostiene, lo prueba y reacciona (con 4 bolas la fiesta es más grande).
-- El timbre dorado del mostrador también suena.
+- Elegí cliente, **envase** (cono, vaso o copa), hasta 4 **bolas** entre 6 sabores y 8 **toppings**; apretá **¡Probar!** y el cliente recibe y prueba su helado. El timbre dorado suena.
 
-### Mi Casa
+### Mi Casa: jugar y diseñar
 
-Es la escena de juego libre:
+La casa ahora se puede **armar y cambiar**:
 
-- **Personajes**: arrastralos por la sala. Si los soltás sobre el sillón, se sientan (y si tocás a alguien sentado, se baja saltando). Tocá un personaje sin arrastrarlo para que salte y se ría. Los avatares de arriba agregan o sacan personajes de la sala.
-- **Galletas**: arrastrá una galleta de la mesa a un personaje para darle de comer. Cuando se terminan, aparecen más.
-- **Tele**: clic para cambiar de canal (gatito con pelota, cohete, baile... y apagada).
-- **Radio**: prende música festiva; los personajes bailan y salen notas musicales.
-- **Ventana**: cambia entre día y noche.
-- **Lámpara**: prende y apaga la luz (de noche se nota más).
-- **Planta**: tocá la maceta para que florezca.
-- **Gatito**: se deja mimar.
+- Botón **Diseñar** (arriba al centro) entra al modo constructor; **Jugar** vuelve al modo de juego. Todo se guarda automáticamente.
+- **Catálogo de muebles** (bandeja de abajo) con 5 paquetes y 44 objetos:
+  - **Muebles:** sillón, cama, mesa de galletas, mesa ratona, silla, sillón chico, tele con mueble, heladera, cocina, lámpara, planta con flores, radio, estante, alfombra y ventana.
+  - **Navidad:** árbol, chimenea, Papá Noel, muñeco de nieve, regalos, trineo, corona navideña y guirnalda de luces.
+  - **Halloween:** calabaza, fantasma, lápida, escoba mágica, gato negro, telaraña, caldero y monstruo.
+  - **Mascotas:** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero.
+  - **Fiesta:** torta, globos, piñata, banderines y parlante.
+- Tocá un objeto del catálogo y aparece en la casa. En modo Diseñar, tocá cualquier mueble para **moverlo** (arrastrando) y usar la barra que aparece arriba: **duplicar, dar vuelta, agrandar, achicar y borrar**.
+- **Varios pisos:** con el botón **+** (derecha) agregás pisos (hasta 4) y con los botones **1, 2, 3, 4** cambiás de piso. El tacho rojo quita el piso actual si está vacío. Cada piso tiene su propio fondo (5 opciones: Crema, Menta, Rosa, Lila y Cielo) y sus propios muebles y personajes.
+- En modo **Jugar**: arrastrá personajes (se sientan en sillones, sillas y camas; tocá a alguien sentado para que se baje), traé o sacá personajes con los avatares de arriba, y tocá los muebles para que pasen cosas: la tele cambia de canal, la radio o el parlante ponen música y todos bailan, la lámpara y la chimenea se prenden, la planta florece, el árbol y las guirnaldas se iluminan, la calabaza brilla, el fantasma dice “¡Buu!”, Papá Noel saluda, la mesa de galletas da de comer, la torta y la piñata tiran confeti, las mascotas hacen su sonido… y más.
+- El botón de **luna/sol** cambia entre día y noche (de noche se lucen las luces).
 
 ### Para reiniciar los personajes
 
-Si querés volver a los cuatro personajes originales: mantené **Mayúsculas** y apretá **R** dos veces seguidas (en menos de 1,6 segundos). Se reinician los peinados, colores y accesorios guardados.
+Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro personajes originales (la casa armada no se toca).
 
 ---
 
 ## Para adultos: notas técnicas
 
-- **Sin conexión**: no hay `fetch`, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (licencia SIL Open Font License) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan en vivo con WebAudio; el arte es SVG generado por código.
-- **Privacidad**: no hay analíticas, cuentas, anuncios ni red. Lo único que se guarda es el aspecto de los cuatro personajes y el estado de silencio, en `localStorage` del navegador (clave `casita-chispa-v1`).
+- **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
+- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio y la casa armada (pisos, muebles y personajes). El APK de Android no declara ningún permiso.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.1`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
 - **Archivos**:
-  - `index.html` — estructura de la página.
-  - `css/estilo.css` — estilos, animaciones y foco accesible; `css/fredoka.css` — fuente incrustada.
-  - `js/arte.js` — paletas y todo el dibujo de personajes, gatito, plantas, iconos.
-  - `js/sonido.js` — efectos y tres melodías sintetizadas.
-  - `js/juego.js` — estado, guardado, transiciones, editor de personaje reutilizable, confeti/burbujas y controles.
-  - `js/escenas/barrio.js`, `salon.js`, `heladeria.js`, `casa.js` — cada lugar con su arte y sus interacciones.
-  - `Jugar Casita Chispa.bat` — lanzador para Windows.
-  - `capturas/` — capturas de referencia de cada pantalla.
-- **Cómo modificar cosas**:
-  - Colores, peinados, ropa y accesorios: en `js/arte.js` (`COLORES`, `PELOS`, `ROPAS`, `PELO_ATRAS`, `PELO_FRENTE`, `EXTRAS_SVG`, `CREW_INICIAL`).
-  - Frases de los clientes y del salón: buscar `Fx.burbuja` en `js/escenas/`.
-  - Sabores y toppings: en `js/escenas/heladeria.js` (`SABORES`, `ORDEN_SABORES`, `TOPPINGS`).
-  - Música: patrones en `js/sonido.js` (`TEMAS`).
-- **Rendimiento**: pensado para pantallas 16:9 (se ve perfecto en 1280×720, 1920×1080 y 2560×1440). En relaciones de aspecto distintas (4:3, portátiles viejas, etc.) el escenario se escala y aparecen barras del color de fondo. En 1024×768 y 844×390 se probó que sigue siendo jugable y los clics responden bien.
-- **Accesibilidad**: botones con `role="button"`, etiquetas en español, foco visible, activación con `Enter`/`Espacio` y soporte de `prefers-reduced-motion` (desactiva animaciones infinitas y transiciones).
-- **Compatibilidad**: probado con Microsoft Edge 159 (Chromium) en Windows. Debería funcionar igual en Chrome y en versiones recientes de Edge/Firefox.
-- **Probar sin navegador visible (opcional)**: se puede servir con cualquier servidor estático, por ejemplo `python -m http.server 8080` dentro de la carpeta y abrir `http://localhost:8080/`.
+  - `index.html`, `css/estilo.css`, `css/fredoka.css`
+  - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 44 objetos y estado de la casa), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos)
+  - `js/escenas/barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
+  - `sw.js`, `manifest.webmanifest`, `iconos/`, `capturas/`
+  - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
+- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
+- **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
 
 ## Sobre el arte y los sprites
 
-Los personajes y escenarios se dibujaron como vectores SVG hechos a mano en código, con una paleta propia y formas redondeadas al estilo "Toca": cabeza grande, ojos y boca simples, colores planos, sombras suaves y cero texto obligatorio. Se eligió este camino en lugar de sprites descargados o generados por IA porque:
-
-1. Se ven nítidos en cualquier tamaño de pantalla y pesan muy poco.
-2. Permiten cambiar peinados, colores, ropa y expresiones en tiempo real (algo imposible con una imagen plana).
-3. No dependen de licencias de terceros ni de conexión a internet.
-4. Mantienen un estilo coherente en todas las pantallas.
-
-Si en el futuro querés sumar ilustraciones generadas o de bancos gratuitos, se puede usar `free_image.py` (Pollinations, sin clave) o bancos como Kenney, OpenGameArt o itch.io, revisando siempre la licencia y manteniendo el mismo tratamiento plano para que no se rompa la estética. Los recursos de Toca Boca son propiedad de Toca Boca AB y no se usaron.
+Los personajes, muebles y escenarios son vectores SVG hechos a mano en código, con una paleta propia y formas redondeadas al estilo “Toca”: cabeza grande, ojos y boca simples, colores planos y sombras suaves. Se eligió este camino en lugar de sprites descargados o generados por IA porque se ven nítidos en cualquier pantalla, permiten cambiar peinados, ropa y muebles en tiempo real, no dependen de licencias de terceros ni de internet y mantienen un estilo coherente. Los recursos de Toca Boca son propiedad de Toca Boca AB y no se usaron.
 
 ## Créditos
 
