@@ -672,6 +672,8 @@
     lluvia: '<path d="M7 15a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 17.2 7.5 3.8 3.8 0 0 1 17 15Z"/><path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',
     nieve: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
     equis: '<path d="M6 6l12 12M18 6 6 18"/>',
+    libro: '<path d="M4 5.5c3-1.2 5.5-1.2 8 .8 2.5-2 5-2 8-.8V19c-3-1.2-5.5-1.2-8 .8-2.5-2-5-2-8-.8Z"/><path d="M12 6.3v13.5"/>',
+    escudo: '<path d="M12 3 19 6v5.5c0 4.4-3 7.6-7 9.5-4-1.9-7-5.1-7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>',
   };
   function icono(nombre, tam = 28, color = 'currentColor', extra = '') {
     return `<svg class="icono" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONOS[nombre] || ''}</svg>`;

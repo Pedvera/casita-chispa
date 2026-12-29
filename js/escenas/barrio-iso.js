@@ -118,8 +118,28 @@
         <circle cx="40" cy="-76" r="11" fill="#74C365"/><rect x="58" y="-86" width="22" height="20" rx="5" fill="#FF8FB8"/><circle cx="98" cy="-76" r="11" fill="#FF9F43"/>`,
     });
   }
+  function isoBiblioteca() {
+    return edif({
+      bx: 4040, by: 774, A: 160, B: 150, H: 178, cL: '#FFF3E6', cR: '#F0DCC6', cT: '#8A6BE0', icono: 'libro', nombre: 'Biblioteca', escena: 'casa', edificio: 'biblioteca', aria: 'Entrar a la Biblioteca',
+      izq: (a, h) => `<rect x="16" y="${-h + 42}" width="50" height="70" rx="16" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M16 ${-h + 76} H66" stroke="#FFF7E8" stroke-width="5"/><rect x="24" y="${-h + 86}" width="9" height="20" rx="2" fill="#FF6B57"/><rect x="36" y="${-h + 82}" width="9" height="24" rx="2" fill="#FFC83D"/><rect x="48" y="${-h + 86}" width="9" height="20" rx="2" fill="#2EC4B6"/>
+        <rect x="92" y="-98" width="50" height="98" rx="16" fill="#8A6BE0"/><path d="M104 -54 L117 -62 L130 -54 L130 -36 L117 -44 L104 -36 Z" fill="#FFF7E8"/><circle cx="132" cy="-26" r="4" fill="#FFC83D"/>`,
+      der: (b, h) => `<rect x="20" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M20 ${-h + 84} H66 M82 ${-h + 84} H128" stroke="#FFF7E8" stroke-width="5"/>
+        <rect x="28" y="${-h + 92}" width="10" height="22" rx="2" fill="#FF8FB8"/><rect x="44" y="${-h + 88}" width="10" height="26" rx="2" fill="#5AB8F0"/><rect x="92" y="${-h + 94}" width="10" height="20" rx="2" fill="#74C365"/><rect x="108" y="${-h + 88}" width="10" height="26" rx="2" fill="#FF9F43"/>`,
+    });
+  }
+  function isoPolicia() {
+    return edif({
+      bx: 4600, by: 780, A: 160, B: 146, H: 170, cL: '#E3F1FB', cR: '#CBE3F4', cT: '#4A78C8', icono: 'escudo', nombre: 'Comisaría', escena: 'casa', edificio: 'policia', aria: 'Entrar a la Comisaría',
+      izq: (a, h) => `<rect x="16" y="${-h + 42}" width="48" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M40 ${-h + 44} V${-h + 88} M18 ${-h + 66} H62" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="94" y="-98" width="50" height="98" rx="16" fill="#4A78C8"/><rect x="102" y="-80" width="34" height="30" rx="8" fill="#CFF1F3"/>${A.estrella(119, -30, 9, '#FFC83D')}`,
+      der: (b, h) => `<rect x="20" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M43 ${-h + 46} V${-h + 90} M22 ${-h + 68} H64" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="82" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M105 ${-h + 46} V${-h + 90} M84 ${-h + 68} H126" stroke="#FFF7E8" stroke-width="4"/>
+        ${toldas(18, -30, 110, 18, 5, '#4A78C8', '#FFF7E8')}`,
+    });
+  }
   function fuenteIso() {
-    const x = 3660, y = 796;
+    const x = 4880, y = 796;
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
       <ellipse cx="0" cy="-8" rx="124" ry="40" fill="#C9D0E0"/><ellipse cx="0" cy="-14" rx="116" ry="36" fill="#FFF7E8"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="#5AB8F0"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
       <rect x="-12" y="-84" width="24" height="66" rx="9" fill="#FFF7E8"/><ellipse cx="0" cy="-86" rx="52" ry="16" fill="#FFF7E8"/><ellipse cx="0" cy="-88" rx="42" ry="10" fill="#5AB8F0"/>
@@ -128,26 +148,26 @@
   }
 
   function html() {
-    const L = 4096;
+    const L = 5120;
     // baldosas rombales (patrón periódico cada 128 px → sin costura al dar la vuelta)
     let losas = '';
     for (let r = 0; r < 7; r++) {
       const cy = 652 + r * 36;
-      for (let c = -1; c < 34; c++) {
+      for (let c = -1; c < 43; c++) {
         const cx = c * 128 + (r % 2 ? 64 : 0);
         const relleno = (r + c) % 3 === 0 ? 'fill="#93DA88" opacity=".45"' : 'fill="none"';
         losas += `<path d="M${cx} ${cy - 20} L${cx + 64} ${cy} L${cx} ${cy + 20} L${cx - 64} ${cy} Z" ${relleno} stroke="#7ACC6E" stroke-width="4" opacity=".5"/>`;
       }
     }
     return `
-      <path d="M0 604 Q400 566 800 604 T1600 604 T2400 604 T3200 604 T${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
-      <path d="M0 646 Q400 612 800 646 T1600 646 T2400 646 T3200 646 T${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
+      <path d="M0 604 Q400 566 800 604 T1600 604 T2400 604 T3200 604 T4000 604 T4800 604 L${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
+      <path d="M0 646 Q400 612 800 646 T1600 646 T2400 646 T3200 646 T4000 646 T4800 646 L${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
       ${losas}
-      <path d="M0 760 Q400 742 800 760 T1600 760 T2400 760 T3200 760 T4000 760 T${L} 760 L${L} 822 Q${L - 400} 804 ${L - 800} 822 T2400 822 T1600 822 T800 822 T0 822 Z" fill="#FFE9CC"/>
-      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60 M3600 786 h80 M3980 780 h50"/></g>
-      ${arbolIso(690, 766, 1.05, '#57B85C')}${arbolIso(1264, 752, 0.95, '#4BAE52')}${arbolIso(1850, 768, 1.05, '#57B85C')}${arbolIso(2440, 760, 0.95, '#4BAE52')}${arbolIso(3010, 800, 1.0, '#57B85C')}${arbolIso(3940, 800, 1.1, '#4BAE52')}
-      ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(3860, 842, '#FFC83D')}${matita(120, 838, '#FF8FB8')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}
+      <path d="M0 760 Q400 742 800 760 T1600 760 T2400 760 T3200 760 T4000 760 T4800 760 L${L} 760 L${L} 822 Q${L - 400} 804 ${L - 800} 822 T${L - 1600} 822 T${L - 2400} 822 T${L - 3200} 822 T${L - 4000} 822 L0 822 Z" fill="#FFE9CC"/>
+      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60 M3600 786 h80 M3980 780 h50 M4300 784 h60 M4760 786 h60"/></g>
+      ${arbolIso(690, 766, 1.05, '#57B85C')}${arbolIso(1264, 752, 0.95, '#4BAE52')}${arbolIso(1850, 768, 1.05, '#57B85C')}${arbolIso(2440, 760, 0.95, '#4BAE52')}${arbolIso(3010, 800, 1.0, '#57B85C')}${arbolIso(3680, 796, 1.05, '#4BAE52')}${arbolIso(4380, 802, 1.0, '#57B85C')}
+      ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}
       ${fuenteIso()}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>

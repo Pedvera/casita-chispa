@@ -640,6 +640,56 @@
       <path d="M-30 -74 L-24 0 M-6 -74 L-4 0 M18 -74 L16 0 M40 -74 L34 0 M-48 -50 H48 M-44 -24 H44" stroke="#FFB6D2" stroke-width="5" opacity=".8"/>
       <path d="M-40 -74 Q-36 -128 0 -128 Q36 -128 40 -74" stroke="#E36C98" stroke-width="9" fill="none" stroke-linecap="round"/>
       <rect x="-16" y="-96" width="32" height="20" rx="6" fill="#FFC83D"/>`,
+    // ===== BIBLIOTECA =====
+    librero: () => `${sombra(112, 13, 4)}
+      <rect x="-108" y="-240" width="216" height="240" rx="16" fill="#A9794C"/><rect x="-108" y="-246" width="216" height="236" rx="16" fill="#C9965C"/>
+      <rect x="-92" y="-228" width="184" height="62" rx="6" fill="#5B3A29"/><rect x="-92" y="-156" width="184" height="62" rx="6" fill="#5B3A29"/><rect x="-92" y="-84" width="184" height="62" rx="6" fill="#5B3A29"/>
+      <g><rect x="-84" y="-216" width="16" height="50" rx="3" fill="#FF6B57"/><rect x="-66" y="-208" width="14" height="42" rx="3" fill="#FFC83D"/><rect x="-50" y="-220" width="18" height="54" rx="3" fill="#2EC4B6"/><rect x="-30" y="-210" width="14" height="44" rx="3" fill="#8A6BE0"/><rect x="-14" y="-218" width="16" height="52" rx="3" fill="#FF8FB8"/><rect x="6" y="-206" width="15" height="40" rx="3" fill="#5AB8F0"/><rect x="24" y="-216" width="18" height="50" rx="3" fill="#74C365"/><rect x="46" y="-210" width="14" height="44" rx="3" fill="#FF9F43"/><rect x="64" y="-220" width="18" height="54" rx="3" fill="#FF6B57"/></g>
+      <g><rect x="-84" y="-146" width="16" height="52" rx="3" fill="#5AB8F0"/><rect x="-66" y="-136" width="16" height="42" rx="3" fill="#FF8FB8"/><rect x="-48" y="-148" width="15" height="54" rx="3" fill="#FFC83D"/><rect x="-31" y="-138" width="16" height="44" rx="3" fill="#8A6BE0"/><rect x="-13" y="-146" width="15" height="52" rx="3" fill="#74C365"/><rect x="4" y="-140" width="16" height="46" rx="3" fill="#FF6B57"/><rect x="22" y="-148" width="18" height="54" rx="3" fill="#2EC4B6"/><rect x="42" y="-138" width="16" height="44" rx="3" fill="#FF9F43"/><rect x="60" y="-144" width="16" height="50" rx="3" fill="#FFC83D"/></g>
+      <g><rect x="-84" y="-74" width="18" height="52" rx="3" fill="#FF9F43"/><rect x="-64" y="-66" width="16" height="44" rx="3" fill="#2EC4B6"/><rect x="-46" y="-76" width="16" height="54" rx="3" fill="#FF8FB8"/><rect x="-28" y="-68" width="16" height="46" rx="3" fill="#FFC83D"/><rect x="-10" y="-76" width="18" height="54" rx="3" fill="#5AB8F0"/><rect x="10" y="-66" width="16" height="44" rx="3" fill="#FF6B57"/><rect x="28" y="-74" width="16" height="52" rx="3" fill="#8A6BE0"/><rect x="46" y="-68" width="18" height="46" rx="3" fill="#74C365"/><rect x="66" y="-74" width="14" height="52" rx="3" fill="#FFC83D"/></g>`,
+    mostradorPrestamo: () => `${sombra(104, 13, 4)}
+      <rect x="-98" y="-112" width="196" height="112" rx="20" fill="#B98A55"/><rect x="-98" y="-120" width="196" height="108" rx="20" fill="#E7B07A"/>
+      <rect x="-82" y="-100" width="76" height="70" rx="12" fill="#F3C694"/><rect x="6" y="-100" width="76" height="70" rx="12" fill="#F3C694"/><circle cx="-52" cy="-64" r="6" fill="#C9965C"/><circle cx="52" cy="-64" r="6" fill="#C9965C"/>
+      <rect x="-106" y="-136" width="212" height="22" rx="11" fill="#C9965C"/><rect x="-106" y="-142" width="212" height="22" rx="11" fill="#FFD9A8"/>
+      <g><rect x="-84" y="-176" width="70" height="14" rx="6" fill="#FF6B57"/><rect x="-80" y="-190" width="62" height="14" rx="6" fill="#5AB8F0"/><rect x="-74" y="-204" width="54" height="14" rx="6" fill="#FFC83D"/></g>
+      <ellipse cx="56" cy="-158" rx="22" ry="10" fill="#FFC83D"/><rect x="50" y="-180" width="12" height="22" rx="6" fill="#E0A31C"/><circle cx="56" cy="-186" r="7" fill="#E0A31C"/><circle cx="50" cy="-160" r="5" fill="#FFF7E8"/>`,
+    mesaLectura: () => `${sombra(98, 12, 4)}
+      <rect x="-74" y="-56" width="16" height="60" rx="7" fill="#B98A55"/><rect x="58" y="-56" width="16" height="60" rx="7" fill="#B98A55"/>
+      <ellipse cx="0" cy="-58" rx="108" ry="26" fill="#B98A55"/><ellipse cx="0" cy="-68" rx="108" ry="26" fill="#E7B07A"/>
+      <g transform="translate(-28 -80)"><path d="M-42 0 L0 -12 L0 8 L-42 20 Z" fill="#FFF7E8"/><path d="M42 0 L0 -12 L0 8 L42 20 Z" fill="#FFFDF8"/><path d="M-4 -12 L4 -12 L4 8 L-4 8 Z" fill="#5AB8F0"/><path d="M-34 -2 h22 M-34 6 h22 M14 -2 h22 M14 6 h22" stroke="#B9B2CC" stroke-width="3.5" stroke-linecap="round"/></g>
+      <g transform="translate(54 -116)"><path d="M-12 22 L0 -22 L12 22 Z" fill="#FFC83D"/><rect x="-4" y="20" width="8" height="14" rx="3" fill="#8A6BE0"/><ellipse cx="0" cy="36" rx="20" ry="7" fill="#FF8FB8"/></g>`,
+    puff: () => `${sombra(66, 11, 5)}
+      <ellipse cx="0" cy="-34" rx="64" ry="38" fill="#C94F7C"/><ellipse cx="0" cy="-48" rx="64" ry="38" fill="#FF8FB8"/>
+      <ellipse cx="0" cy="-56" rx="44" ry="22" fill="#FFB6D2"/><path d="M-40 -52 Q0 -72 40 -52" stroke="#FFD3E3" stroke-width="6" fill="none" stroke-linecap="round"/>
+      ${A.estrella(-22, -62, 9, '#FFF7E8')}${A.estrella(24, -48, 8, '#FFF7E8')}`,
+    cuadroLibro: () => `<rect x="-96" y="-128" width="192" height="128" rx="18" fill="#B98A55"/><rect x="-96" y="-136" width="192" height="126" rx="18" fill="#FFD9A8"/>
+      <rect x="-80" y="-122" width="160" height="98" rx="12" fill="#FFF7E8"/>
+      <g transform="translate(0 -74)"><path d="M-52 8 L0 -6 L0 20 L-52 34 Z" fill="#FFE9F0"/><path d="M52 8 L0 -6 L0 20 L52 34 Z" fill="#FFF3D6"/><path d="M-5 -6 L5 -6 L5 20 L-5 20 Z" fill="#8A6BE0"/><path d="M-42 6 h26 M-42 16 h26 M16 6 h26 M16 16 h26" stroke="#C9B2CC" stroke-width="4" stroke-linecap="round"/></g>
+      ${A.estrella(-58, -46, 9, '#FFC83D')}${A.corazon(62, -46, 8, '#FF8FB8')}`,
+    // ===== COMISARÍA =====
+    escudo: () => `<path d="M0 -130 L74 -104 V-54 Q74 0 0 26 Q-74 0 -74 -54 V-104 Z" fill="#4A78C8" stroke="#FFF7E8" stroke-width="8"/>
+      ${A.estrella(0, -56, 34, '#FFC83D', 'stroke="#E0A31C" stroke-width="5" stroke-linejoin="round"')}
+      <path d="M-50 -92 Q-24 -104 0 -102" stroke="#8FB6F0" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>`,
+    celda: () => `<rect x="-104" y="-150" width="208" height="150" rx="12" fill="#8B93A8"/><rect x="-92" y="-140" width="184" height="132" rx="8" fill="#3B4157"/>
+      <g stroke="#C9CEDC" stroke-width="9" stroke-linecap="round"><path d="M-66 -140 V-8 M-33 -140 V-8 M0 -140 V-8 M33 -140 V-8 M66 -140 V-8"/></g>
+      <rect x="-96" y="-146" width="192" height="14" rx="7" fill="#C9CEDC"/><rect x="-104" y="-14" width="208" height="16" rx="8" fill="#6E768C"/>
+      <rect x="54" y="-84" width="26" height="34" rx="8" fill="#FFC83D"/><circle cx="67" cy="-72" r="5" fill="#8B93A8"/>`,
+    escritorioPoli: () => `${sombra(98, 12, 4)}
+      <rect x="-92" y="-108" width="184" height="108" rx="18" fill="#3694CF"/><rect x="-92" y="-116" width="184" height="104" rx="18" fill="#5AB8F0"/>
+      <rect x="-80" y="-98" width="72" height="46" rx="10" fill="#CFF1F3"/>${A.estrella(-44, -75, 14, '#FFC83D')}
+      <rect x="4" y="-98" width="72" height="46" rx="10" fill="#8DD2F7"/><circle cx="40" cy="-75" r="13" fill="#4A78C8"/>${A.estrella(40, -75, 7, '#FFC83D')}
+      <rect x="-104" y="-128" width="208" height="22" rx="11" fill="#E0A31C"/><rect x="-104" y="-134" width="208" height="22" rx="11" fill="#FFC83D"/>
+      <g><rect x="-70" y="-190" width="84" height="56" rx="10" fill="#3B3350"/><rect x="-62" y="-182" width="68" height="40" rx="6" fill="#CFF1F3"/><rect x="-10" y="-136" width="20" height="8" fill="#3B3350"/><path d="M-48 -170 h30 M-48 -158 h20" stroke="#5AB8F0" stroke-width="5" stroke-linecap="round"/></g>
+      <g><rect x="34" y="-164" width="44" height="30" rx="8" fill="#FF6B57"/><circle cx="56" cy="-149" r="9" fill="#FFF7E8"/><path d="M48 -138 L40 -122 M64 -138 L72 -122" stroke="#3B3350" stroke-width="6" stroke-linecap="round"/><rect x="46" y="-174" width="20" height="12" rx="5" fill="#3B3350"/></g>`,
+    patrulla: () => `${sombra(104, 13, 6)}
+      <ellipse cx="0" cy="-38" rx="108" ry="40" fill="#E3ECF2"/><path d="M-104 -42 Q-108 -78 -72 -84 L60 -84 Q102 -78 104 -42 Q100 -18 0 -16 Q-100 -18 -104 -42 Z" fill="#FFF7E8"/>
+      <path d="M-104 -42 Q-106 -58 -92 -66 L-92 -36 Q-98 -36 -104 -42 Z" fill="#5AB8F0"/><path d="M104 -42 Q106 -58 92 -66 L92 -36 Q98 -36 104 -42 Z" fill="#5AB8F0"/>
+      <path d="M-60 -84 L-46 -118 Q-42 -124 -34 -124 L34 -124 Q42 -124 46 -118 L60 -84 Z" fill="#FFF7E8"/><path d="M-42 -90 L-33 -114 L-4 -114 L-4 -90 Z" fill="#CFF1F3"/><path d="M6 -90 L6 -114 L33 -114 L42 -90 Z" fill="#CFF1F3"/>
+      <rect x="-104" y="-52" width="208" height="16" rx="8" fill="#4A78C8"/><path d="M-64 -44 H64" stroke="#FFC83D" stroke-width="8" stroke-linecap="round" opacity="0"/>
+      <circle cx="52" cy="-42" r="13" fill="#5AB8F0"/><rect x="-70" y="-50" width="24" height="16" rx="6" fill="#FFC83D"/>
+      <g><rect x="-26" y="-152" width="52" height="18" rx="7" fill="#3B3350"/><circle cx="-12" cy="-160" r="14" fill="#FF6B57"/><circle cx="12" cy="-160" r="14" fill="#5AB8F0"/><circle cx="-12" cy="-160" r="6" fill="#FFB0A4"/><circle cx="12" cy="-160" r="6" fill="#CFF1F3"/></g>
+      ${A.estrella(62, -66, 12, '#FFC83D')}
+      <circle cx="-62" cy="-14" r="20" fill="#3B3350"/><circle cx="-62" cy="-14" r="9" fill="#C9CEDC"/><circle cx="62" cy="-14" r="20" fill="#3B3350"/><circle cx="62" cy="-14" r="9" fill="#C9CEDC"/>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -727,6 +777,15 @@
     D('frutas', 'Exhibidor de frutas', 'super', 200, 140, 'piso'),
     D('heladeraBebidas', 'Heladera de bebidas', 'super', 174, 280, 'piso'),
     D('canasta', 'Canasta', 'super', 110, 136, 'piso'),
+    D('cuadroLibro', 'Cuadro de libro', 'biblioteca', 200, 140, 'pared'),
+    D('librero', 'Librero', 'biblioteca', 224, 250, 'piso'),
+    D('mostradorPrestamo', 'Mostrador de préstamo', 'biblioteca', 216, 190, 'piso'),
+    D('mesaLectura', 'Mesa de lectura', 'biblioteca', 220, 170, 'piso'),
+    D('puff', 'Puff', 'biblioteca', 132, 96, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -12 } }),
+    D('escudo', 'Escudo policial', 'policia', 156, 160, 'pared'),
+    D('celda', 'Celda', 'policia', 212, 154, 'pared'),
+    D('escritorioPoli', 'Escritorio policial', 'policia', 200, 196, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -4 } }),
+    D('patrulla', 'Patrulla', 'policia', 220, 176, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -740,6 +799,8 @@
     { id: 'escuela', nombre: 'Escuela' },
     { id: 'hospital', nombre: 'Hospital' },
     { id: 'super', nombre: 'Súper' },
+    { id: 'biblioteca', nombre: 'Biblioteca' },
+    { id: 'policia', nombre: 'Comisaría' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -829,7 +890,31 @@
       { uid: 's7', t: 'canasta', x: 1010, y: 880, esc: 1, flip: 1 },
     ], personajes: [{ idx: 3, x: 820, y: 850, sentado: null }, { idx: 2, x: 1110, y: 868, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function bibliotecaDefecto() {
+    return { tipo: 'interior', fondo: 3, items: [
+      { uid: 'b1', t: 'alfombra', x: 800, y: 812, esc: 1, flip: 1 },
+      { uid: 'b2', t: 'cuadroLibro', x: 800, y: 356, esc: 1, flip: 1 },
+      { uid: 'b3', t: 'librero', x: 460, y: 720, esc: 1, flip: 1 },
+      { uid: 'b4', t: 'librero', x: 720, y: 732, esc: 1, flip: 1 },
+      { uid: 'b5', t: 'mostradorPrestamo', x: 1140, y: 744, esc: 1, flip: 1 },
+      { uid: 'b6', t: 'mesaLectura', x: 940, y: 856, esc: 1, flip: 1 },
+      { uid: 'b7', t: 'puff', x: 560, y: 858, esc: 1, flip: 1 },
+      { uid: 'b8', t: 'libros', x: 300, y: 866, esc: 1, flip: 1 },
+      { uid: 'b9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 2, x: 560, y: 858, sentado: { uid: 'b7', slot: 0 } }, { idx: 0, x: 700, y: 880, sentado: null }] };
+  }
+  function policiaDefecto() {
+    return { tipo: 'interior', fondo: 4, items: [
+      { uid: 'p1', t: 'alfombra', x: 800, y: 808, esc: 1, flip: 1 },
+      { uid: 'p2', t: 'escudo', x: 800, y: 372, esc: 1, flip: 1 },
+      { uid: 'p3', t: 'celda', x: 1210, y: 470, esc: 1, flip: 1 },
+      { uid: 'p4', t: 'escritorioPoli', x: 600, y: 752, esc: 1, flip: 1 },
+      { uid: 'p5', t: 'sillasEspera', x: 1080, y: 762, esc: 1, flip: 1 },
+      { uid: 'p6', t: 'patrulla', x: 1380, y: 800, esc: 1, flip: 1 },
+      { uid: 'p7', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 1, x: 600, y: 752, sentado: { uid: 'p4', slot: 0 } }, { idx: 3, x: 830, y: 864, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();
