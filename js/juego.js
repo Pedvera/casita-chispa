@@ -43,7 +43,7 @@
       const edificios = {};
       Object.keys(base.edificios).forEach(k => { let e = null; try { e = CC.Muebles.normalizarCasa(g.edificios && g.edificios[k], true); } catch (err) {} edificios[k] = e || JSON.parse(JSON.stringify(base.edificios[k])); });
       const gl = g.lector || {};
-      const lector = { nombre: typeof gl.nombre === 'string' ? gl.nombre.slice(0, 16) : '', leidos: Array.isArray(gl.leidos) ? gl.leidos.filter(x => typeof x === 'string').slice(0, 60) : [], mayus: !!gl.mayus, medallas: Array.isArray(gl.medallas) ? gl.medallas.filter(x => typeof x === 'string').slice(0, 20) : [], pintadas: (gl.pintadas && typeof gl.pintadas === 'object' && !Array.isArray(gl.pintadas)) ? gl.pintadas : {} };
+      const lector = { nombre: typeof gl.nombre === 'string' ? gl.nombre.slice(0, 16) : '', leidos: Array.isArray(gl.leidos) ? gl.leidos.filter(x => typeof x === 'string').slice(0, 60) : [], mayus: !!gl.mayus, medallas: Array.isArray(gl.medallas) ? gl.medallas.filter(x => typeof x === 'string').slice(0, 20) : [], pintadas: (gl.pintadas && typeof gl.pintadas === 'object' && !Array.isArray(gl.pintadas)) ? gl.pintadas : {} , voz: gl.voz !== false };
       return { version: 1, sonido: g.sonido !== false, crew, lector, casa, mundo, edificios };
     } catch (e) { return base; }
   }

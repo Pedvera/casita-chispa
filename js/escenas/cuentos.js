@@ -87,7 +87,7 @@
   const medallas = () => lector().medallas || (lector().medallas = []);
   const enMayus = () => !!lector().mayus;
   const nombre = () => (lector().nombre || '').trim() || 'campeona';
-  const estrellas = () => (lector().leidos || []).length + medallas().length;
+  const estrellas = () => (lector().leidos || []).length + medallas().length + ((CC.Colorear && CC.Colorear.estrellasPintadas) ? CC.Colorear.estrellasPintadas() : 0);
   const mostrar = ln => enMayus() ? ln.toUpperCase() : ln;
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
