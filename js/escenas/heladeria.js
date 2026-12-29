@@ -635,6 +635,7 @@
   // ---------------------------------------------------------------- montaje
   CC.registrar('heladeria', {
     montar(raiz, params) {
+      CC.fondo('#D4F1E4');
       raizRef = raiz;
       idxCliente = (params && Number.isInteger(params.cliente)) ? params.cliente : 0;
       if (idxCliente < 0 || idxCliente >= CC.estado.crew.length) idxCliente = 0;

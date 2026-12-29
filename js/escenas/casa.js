@@ -7,7 +7,9 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ITEMS = M.ITEMS, PACKS = M.PACKS, ORDEN = M.ORDEN;
 
-  const ANCHO = 3200, CAM_MAX = ANCHO - 1600, MAX_PISOS = 6;
+  const ANCHO = 3200, MAX_PISOS = 6;
+  const camMax = () => Math.max(500, ANCHO - Math.min(2400, CC.anchoVisible || 1600));
+  const vistaX = () => CC.vista || { x0: 0, x1: 1600 };
   const X_MIN = 92, X_MAX = 3108, Y_MIN = 700, Y_MAX = 882;
   const escalaDe = y => 0.74 + clamp((y - Y_MIN) / (Y_MAX - Y_MIN), 0, 1) * 0.12;
   const FONDOS = [
@@ -51,7 +53,7 @@
   }
   function ponerCamX(v) { camX = clamp(v, 0, CAM_MAX); aplicarCamara(); if (arrastre && arrastre.movido && ultimoPuntero) reaplicarArrastre(); }
   function moverCamara(dir) {
-    const desde = camX, hasta = clamp(camX + dir * 640, 0, CAM_MAX);
+    const desde = camX, hasta = clamp(camX + dir * 640, 0, camMax());
     if (hasta === desde) { S.clic(); return; }
     S.whoosh();
     const t0 = performance.now();
@@ -72,7 +74,7 @@
   function bucleCamara() {
     if (bordeCam && raizRef && (!arrastre || arrastre.tipo !== 'cam')) {
       const antes = camX;
-      camX = clamp(camX + bordeCam * 9, 0, CAM_MAX);
+      camX = clamp(camX + bordeCam * 9, 0, camMax());
       if (camX !== antes) aplicarCamara();
     }
     rafCam = requestAnimationFrame(bucleCamara);
@@ -333,6 +335,9 @@
     e.classList.toggle('clima-lluvia', cl === 1);
     e.classList.toggle('clima-nieve', cl === 2);
     e.classList.toggle('en-patio', esPatio(piso()));
+    const p = piso(), noche = !!casa().noche;
+    if (esPatio(p)) CC.fondo(noche ? '#27356A' : '#8FD7F2');
+    else { const F = FONDOS[p.fondo] || FONDOS[0]; CC.fondo(noche ? A.mezcla(F.pared, '#1B1F4A', 0.34) : F.pared); }
   }
   function climaHTML() {
     let s = '<g class="lluvia">';
@@ -744,7 +749,7 @@
   function toggleNoche() {
     casa().noche = !casa().noche;
     const e = escenaEl(); if (e) e.classList.toggle('casa-noche', casa().noche);
-    guardar(); pintarBarra();
+    guardar(); aplicarClima(); pintarBarra();
     if (casa().noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
   }
   function accionUI(accion, val) {
@@ -771,12 +776,13 @@
     const zonaY = p.y > 128 && p.y < (modo === 'diseno' ? 640 : 890);
     let b = 0;
     const enBotonesPiso = p.x > 1476 && p.y > 240 && p.y < 704;
-    if (e.pointerType !== 'touch' && zonaY && !enBotonesPiso) { if (p.x < 80 && camX > 0) b = -1; else if (p.x > 1522 && camX < CAM_MAX) b = 1; }
+    const v = vistaX();
+    if (e.pointerType !== 'touch' && zonaY && !enBotonesPiso) { if (p.x < v.x0 + 80 && camX > 0) b = -1; else if (p.x > v.x1 - 80 && camX < camMax()) b = 1; }
     bordeCam = b;
     if (!arrastre) return;
     if (arrastre.tipo === 'cam') {
       if (!arrastre.movido && Math.abs(p.x - arrastre.sx0) > 7) arrastre.movido = true;
-      if (arrastre.movido) { camX = clamp(arrastre.camX0 - (p.x - arrastre.sx0), 0, CAM_MAX); aplicarCamara(); }
+      if (arrastre.movido) { camX = clamp(arrastre.camX0 - (p.x - arrastre.sx0), 0, camMax()); aplicarCamara(); }
       return;
     }
     const pos = { x: p.x + camX, y: p.y };
@@ -813,7 +819,7 @@
       <g class="escena-casa${c.noche ? ' casa-noche' : ''}${(c.clima || 0) === 1 ? ' clima-lluvia' : (c.clima || 0) === 2 ? ' clima-nieve' : ''}">
         <g class="zona-juego">
           <g class="camara"><g id="fondo-casa"></g><g id="items-casa"></g></g>
-          <rect id="filtro-noche" width="1600" height="900" fill="#1B1F4A" opacity="0" pointer-events="none"/>
+          <rect id="filtro-noche" x="-600" y="-350" width="2800" height="1600" fill="#1B1F4A" opacity="0" pointer-events="none"/>
           <g class="camara"><g id="luces-casa" pointer-events="none"></g><g id="personajes-casa"></g></g>
           <defs>
             <clipPath id="clip-cli-casa"><circle cx="0" cy="0" r="27"/></clipPath>

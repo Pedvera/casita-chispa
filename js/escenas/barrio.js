@@ -202,7 +202,7 @@
     const tope = document.getElementById('tope');
     overlay = CC.el('g', { class: 'vestidor' });
     overlay.innerHTML = `
-      <rect width="1600" height="900" fill="#FFF0D2"/>
+      <rect x="-600" y="-400" width="2800" height="1700" fill="#FFF0D2"/>
       <g opacity=".6">
         ${Array.from({ length: 12 }, (_, k) => { const a = (k * 30 - 90) * Math.PI / 180; return `<path d="M800 430 L${800 + Math.cos(a - 0.11) * 1100} ${430 + Math.sin(a - 0.11) * 1100} L${800 + Math.cos(a + 0.11) * 1100} ${430 + Math.sin(a + 0.11) * 1100} Z" fill="#FFE6B3"/>`; }).join('')}
       </g>
@@ -324,7 +324,7 @@
       <g class="crew-hub">${fichasCrew()}</g>
       <g data-gato-hub="1" role="button" tabindex="0" aria-label="Acariciar al gatito">${A.gatito(1640, 864, 0.95)}</g>
       <g transform="translate(2400 866)"><circle cx="0" cy="0" r="34" fill="#57B85C"/><circle cx="52" cy="8" r="26" fill="#6FCB6A"/><circle cx="-40" cy="10" r="22" fill="#6FCB6A"/><circle cx="-8" cy="-18" r="10" fill="#FF8FB8"/><circle cx="-8" cy="-18" r="4" fill="#FFE08A"/><circle cx="24" cy="-6" r="9" fill="#FFC83D"/></g>
-      <g transform="translate(2620 300)"><path d="M0 0 L86 36 L44 66 Z" fill="#FF6B57"/><path d="M22 22 L64 44" stroke="#E8503F" stroke-width="5"/><path d="M0 0 Q-40 40 -90 80 Q-40 76 0 52 M86 36 Q96 80 70 120" stroke="#2E2545" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
+`;
   }
   function aplicarCam() {
     if (!raizRef) return;
@@ -347,7 +347,8 @@
   function alMover(e) {
     const p = CC.punto(e);
     let b = 0;
-    if (!overlay && e.pointerType !== 'touch' && p.y > 128 && p.y < 890) { if (p.x < 70) b = -1; else if (p.x > 1530) b = 1; }
+    const v = CC.vista || { x0: 0, x1: 1600 };
+    if (!overlay && e.pointerType !== 'touch' && p.y > 128 && p.y < 890) { if (p.x < v.x0 + 70) b = -1; else if (p.x > v.x1 - 70) b = 1; }
     bordeCam = b;
     if (!arrastreCam || overlay) return;
     if (!arrastreCam.movido && Math.abs(p.x - arrastreCam.sx0) > 8) arrastreCam.movido = true;
@@ -389,7 +390,7 @@
     e.classList.toggle('clima-nieve', m.clima === 2);
   }
   function toggleNocheB() {
-    const m = CC.estado.mundo; m.noche = !m.noche; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo();
+    const m = CC.estado.mundo; m.noche = !m.noche; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo(); CC.fondo(m.noche ? '#24356A' : '#8FD7F2');
     if (m.noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
   }
   function cambiarClimaB() {
@@ -403,6 +404,7 @@
     montar(raiz, params) {
       raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null; entrando = false;
       const mm = CC.estado.mundo || { noche: false, clima: 0 };
+      CC.fondo(mm.noche ? '#24356A' : '#8FD7F2');
       const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
       <g class="escena-barrio${mm.noche ? ' barrio-noche' : ''}${mm.clima === 1 ? ' clima-lluvia' : mm.clima === 2 ? ' clima-nieve' : ''}">
@@ -415,13 +417,13 @@
         <g class="anim-flotar"><g transform="translate(104 306)">${A.nube(0, 0, 0.56, '#FFFFFF', 0.9)}</g></g>
         <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(610 150)">${A.nube(0, 0, 0.58)}</g></g>
         <g class="anim-flotar" style="animation-delay:-3.4s"><g transform="translate(1062 262)">${A.nube(0, 0, 0.52, '#FFFFFF', 0.85)}</g></g>
-        <rect id="cielo-noche" width="1600" height="720" fill="#27356A"/>
+        <rect id="cielo-noche" x="-600" y="0" width="2800" height="1000" fill="#27356A"/>
         <g id="estrellas-barrio" fill="#FFF3C4">${Array.from({ length: 34 }, (_, k) => `<circle cx="${(k * 173 + 40) % 1560}" cy="${30 + ((k * 97) % 430)}" r="${2 + (k % 3)}"/>`).join('')}</g>
         <g class="luna-barrio"><circle cx="1240" cy="168" r="62" fill="#FFF3C4"/><circle cx="1214" cy="152" r="54" fill="#27356A"/><circle cx="1300" cy="210" r="10" fill="#FFE08A"/></g>
         <g id="capa-mundo">${copias}</g>
-        <rect class="piso-nieve" x="0" y="688" width="1600" height="212" fill="#FFFFFF"/>
-        <rect class="filtro-lluvia" width="1600" height="900" fill="#2B3A55"/>
-        <rect id="filtro-noche-b" width="1600" height="900" fill="#1B1F4A"/>
+        <rect class="piso-nieve" x="-600" y="688" width="2800" height="612" fill="#FFFFFF"/>
+        <rect class="filtro-lluvia" x="-600" y="-300" width="2800" height="1500" fill="#2B3A55"/>
+        <rect id="filtro-noche-b" x="-600" y="-300" width="2800" height="1500" fill="#1B1F4A"/>
         <g id="clima-barrio">${climaBarrioHTML()}</g>
         <g transform="translate(62 146)">
           <text x="5" y="8" font-size="100" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="16" stroke-linejoin="round" paint-order="stroke">Casita Chispa</text>

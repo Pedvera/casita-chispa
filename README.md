@@ -42,7 +42,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 ### El Barrio: un mundo para recorrer
 
 - El barrio es **más ancho que la pantalla y da vueltas** (se repite sin fin): deslizalo arrastrando el fondo, con la **rueda del mouse**, con las **flechas** de arriba o acercando el mouse a los bordes. Abajo hay puntitos que indican en qué parte del barrio estás.
-- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**; además hay una plaza con fuente, banco, faroles, árboles, flores y una cometa.
+- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**; además hay una plaza con fuente, banco, faroles, árboles y flores.
 - **Día/noche y clima también en el mundo:** arriba están los botones de **luna/sol** y de **clima** (sol → lluvia → nieve). De noche aparece la luna con estrellas y el barrio se ilumina con tonos nocturnos; con lluvia caen gotas y con nieve caen copos y se pone blanco el suelo. Se guarda junto con el resto del juego.
 - **Entrar a un edificio:** al tocar una casita, primero se **acerca con una animación de zoom** y recién ahí se entra.
 - Los cuatro personajes (junto a Mi Casa) abren el **Vestidor** al tocarlos; el gatito también responde.
@@ -93,7 +93,7 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
 - **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio y la casa armada (pisos, muebles y personajes). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.4`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.5`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
 - **Cámara y mundo**: el barrio (`barrio.js`) es un mundo de 3200 px que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso. El estado de la casa (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`).
 - **Archivos**:
   - `index.html`, `css/estilo.css`, `css/fredoka.css`
@@ -102,7 +102,7 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
   - `sw.js`, `manifest.webmanifest`, `iconos/`, `capturas/`
   - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
 - **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
-- **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
+- **Pantallas estiradas o 4:3**: el escenario adapta su `viewBox` al tamaño real de la ventana (agrega margen visible a los costados en celulares anchos o arriba/abajo en pantallas 4:3), así el fondo, la noche, la lluvia y la nieve cubren toda la pantalla sin franjas negras; la cámara de la casa y del barrio calcula sus límites según el ancho visible para no mostrar zonas vacías. Las franjas extra se pintan con el color de fondo de cada escena (`CC.fondo`).\n- **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
 
 ## Sobre el arte y los sprites
 

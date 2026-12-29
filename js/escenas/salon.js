@@ -346,6 +346,7 @@
   // ---------------------------------------------------------------- montaje
   CC.registrar('salon', {
     montar(raiz, params) {
+      CC.fondo('#FFDCE8');
       raizRef = raiz;
       idxCliente = (params && Number.isInteger(params.cliente)) ? params.cliente : 0;
       if (idxCliente < 0 || idxCliente >= CC.estado.crew.length) idxCliente = 0;

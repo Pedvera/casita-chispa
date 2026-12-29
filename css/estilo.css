@@ -38,6 +38,8 @@ body {
   font-family: var(--fuente);
   cursor: default;
   outline: none;
+  background-color: #241B38;
+  transition: background-color .45s ease;
 }
 
 #escenario text {

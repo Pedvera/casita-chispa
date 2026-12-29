@@ -15,6 +15,7 @@
 
   CC.registrar('inicio', {
     montar(raiz) {
+      CC.fondo('#FFF1D6');
       const poses = ['saludando', 'bailando', 'parado', 'saludando'];
       const xs = [292, 612, 928, 1238];
       let chars = '';

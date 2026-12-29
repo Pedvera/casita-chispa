@@ -540,9 +540,28 @@
     activo.dispatchEvent(ev);
   }
 
+  // ================================================================ vista adaptable (pantallas estiradas)
+  CC.vista = { x0: 0, y0: 0, x1: 1600, y1: 900 };
+  CC.anchoVisible = 1600;
+  CC.fondo = function (color) { const svg = $('escenario'); if (svg) svg.style.backgroundColor = color || '#241B38'; };
+  function ajustarVista() {
+    const svg = $('escenario'); if (!svg) return;
+    const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight), a = w / h, b = 16 / 9;
+    let vx = 0, vy = 0, vw = 1600, vh = 900;
+    if (a > b + 0.002) { vw = 900 * a; vx = (1600 - vw) / 2; }
+    else if (a < b - 0.002) { vh = 1600 / a; vy = (900 - vh) / 2; }
+    svg.setAttribute('viewBox', `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+    CC.vista = { x0: vx, y0: vy, x1: vx + vw, y1: vy + vh };
+    CC.anchoVisible = Math.min(2400, Math.max(1600, vw));
+  }
+  CC.ajustarVista = ajustarVista;
+
   // ================================================================ arranque
   function iniciar() {
     crearGrano();
+    ajustarVista();
+    window.addEventListener('resize', () => { ajustarVista(); });
+    window.addEventListener('orientationchange', () => { setTimeout(ajustarVista, 250); });
     CC.Sonido.silenciar(!CC.estado.sonido);
     const svg = $('escenario');
     svg.addEventListener('pointerdown', alPulsarGlobal);

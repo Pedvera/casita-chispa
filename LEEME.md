@@ -22,7 +22,7 @@ Guía rápida. La documentación completa (con capturas, notas técnicas y cómo
 
 ## Atajos y botones
 
-- **Pantalla completa:** botón de pantalla (arriba a la derecha).
+- **Pantalla completa:** botón de pantalla (arriba a la derecha). En celulares estirados el fondo ocupa toda la pantalla automáticamente.
 - **Sonido:** botón de nota musical.
 - **Reiniciar personajes:** Mayúsculas + R dos veces seguidas (no borra la casa).
 - **Radio / parlante:** cada toque cambia el ritmo (fiesta, rock, circo, musiquita) y después apaga.
