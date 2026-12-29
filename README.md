@@ -15,7 +15,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Heladería](capturas/06-heladeria-probar.png) | ![Mi Casa](capturas/07-casa.png) |
 | ![Constructor de la casa](capturas/10-casa-diseno.png) | ![Piso de Navidad](capturas/11-casa-navidad.png) |
 | ![Pantalla de inicio](capturas/12-inicio.png) | ![Barrio explorable](capturas/13-barrio-mundo.png) |
-| ![Patio con lluvia](capturas/14-patio-lluvia.png) | |
+| ![Patio con lluvia](capturas/14-patio-lluvia.png) | ![Escuela editable](capturas/15-escuela.png) |
 
 ---
 
@@ -42,7 +42,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 ### El Barrio: un mundo para recorrer
 
 - El barrio es **más ancho que la pantalla y da vueltas** (se repite sin fin): deslizalo arrastrando el fondo, con la **rueda del mouse**, con las **flechas** de arriba o acercando el mouse a los bordes. Abajo hay puntitos que indican en qué parte del barrio estás.
-- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**; además hay una plaza con fuente, banco, faroles, árboles y flores.
+- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería** y la **Escuela** (editable); además hay una plaza con fuente, banco, faroles, árboles y flores.
 - **Día/noche y clima también en el mundo:** arriba están los botones de **luna/sol** y de **clima** (sol → lluvia → nieve). De noche aparece la luna con estrellas y el barrio se ilumina con tonos nocturnos; con lluvia caen gotas y con nieve caen copos y se pone blanco el suelo. Se guarda junto con el resto del juego.
 - **Entrar a un edificio:** al tocar una casita, primero se **acerca con una animación de zoom** y recién ahí se entra.
 - Los cuatro personajes (junto a Mi Casa) abren el **Vestidor** al tocarlos; el gatito también responde.
@@ -63,6 +63,12 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 ### Heladería
 
 - Elegí cliente, **envase** (cono, vaso o copa), hasta 4 **bolas** entre 6 sabores y 8 **toppings**; apretá **¡Probar!** y el cliente recibe y prueba su helado. El timbre dorado suena.
+
+### Escuela (editable)
+
+- Edificio nuevo en el barrio: se entra con zoom + transición y usa el mismo motor que Mi Casa: **Jugar / Diseñar**, cámara, muebles arrastrables y guardado propio.
+- Paquete **Escuela** (7 objetos): pizarrón (con 1+1=2), cartelera, reloj, pupitre (los personajes se sientan), globo terráqueo, pila de libros y mochila. En modo Diseñar se suman los paquetes Muebles, Fiesta y Escuela.
+- Aula pre-armada con dos alumnos y útiles; se puede cambiar el fondo y sumar más muebles.
 
 ### Mi Casa: casa ancha con patio, ascensor, clima y constructor
 
