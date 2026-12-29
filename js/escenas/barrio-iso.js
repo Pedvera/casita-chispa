@@ -223,6 +223,20 @@
       techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="30" fill="#FFF7E8" stroke="#FF6B9E" stroke-width="7"/><g transform="translate(${a * 0.5} ${b * 0.5})"><path d="M-16 -10 L-8 -18 L0 -11 L8 -18 L16 -10 L14 -2 L10 -4 L10 14 H-10 V-4 L-14 -2 Z" fill="#FF8FB8" stroke="#FF6B9E" stroke-width="4" stroke-linejoin="round"/></g>`,
     });
   }
+  function isoComida() {
+    return edif({
+      bx: 8690, by: 778, A: 160, B: 146, H: 158, cL: '#FFF1D6', cR: '#F6DFB9', cT: '#FFC83D', icono: 'comida', nombre: 'Comida rápida', escena: 'casa', edificio: 'comida', aria: 'Entrar a Comida rápida',
+      izq: (a, h) => `${toldas(10, -h + 26, a - 18, 24, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="16" y="-92" width="58" height="40" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M24 -78 h42 M24 -68 h28" stroke="#FF6B57" stroke-width="5" stroke-linecap="round"/>
+        <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF6B57"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
+      der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="18" y="-104" width="54" height="70" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="84" y="-104" width="46" height="70" rx="12" fill="#FF6B57"/><circle cx="107" cy="-66" r="5" fill="#FFC83D"/>
+        <g><ellipse cx="45" cy="-62" rx="20" ry="8" fill="#E7B07A"/><rect x="30" y="-72" width="30" height="10" rx="5" fill="#74C365"/><ellipse cx="45" cy="-74" rx="18" ry="8" fill="#FF9F43"/></g>
+        <rect x="24" y="-22" width="108" height="12" rx="6" fill="#FF6B57"/>`,
+      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="32" fill="#FFF7E8" stroke="#FF6B57" stroke-width="7"/><g transform="translate(${a * 0.5} ${b * 0.5})"><ellipse cx="0" cy="8" rx="20" ry="7" fill="#E7B07A"/><rect x="-16" y="-4" width="32" height="8" rx="4" fill="#74C365"/><path d="M-18 -6 a18 12 0 0 1 36 0 Z" fill="#FF9F43"/></g>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -257,7 +271,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}${isoCentro()}${isoTienda()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}${isoCentro()}${isoTienda()}${isoComida()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>

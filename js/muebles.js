@@ -973,6 +973,55 @@
       <path d="M0 -116 q0 -10 10 -10 q10 0 10 9 q0 7 -10 11 v6" stroke="#E36C98" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M0 -100 L-40 -66 H40 Z" fill="#FFD3E3" stroke="#E36C98" stroke-width="5" stroke-linejoin="round"/>
       <text x="0" y="-34" text-anchor="middle" font-size="25" font-weight="700" fill="#E36C98">MODA</text>`,
+    // ===== COMIDA RÁPIDA =====
+    mostradorComida: () => `${sombra(116, 13, 4)}
+      <rect x="-110" y="-118" width="220" height="118" rx="18" fill="#C8432F"/><rect x="-110" y="-126" width="220" height="114" rx="18" fill="#FF6B57"/>
+      <rect x="-94" y="-106" width="82" height="76" rx="12" fill="#FFB0A4"/><rect x="4" y="-106" width="82" height="76" rx="12" fill="#FFB0A4"/>
+      <path d="M-72 -96 h36 l-7 36 h-22 Z" fill="#FFC83D"/><path d="M-62 -84 l6 -6 M-52 -84 l6 -6" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="46" cy="-70" r="20" fill="#FFC83D"/><path d="M26 -74 H66 M46 -90 V-50" stroke="#E0A31C" stroke-width="4"/>
+      <rect x="-122" y="-146" width="244" height="24" rx="12" fill="#D69C14"/><rect x="-122" y="-152" width="244" height="24" rx="12" fill="#FFC83D"/>
+      <g><rect x="-100" y="-190" width="74" height="40" rx="10" fill="#3B3350"/><rect x="-92" y="-182" width="58" height="24" rx="5" fill="#CFF1F3"/><path d="M-84 -172 h26 M-84 -164 h16" stroke="#FF6B57" stroke-width="4" stroke-linecap="round"/></g>
+      <g><ellipse cx="-2" cy="-164" rx="30" ry="12" fill="#E7B07A"/><rect x="-24" y="-176" width="44" height="14" rx="7" fill="#74C365"/><ellipse cx="-2" cy="-180" rx="26" ry="12" fill="#FF9F43"/><circle cx="-12" cy="-184" r="2.5" fill="#FFF7E8"/><circle cx="4" cy="-180" r="2.5" fill="#FFF7E8"/><circle cx="12" cy="-186" r="2.5" fill="#FFF7E8"/></g>
+      <g><rect x="42" y="-196" width="44" height="54" rx="8" fill="#E8503F"/><rect x="46" y="-192" width="36" height="20" rx="5" fill="#FFF7E8"/><rect x="49" y="-186" width="11" height="11" rx="2" fill="#FF6B57"/><rect x="64" y="-186" width="11" height="11" rx="2" fill="#FF6B57"/><path d="M57 -172 V-162 M48 -162 Q58 -154 68 -162" stroke="#FFF7E8" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="52" y="-148" width="24" height="8" rx="4" fill="#FFC83D"/></g>`,
+    mesaComida: () => `${sombra(108, 13, 8)}
+      <rect x="-12" y="-70" width="24" height="64" rx="9" fill="#9AA0B5"/><ellipse cx="0" cy="-6" rx="52" ry="12" fill="#6E768C"/>
+      <ellipse cx="0" cy="-78" rx="106" ry="30" fill="#D69C14"/><ellipse cx="0" cy="-88" rx="106" ry="30" fill="#FFC83D"/>
+      <ellipse cx="-12" cy="-92" rx="70" ry="18" fill="#FFE08A" opacity=".7"/>
+      <g transform="translate(-44 -106)"><rect x="-28" y="-8" width="56" height="12" rx="5" fill="#FFF7E8"/><ellipse cx="0" cy="-22" rx="26" ry="12" fill="#E7B07A"/><rect x="-20" y="-32" width="40" height="12" rx="6" fill="#74C365"/><ellipse cx="0" cy="-36" rx="23" ry="10" fill="#FF9F43"/></g>
+      <g transform="translate(48 -110)"><path d="M-18 -32 h36 l-6 38 h-24 Z" fill="#FF6B57"/><path d="M-15 -16 h30" stroke="#FFF7E8" stroke-width="5"/><path d="M0 -36 l8 16 M10 -34 l6 14" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/></g>`,
+    banqueta: () => `${sombra(48, 9, 4)}
+      <rect x="-8" y="-90" width="16" height="86" rx="8" fill="#9AA0B5"/><ellipse cx="0" cy="-8" rx="44" ry="11" fill="#6E768C"/>
+      <ellipse cx="0" cy="-88" rx="44" ry="14" fill="#C8432F"/><ellipse cx="0" cy="-98" rx="44" ry="14" fill="#FF6B57"/><ellipse cx="0" cy="-100" rx="28" ry="7" fill="#FF8B7B" opacity=".8"/>
+      <ellipse cx="0" cy="-42" rx="22" ry="7" fill="none" stroke="#9AA0B5" stroke-width="5"/>`,
+    cartelMenu: () => `<rect x="-118" y="-134" width="236" height="134" rx="22" fill="#C8432F"/><rect x="-118" y="-142" width="236" height="132" rx="22" fill="#FF6B57"/>
+      <rect x="-104" y="-130" width="208" height="108" rx="14" fill="#FFF7E8"/>
+      <text x="0" y="-108" text-anchor="middle" font-size="22" font-weight="700" fill="#C8432F">MENÚ</text>
+      <g transform="translate(-74 -84)"><ellipse cx="0" cy="6" rx="20" ry="7" fill="#E7B07A"/><rect x="-16" y="-4" width="32" height="9" rx="4" fill="#74C365"/><ellipse cx="0" cy="-8" rx="20" ry="8" fill="#FF9F43"/></g>
+      <text x="-44" y="-75" font-size="16" font-weight="700" fill="#9A6A00">Hamburguesa</text>
+      <g transform="translate(-74 -46)"><path d="M-13 -8 h26 l-4 28 h-18 Z" fill="#FF6B57"/><path d="M-12 2 h24" stroke="#FFF7E8" stroke-width="4"/><path d="M-7 -12 l2 -14 M0 -12 v-16 M7 -12 l-2 -15 M12 -11 l4 -13" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/></g>
+      <text x="-44" y="-37" font-size="16" font-weight="700" fill="#9A6A00">Papas fritas</text>`,
+    freidora: () => `${sombra(80, 11, 4)}
+      <rect x="-74" y="-200" width="148" height="200" rx="18" fill="#9AA0B5"/><rect x="-74" y="-206" width="148" height="198" rx="18" fill="#C9CEDC"/>
+      <rect x="-60" y="-192" width="120" height="58" rx="10" fill="#3B3350"/><rect x="-50" y="-182" width="44" height="30" rx="6" fill="#FFC83D"/><path d="M-40 -172 h24 M-34 -162 h14" stroke="#9A6A00" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="30" cy="-172" r="10" fill="#FF6B57"/><circle cx="30" cy="-150" r="10" fill="#74C365"/>
+      <rect x="-52" y="-112" width="104" height="22" rx="9" fill="#FFF7E8"/><circle cx="-34" cy="-101" r="6" fill="#FF6B57"/><circle cx="-14" cy="-101" r="6" fill="#FFC83D"/><circle cx="6" cy="-101" r="6" fill="#74C365"/><circle cx="26" cy="-101" r="6" fill="#5AB8F0"/>
+      <rect x="-58" y="-68" width="116" height="52" rx="12" fill="#E3ECF2"/>
+      <g><rect x="-44" y="-76" width="88" height="26" rx="8" fill="#FF6B57"/><path d="M-34 -70 h68" stroke="#FF8B7B" stroke-width="6" stroke-linecap="round"/>
+         <g fill="#FFC83D"><rect x="-36" y="-104" width="9" height="34" rx="4" transform="rotate(-10 -32 -80)"/><rect x="-22" y="-108" width="9" height="38" rx="4" transform="rotate(-3 -18 -80)"/><rect x="-8" y="-108" width="9" height="38" rx="4" transform="rotate(3 -4 -80)"/><rect x="6" y="-106" width="9" height="36" rx="4" transform="rotate(9 10 -80)"/><rect x="20" y="-100" width="9" height="32" rx="4" transform="rotate(16 24 -80)"/></g></g>
+      <rect x="-40" y="-26" width="80" height="12" rx="6" fill="#6E768C"/>`,
+    dispensadorBebidas: () => `${sombra(84, 12, 4)}
+      <rect x="-82" y="-268" width="164" height="268" rx="20" fill="#C8432F"/><rect x="-82" y="-274" width="164" height="268" rx="20" fill="#FF6B57"/>
+      <rect x="-66" y="-258" width="132" height="44" rx="10" fill="#FFF7E8"/><text x="0" y="-227" text-anchor="middle" font-size="24" font-weight="700" fill="#FF6B57">BEBIDAS</text>
+      <g><circle cx="-40" cy="-178" r="20" fill="#FFC83D"/><circle cx="0" cy="-178" r="20" fill="#74C365"/><circle cx="40" cy="-178" r="20" fill="#5AB8F0"/></g>
+      <rect x="-47" y="-144" width="14" height="24" rx="5" fill="#FFF7E8"/><rect x="-7" y="-144" width="14" height="32" rx="5" fill="#FFF7E8"/><rect x="33" y="-144" width="14" height="24" rx="5" fill="#FFF7E8"/>
+      <rect x="-66" y="-98" width="132" height="62" rx="12" fill="#3B3350"/><rect x="-54" y="-88" width="44" height="42" rx="8" fill="#CFF1F3"/><rect x="2" y="-88" width="52" height="42" rx="8" fill="#CFF1F3"/>
+      <rect x="-70" y="-22" width="140" height="14" rx="7" fill="#C8432F"/><rect x="-22" y="-30" width="44" height="10" rx="5" fill="#C8432F"/>`,
+    bandejaComida: () => `${sombra(92, 12, 4)}
+      <ellipse cx="0" cy="-10" rx="88" ry="22" fill="#E0A31C"/><ellipse cx="0" cy="-18" rx="88" ry="22" fill="#FFC83D"/>
+      <ellipse cx="0" cy="-20" rx="72" ry="16" fill="#FFE08A"/>
+      <g transform="translate(-46 -42)"><ellipse cx="0" cy="2" rx="28" ry="12" fill="#E7B07A"/><rect x="-22" y="-10" width="44" height="14" rx="7" fill="#74C365"/><ellipse cx="0" cy="-12" rx="26" ry="12" fill="#FF9F43"/><circle cx="-10" cy="-16" r="2.5" fill="#FFF7E8"/><circle cx="6" cy="-12" r="2.5" fill="#FFF7E8"/><circle cx="14" cy="-18" r="2.5" fill="#FFF7E8"/></g>
+      <g transform="translate(34 -44)"><path d="M-18 -14 L18 -22 L22 14 L-14 22 Z" fill="#E8503F"/><path d="M-10 -12 L10 -16 L12 12 L-8 16 Z" fill="#FF6B57"/><path d="M-8 0 L8 -4" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(70 -44)"><path d="M-10 -8 h20 l-4 34 h-12 Z" fill="#5AB8F0"/><path d="M-11 0 h22" stroke="#FFF7E8" stroke-width="5"/><ellipse cx="0" cy="-10" rx="12" ry="4" fill="#CFF1F3"/><path d="M4 -14 l6 -12" stroke="#FF6B57" stroke-width="4" stroke-linecap="round"/></g>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -1116,6 +1165,14 @@
     D('zapatero', 'Zapatero', 'tienda', 190, 132, 'piso'),
     D('sombreros', 'Exhibidor de sombreros', 'tienda', 160, 232, 'piso'),
     D('cartelTienda', 'Cartel de moda', 'tienda', 190, 136, 'pared'),
+    // comida rápida
+    D('mostradorComida', 'Mostrador de comida', 'comida', 246, 204, 'piso'),
+    D('mesaComida', 'Mesa de comida rápida', 'comida', 220, 160, 'piso'),
+    D('banqueta', 'Banqueta', 'comida', 100, 160, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -16 } }),
+    D('cartelMenu', 'Cartel del menú', 'comida', 240, 146, 'pared'),
+    D('freidora', 'Freidora', 'comida', 160, 214, 'piso'),
+    D('dispensadorBebidas', 'Dispensador de bebidas', 'comida', 170, 282, 'piso'),
+    D('bandejaComida', 'Bandeja de comida', 'comida', 190, 82, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -1137,6 +1194,7 @@
     { id: 'almacen', nombre: 'Almacén' },
     { id: 'centro', nombre: 'Centro' },
     { id: 'tienda', nombre: 'Tienda' },
+    { id: 'comida', nombre: 'Comida' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -1326,7 +1384,20 @@
       { uid: 't9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 0, x: 560, y: 870, sentado: null }, { idx: 2, x: 900, y: 872, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, almacen: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [almacenDefecto()] }, centro: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [centroDefecto()] }, tienda: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [tiendaDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function comidaDefecto() {
+    return { tipo: 'interior', fondo: 2, items: [
+      { uid: 'f1', t: 'alfombra', x: 800, y: 816, esc: 1, flip: 1 },
+      { uid: 'f2', t: 'cartelMenu', x: 800, y: 364, esc: 1, flip: 1 },
+      { uid: 'f3', t: 'freidora', x: 380, y: 770, esc: 1, flip: 1 },
+      { uid: 'f4', t: 'mostradorComida', x: 700, y: 760, esc: 1, flip: 1 },
+      { uid: 'f5', t: 'dispensadorBebidas', x: 980, y: 742, esc: 1, flip: 1 },
+      { uid: 'f6', t: 'mesaComida', x: 1230, y: 800, esc: 1, flip: 1 },
+      { uid: 'f7', t: 'banqueta', x: 1060, y: 852, esc: 1, flip: 1 },
+      { uid: 'f8', t: 'bandejaComida', x: 1440, y: 812, esc: 1, flip: 1 },
+      { uid: 'f9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 3, x: 1060, y: 852, sentado: { uid: 'f7', slot: 0 } }, { idx: 1, x: 860, y: 874, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, almacen: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [almacenDefecto()] }, centro: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [centroDefecto()] }, tienda: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [tiendaDefecto()] }, comida: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [comidaDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();
