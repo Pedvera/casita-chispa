@@ -61,7 +61,7 @@
         </g>
         <text x="800" y="878" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}" opacity=".62">Se juega sin conexión · sin puntajes · a tu manera</text>
         ${CC.htmlGrano(0.5)}
-        ${CC.htmlControles({})}
+        ${CC.htmlControles({ menu: false })}
       </g>`;
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {

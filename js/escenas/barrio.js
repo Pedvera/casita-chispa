@@ -195,7 +195,7 @@
   // ---------------------------------------------------------------- escena
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
-  const L_MUNDO = 3200;
+  const L_MUNDO = 4096;
   let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {
@@ -401,8 +401,8 @@
   }
   function botonesCieloHTML() {
     const m = CC.estado.mundo || { noche: false, clima: 0 }, cl = m.clima || 0;
-    return CC.botonUI({ x: 1130, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: m.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: m.noche ? 'Cambiar a día' : 'Cambiar a noche' }) +
-      CC.botonUI({ x: 1222, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA_B[cl], accion: 'clima', etiqueta: SIGUE_CLIMA_B[cl] });
+    return CC.botonUI({ x: 1100, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: m.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: m.noche ? 'Cambiar a día' : 'Cambiar a noche' }) +
+      CC.botonUI({ x: 1184, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA_B[cl], accion: 'clima', etiqueta: SIGUE_CLIMA_B[cl] });
   }
   function pintarBotonesCielo() { const c = raizRef && raizRef.querySelector('#botones-cielo'); if (c) c.innerHTML = botonesCieloHTML(); }
   function aplicarCieloBarrio() {

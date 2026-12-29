@@ -25,7 +25,7 @@
   let posRuntime = {}, camX = 0, bordeCam = 0, rafCam = null, ultimoPuntero = null;
 
   const casa = () => edificioId === 'casa' ? CC.estado.casa : CC.estado.edificios[edificioId];
-  const packsDeEdificio = () => edificioId === 'casa' ? PACKS : PACKS.filter(p => ['escuela', 'muebles', 'fiesta'].indexOf(p.id) >= 0);
+  const packsDeEdificio = () => edificioId === 'casa' ? PACKS : PACKS.filter(p => [edificioId, 'muebles', 'fiesta'].indexOf(p.id) >= 0);
   const piso = () => casa().pisos[casa().piso];
   const esPatio = p => p && p.tipo === 'patio';
   const interiores = () => casa().pisos.map((p, i) => ({ p, i })).filter(o => !esPatio(o.p));
@@ -246,8 +246,8 @@
     // flechas de cámara
     s += CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Mirar hacia la izquierda' });
     s += CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Mirar hacia la derecha' });
-    s += CC.botonUI({ x: 1130, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: c.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: c.noche ? 'Cambiar a día' : 'Cambiar a noche' });
-    s += CC.botonUI({ x: 1222, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA[c.clima || 0], accion: 'clima', etiqueta: SIGUE_CLIMA[c.clima || 0] });
+    s += CC.botonUI({ x: 1100, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: c.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: c.noche ? 'Cambiar a día' : 'Cambiar a noche' });
+    s += CC.botonUI({ x: 1184, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA[c.clima || 0], accion: 'clima', etiqueta: SIGUE_CLIMA[c.clima || 0] });
     // pisos interiores (de abajo hacia arriba)
     ints.forEach((o, k) => {
       const y = 586 - k * 58, act = o.i === c.piso;

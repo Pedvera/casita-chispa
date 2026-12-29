@@ -159,6 +159,8 @@
         </g>
       </g>`;
     }
+    if (op.menu !== false) s += botonGlobal('menu', 1352, 78, 38, { etiqueta: 'Volver al menú principal', icono: 'casa' });
+    s += botonGlobal('cerrar', 1272, 78, 38, { etiqueta: 'Cerrar el juego', icono: 'equis' });
     s += botonGlobal('sonido', 1522, 78, 38, { etiqueta: CC.estado.sonido ? 'Silenciar sonido' : 'Activar sonido' });
     s += botonGlobal('pantalla', 1432, 78, 38, { etiqueta: 'Pantalla completa' });
     s += '</g>';
@@ -512,6 +514,12 @@
     const accion = btn.getAttribute('data-global');
     if (accion === 'volver') {
       CC.ir('barrio', { x: 78, y: 78 });
+    } else if (accion === 'menu') {
+      CC.ir('inicio', { x: 1352, y: 78 });
+    } else if (accion === 'cerrar') {
+      CC.Sonido.tap();
+      try { window.close(); } catch (err) {}
+      esperar(260, () => { if (!document.hidden) burbuja(1300, 190, 'Usá Alt + F4 para cerrar', { fs: 28, dur: 2400 }); });
     } else if (accion === 'sonido') {
       CC.estado.sonido = !CC.estado.sonido;
       CC.Sonido.silenciar(!CC.estado.sonido);

@@ -95,8 +95,31 @@
       techo: (a, b) => `<rect x="${a * 0.3}" y="${b * 0.3}" width="6" height="46" fill="#C9965C"/><path d="M${a * 0.3 + 6} ${b * 0.3 + 2} L${a * 0.3 + 40} ${b * 0.3 + 12} L${a * 0.3 + 6} ${b * 0.3 + 24} Z" fill="#FF6B57"/><circle cx="${a * 0.68}" cy="${b * 0.62}" r="22" fill="#FFF7E8" stroke="#FFC83D" stroke-width="6"/><path d="M${a * 0.68} ${b * 0.62 - 12} V${b * 0.62} L${a * 0.68 + 10} ${b * 0.62 + 5}" stroke="#2E2545" stroke-width="4.5" stroke-linecap="round" fill="none"/>`,
     });
   }
+  function isoHospital() {
+    return edif({
+      bx: 2700, by: 776, A: 160, B: 150, H: 176, cL: '#FFFFFF', cR: '#E4EEF5', cT: '#FF6B57', icono: 'corazon', nombre: 'Hospital', escena: 'casa', edificio: 'hospital', aria: 'Entrar al Hospital',
+      izq: (a, h) => `<rect x="18" y="${-h + 44}" width="44" height="44" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/><rect x="78" y="${-h + 44}" width="44" height="44" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/>
+        <rect x="102" y="-138" width="40" height="13" rx="6" fill="#FF6B57"/><rect x="115" y="-151" width="13" height="40" rx="6" fill="#FF6B57"/>
+        <rect x="16" y="-96" width="52" height="96" rx="16" fill="#5AB8F0"/><rect x="25" y="-86" width="34" height="36" rx="9" fill="#CFF1F3"/><circle cx="56" cy="-48" r="4.5" fill="#FFF7E8"/>`,
+      der: (b, h) => `<rect x="22" y="${-h + 46}" width="44" height="46" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/><rect x="82" y="${-h + 46}" width="44" height="46" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/>
+        <rect x="52" y="-96" width="48" height="14" rx="6" fill="#FF6B57"/><rect x="69" y="-110" width="14" height="42" rx="6" fill="#FF6B57"/>
+        <path d="M20 -54 H132" stroke="#D6E2EA" stroke-width="7" stroke-linecap="round"/>`,
+    });
+  }
+  function isoSuper() {
+    return edif({
+      bx: 3270, by: 790, A: 160, B: 146, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF8FB8', icono: 'regalo', nombre: 'Supermercado', escena: 'casa', edificio: 'super', aria: 'Entrar al Supermercado',
+      izq: (a, h) => `${toldas(8, -h + 44, a - 16, 26, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="16" y="-126" width="34" height="54" rx="8" fill="#CFF1F3"/><circle cx="26" cy="-104" r="7" fill="#FF8FB8"/><circle cx="40" cy="-98" r="7" fill="#FFC83D"/>
+        <rect x="62" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="108" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M82 -86 H118" stroke="#FFF7E8" stroke-width="5"/>`,
+      der: (b, h) => `${toldas(8, -h + 44, b - 16, 26, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="20" y="-132" width="106" height="74" rx="14" fill="#CFF1F3"/><path d="M20 -94 H126" stroke="#FFF7E8" stroke-width="6"/>
+        <circle cx="38" cy="-112" r="11" fill="#FF6B57"/><rect x="54" y="-124" width="20" height="24" rx="5" fill="#FFC83D"/><rect x="80" y="-126" width="18" height="26" rx="5" fill="#2EC4B6"/><circle cx="110" cy="-112" r="11" fill="#8A6BE0"/>
+        <circle cx="40" cy="-76" r="11" fill="#74C365"/><rect x="58" y="-86" width="22" height="20" rx="5" fill="#FF8FB8"/><circle cx="98" cy="-76" r="11" fill="#FF9F43"/>`,
+    });
+  }
   function fuenteIso() {
-    const x = 2720, y = 792;
+    const x = 3660, y = 796;
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
       <ellipse cx="0" cy="-8" rx="124" ry="40" fill="#C9D0E0"/><ellipse cx="0" cy="-14" rx="116" ry="36" fill="#FFF7E8"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="#5AB8F0"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
       <rect x="-12" y="-84" width="24" height="66" rx="9" fill="#FFF7E8"/><ellipse cx="0" cy="-86" rx="52" ry="16" fill="#FFF7E8"/><ellipse cx="0" cy="-88" rx="42" ry="10" fill="#5AB8F0"/>
@@ -105,28 +128,28 @@
   }
 
   function html() {
-    const L = 3200;
+    const L = 4096;
     // baldosas rombales (patrón periódico cada 128 px → sin costura al dar la vuelta)
     let losas = '';
     for (let r = 0; r < 7; r++) {
       const cy = 652 + r * 36;
-      for (let c = -1; c < 26; c++) {
+      for (let c = -1; c < 34; c++) {
         const cx = c * 128 + (r % 2 ? 64 : 0);
         const relleno = (r + c) % 3 === 0 ? 'fill="#93DA88" opacity=".45"' : 'fill="none"';
         losas += `<path d="M${cx} ${cy - 20} L${cx + 64} ${cy} L${cx} ${cy + 20} L${cx - 64} ${cy} Z" ${relleno} stroke="#7ACC6E" stroke-width="4" opacity=".5"/>`;
       }
     }
     return `
-      <path d="M0 604 Q400 566 800 604 T1600 604 T2400 604 T${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
-      <path d="M0 646 Q400 612 800 646 T1600 646 T2400 646 T${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
+      <path d="M0 604 Q400 566 800 604 T1600 604 T2400 604 T3200 604 T${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
+      <path d="M0 646 Q400 612 800 646 T1600 646 T2400 646 T3200 646 T${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
       ${losas}
-      <path d="M0 760 Q400 742 800 760 T1600 760 T2400 760 T3200 760 L3200 822 Q2400 804 1600 822 T800 822 T0 822 Z" fill="#FFE9CC"/>
-      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60"/></g>
-      ${arbolIso(690, 766, 1.05, '#57B85C')}${arbolIso(1264, 752, 0.95, '#4BAE52')}${arbolIso(1850, 768, 1.05, '#57B85C')}${arbolIso(2470, 760, 0.95, '#4BAE52')}${arbolIso(3060, 800, 1.1, '#57B85C')}
-      ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2910, 828, '#FFC83D')}${matita(120, 838, '#FF8FB8')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}
+      <path d="M0 760 Q400 742 800 760 T1600 760 T2400 760 T3200 760 T4000 760 T${L} 760 L${L} 822 Q${L - 400} 804 ${L - 800} 822 T2400 822 T1600 822 T800 822 T0 822 Z" fill="#FFE9CC"/>
+      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60 M3600 786 h80 M3980 780 h50"/></g>
+      ${arbolIso(690, 766, 1.05, '#57B85C')}${arbolIso(1264, 752, 0.95, '#4BAE52')}${arbolIso(1850, 768, 1.05, '#57B85C')}${arbolIso(2440, 760, 0.95, '#4BAE52')}${arbolIso(3010, 800, 1.0, '#57B85C')}${arbolIso(3940, 800, 1.1, '#4BAE52')}
+      ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(3860, 842, '#FFC83D')}${matita(120, 838, '#FF8FB8')}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}
       ${fuenteIso()}
-      <g transform="translate(1190 868)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
+      <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
       <g data-gato-hub="1" role="button" tabindex="0" aria-label="Acariciar al gatito">${A.gatito(1340, 872, 0.92)}</g>`;
   }
