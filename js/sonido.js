@@ -170,7 +170,36 @@
       bajos: [[41, 0], [41, 3], [41, 4], [38, 8], [38, 11], [38, 12], [34, 16], [34, 19], [34, 20], [36, 24], [36, 27], [36, 28], [36, 30]],
       shaker: 'todos', toms: [0, 4, 8, 12, 16, 20, 24, 28], palmas: [2, 6, 10, 14, 18, 22, 26, 30],
     },
+    rock: {
+      bpm: 126, clave: 'Em', voz: 'rock',
+      melodia: [64, 64, 67, 64, 69, 67, 64, null, 62, 62, 64, 62, 59, null, 62, null, 64, 64, 67, 64, 69, 71, 69, 67, 62, 64, 62, 59, 57, null, 59, null],
+      bajos: [[40, 0], [40, 2], [40, 4], [40, 6], [38, 8], [38, 10], [38, 12], [38, 14], [40, 16], [40, 18], [40, 20], [40, 22], [38, 24], [38, 26], [36, 28], [38, 30]],
+      shaker: 'todos', toms: [0, 4, 8, 12, 16, 20, 24, 28], palmas: [2, 6, 10, 14, 18, 22, 26, 30],
+    },
+    circo: {
+      bpm: 136, clave: 'C',
+      melodia: [72, 76, 79, 76, 72, 76, 79, 84, 81, 77, 74, 77, 81, 84, 81, 77, 79, 76, 72, 76, 79, 84, 88, 84, 79, 76, 74, 71, 72, 76, 72, null],
+      bajos: [[48, 0], [43, 2], [48, 4], [43, 6], [48, 8], [43, 10], [48, 12], [43, 14], [41, 16], [48, 18], [41, 20], [48, 22], [43, 24], [50, 26], [43, 28], [50, 30]],
+      shaker: 'offs', toms: [0, 4, 8, 12, 16, 20, 24, 28], campana: [2, 6, 10, 14, 18, 22, 26, 30],
+    },
+    cajita: {
+      bpm: 86, clave: 'F', voz: 'cajita',
+      melodia: [77, null, 81, null, 84, null, 81, 79, 77, null, 74, null, 72, null, null, null, 77, 79, 81, 84, 86, 84, 81, 79, 77, 76, 77, null, 72, null, null, null],
+      bajos: [[41, 0], [45, 8], [41, 16], [36, 24]], shaker: 'nunca',
+    },
   };
+  function vozCajita(f, t, dur, vol) {
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2.01;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ganMusica); o2.connect(g); o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function vozRock(f, t, dur, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ganMusica); o.start(t); o.stop(t + dur + 0.05);
+  }
 
   function vozMarimba(f, t, dur, vol) {
     const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
@@ -207,7 +236,11 @@
 
   function tocarPaso(def, i, t, pasoDur) {
     const m = def.melodia[i];
-    if (m) vozMarimba(midi(m), t, pasoDur * 2.6, 0.2);
+    if (m) {
+      if (def.voz === 'cajita') vozCajita(midi(m), t, pasoDur * 3.6, 0.2);
+      else if (def.voz === 'rock') { vozRock(midi(m), t, pasoDur * 1.7, 0.08); vozMarimba(midi(m), t, pasoDur * 1.5, 0.13); }
+      else vozMarimba(midi(m), t, pasoDur * 2.6, 0.2);
+    }
     if (def.shaker === 'todos' || (def.shaker === 'offs' && i % 2 === 1)) vozRuido(t, 0.035, i % 2 ? 0.045 : 0.03, 'highpass', 6500, 0.7);
     if (def.campana && def.campana.includes(i)) {
       const o = ctx.createOscillator(), g = ctx.createGain();

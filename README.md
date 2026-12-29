@@ -14,6 +14,8 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Vestidor](capturas/02-vestidor.png) | ![Salón Mágico](capturas/04-salon-listo.png) |
 | ![Heladería](capturas/06-heladeria-probar.png) | ![Mi Casa](capturas/07-casa.png) |
 | ![Constructor de la casa](capturas/10-casa-diseno.png) | ![Piso de Navidad](capturas/11-casa-navidad.png) |
+| ![Pantalla de inicio](capturas/12-inicio.png) | ![Barrio explorable](capturas/13-barrio-mundo.png) |
+| ![Patio con lluvia](capturas/14-patio-lluvia.png) | |
 
 ---
 
@@ -33,11 +35,15 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 3. La primera vez necesita internet; después queda guardado en el celular y se abre sin conexión, a pantalla completa y en horizontal.
 4. **APK Android:** el proyecto Android (WebView offline, sin permisos de internet) está en `android/` y `.github/workflows/apk.yml` lo compila y lo publica en [Releases](https://github.com/Pedvera/casita-chispa/releases) con el tag `apk-v1.1`. Para que se compile, GitHub Actions tiene que poder ejecutarse en la cuenta (si aparece “account is locked due to a billing issue”, se destraba en GitHub → Settings → Billing and plans). Luego: pestaña **Actions → APK Android → Run workflow**. El archivo queda en `https://github.com/Pedvera/casita-chispa/releases/latest/download/CasitaChispa.apk`; se descarga en el celular, se abre y se acepta instalar de “origen desconocido”. Mientras tanto, la opción 2 (instalar la PWA desde Chrome) ya deja el juego como app con ícono y sin conexión.
 
-### El Barrio (pantalla principal)
+### Pantalla de inicio
 
-- Tres lugares para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**.
-- Los cuatro personajes de abajo son la “familia”. Tocá cualquiera (o el lápiz) para abrir el **Vestidor**.
-- El gatito también responde si lo tocás.
+- Al abrir el juego aparece el nombre **Casita Chispa**, los cuatro personajes y el botón **¡Jugar!** para entrar al barrio.
+
+### El Barrio: un mundo para recorrer
+
+- El barrio es **más ancho que la pantalla y da vueltas** (se repite sin fin): deslizalo arrastrando el fondo, con la **rueda del mouse**, con las **flechas** de arriba o acercando el mouse a los bordes. Abajo hay puntitos que indican en qué parte del barrio estás.
+- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería**; además hay una plaza con fuente, banco, faroles, árboles, flores y una cometa.
+- Los cuatro personajes (junto a Mi Casa) abren el **Vestidor** al tocarlos; el gatito también responde.
 
 ### Vestidor (y Salón Mágico)
 
@@ -56,21 +62,24 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 - Elegí cliente, **envase** (cono, vaso o copa), hasta 4 **bolas** entre 6 sabores y 8 **toppings**; apretá **¡Probar!** y el cliente recibe y prueba su helado. El timbre dorado suena.
 
-### Mi Casa: jugar y diseñar
+### Mi Casa: casa ancha con patio, ascensor, clima y constructor
 
-La casa ahora se puede **armar y cambiar**:
+La casa es **más ancha que la pantalla**: se recorre arrastrando el fondo, con la rueda del mouse, con las flechas de arriba, con el mouse en los bordes o (en pantallas táctiles) deslizando. Hay una **puerta al patio** y un **ascensor** al final de la casa (también se puede usar el botón + para crear pisos).
 
-- Botón **Diseñar** (arriba al centro) entra al modo constructor; **Jugar** vuelve al modo de juego. Todo se guarda automáticamente.
-- **Catálogo de muebles** (bandeja de abajo) con 5 paquetes y 44 objetos:
-  - **Muebles:** sillón, cama, mesa de galletas, mesa ratona, silla, sillón chico, tele con mueble, heladera, cocina, lámpara, planta con flores, radio, estante, alfombra y ventana.
-  - **Navidad:** árbol, chimenea, Papá Noel, muñeco de nieve, regalos, trineo, corona navideña y guirnalda de luces.
-  - **Halloween:** calabaza, fantasma, lápida, escoba mágica, gato negro, telaraña, caldero y monstruo.
-  - **Mascotas:** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero.
-  - **Fiesta:** torta, globos, piñata, banderines y parlante.
-- Tocá un objeto del catálogo y aparece en la casa. En modo Diseñar, tocá cualquier mueble para **moverlo** (arrastrando) y usar la barra que aparece arriba: **duplicar, dar vuelta, agrandar, achicar y borrar**.
-- **Varios pisos:** con el botón **+** (derecha) agregás pisos (hasta 4) y con los botones **1, 2, 3, 4** cambiás de piso. El tacho rojo quita el piso actual si está vacío. Cada piso tiene su propio fondo (5 opciones: Crema, Menta, Rosa, Lila y Cielo) y sus propios muebles y personajes.
-- En modo **Jugar**: arrastrá personajes (se sientan en sillones, sillas y camas; tocá a alguien sentado para que se baje), traé o sacá personajes con los avatares de arriba, y tocá los muebles para que pasen cosas: la tele cambia de canal, la radio o el parlante ponen música y todos bailan, la lámpara y la chimenea se prenden, la planta florece, el árbol y las guirnaldas se iluminan, la calabaza brilla, el fantasma dice “¡Buu!”, Papá Noel saluda, la mesa de galletas da de comer, la torta y la piñata tiran confeti, las mascotas hacen su sonido… y más.
-- El botón de **luna/sol** cambia entre día y noche (de noche se lucen las luces).
+- Botón **Diseñar** (arriba al centro) entra al constructor; **Jugar** vuelve al modo de juego. Todo se guarda automáticamente.
+- **Catálogo** con 6 paquetes y **53 objetos**:
+  - **Muebles (17):** sillón, cama, mesa de galletas, mesa ratona, silla, sillón chico, tele con mueble, **ascensor**, **puerta al patio**, heladera, cocina, lámpara, planta con flores, radio, estante, alfombra y ventana.
+  - **Navidad (8):** árbol, chimenea, Papá Noel, muñeco de nieve, regalos, trineo, corona navideña y guirnalda de luces.
+  - **Halloween (8):** calabaza, fantasma, lápida, escoba mágica, gato negro, telaraña, caldero y monstruo.
+  - **Mascotas (8):** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero.
+  - **Fiesta (5):** torta, globos, piñata, banderines y parlante.
+  - **Patio (7):** hamaca, pileta con patito, parrilla, mesa con sombrilla, reposera, columpio y farol de jardín.
+- Tocá un objeto del catálogo y aparece; en modo Diseñar, tocá un mueble para **moverlo** y usar la barra de arriba: **duplicar, dar vuelta, agrandar, achicar y borrar**.
+- **El Patio:** es un lugar al aire libre con cielo, sol, nubes, cerco, césped y flores, con sus propios muebles y personajes. Se entra con el botón verde del sol (a la derecha), con la **puerta al patio** o con la puerta que está en el patio para volver a la casa.
+- **Varios pisos y ascensor:** con **+** agregás hasta **6 pisos** interiores y con los botones numerados cambiás de piso. El **ascensor** (tocándolo en modo Jugar) abre sus puertas y te lleva al piso siguiente. El tacho rojo quita un piso interior vacío. Cada piso tiene su fondo (Crema, Menta, Rosa, Lila o Cielo), sus muebles y sus personajes.
+- **Clima y día/noche:** el botón de **luna/sol** cambia de día a noche y el botón de **clima** alterna entre **sol, lluvia y nieve**. En el patio se ve llover o nevar de verdad; en el interior el clima se asoma por la ventana.
+- **Caminar:** cuando arrastrás a un personaje, mueve las piernas y los brazos como si caminara.
+- **En modo Jugar**: los personajes se sientan en sillones, sillas, camas, hamacas y reposeras; tocá a alguien sentado para que se baje. Tocá los muebles: la tele cambia de canal, la **radio o el parlante** prenden música y van rotando entre **4 ritmos** (fiesta, rock, circo y musiquita) hasta apagarse; la lámpara, el farol y la chimenea se prenden; la planta florece; el árbol y las guirnaldas se iluminan; la calabaza brilla; el fantasma asusta; Papá Noel saluda; la mesa da galletas; la torta y la piñata tiran confeti; la pileta salpica; el columpio se hamaca; las mascotas hacen su sonido… y más.
 
 ### Para reiniciar los personajes
 
@@ -82,11 +91,12 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
 - **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio y la casa armada (pisos, muebles y personajes). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.1`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.3`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **Cámara y mundo**: el barrio (`barrio.js`) es un mundo de 3200 px que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso. El estado de la casa (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`).
 - **Archivos**:
   - `index.html`, `css/estilo.css`, `css/fredoka.css`
   - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 44 objetos y estado de la casa), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos)
-  - `js/escenas/barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
+  - `js/escenas/inicio.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
   - `sw.js`, `manifest.webmanifest`, `iconos/`, `capturas/`
   - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
 - **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).

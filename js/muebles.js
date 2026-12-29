@@ -184,6 +184,10 @@
           <path d="M-152 -52 Q-50 -88 60 -72 T152 -82 L152 -52 Z" fill="#243E5C"/>
           <rect x="-150" y="-350" width="12" height="298" fill="#3B4B7C"/><rect x="-152" y="-178" width="304" height="12" fill="#3B4B7C"/>
         </g>
+        <g class="vista-lluvia"><rect x="-152" y="-352" width="304" height="300" fill="#5B6B8C" opacity=".45"/>
+          <g stroke="#E6F2FF" stroke-width="5" stroke-linecap="round" opacity=".85">${Array.from({ length: 16 }, (_, k) => `<path d="M${-140 + (k % 8) * 38 + (k > 7 ? 16 : 0)} ${-336 + ((k * 53) % 230)} l-10 26"/>`).join('')}</g></g>
+        <g class="vista-nieve"><rect x="-152" y="-352" width="304" height="300" fill="#BFD8EE" opacity=".35"/>
+          <g fill="#FFFFFF">${Array.from({ length: 22 }, (_, k) => `<circle cx="${-140 + ((k * 67) % 280)}" cy="${-340 + ((k * 97) % 270)}" r="${4 + (k % 3)}"/>`).join('')}</g></g>
       </g>
       <rect x="-190" y="-42" width="380" height="26" rx="13" fill="#FFF7E8"/><rect x="-176" y="-22" width="352" height="12" rx="6" fill="#E6D2B0"/>
       <rect x="-184" y="-382" width="368" height="16" rx="8" fill="#FFC83D"/><circle cx="-190" cy="-374" r="14" fill="#FFC83D"/><circle cx="190" cy="-374" r="14" fill="#FFC83D"/>
@@ -446,6 +450,75 @@
       <circle cx="0" cy="-84" r="24" fill="#2B2340"/><circle cx="0" cy="-84" r="13" fill="#5AB8F0"/><circle cx="0" cy="-84" r="5" fill="#2B2340"/>
       <g class="luces"><circle cx="-30" cy="-212" r="6" fill="#FF6B57"/><circle cx="-10" cy="-212" r="6" fill="#FFC83D"/><circle cx="10" cy="-212" r="6" fill="#2EC4B6"/><circle cx="30" cy="-212" r="6" fill="#FF8FB8"/></g>
       <circle cx="46" cy="-40" r="6" fill="#74C365" class="luz-radio"/>`,
+    // ===== PATIO Y ASCENSOR =====
+    ascensor: () => `<ellipse cx="0" cy="4" rx="150" ry="14" fill="#1E1830" opacity=".12"/>
+      <rect x="-138" y="-452" width="276" height="456" rx="30" fill="#5B4B96"/><rect x="-138" y="-456" width="276" height="452" rx="30" fill="#8A7BC8"/>
+      <rect x="-104" y="-424" width="208" height="412" rx="18" fill="#463A74"/>
+      <g class="ascensor-puertas">
+        <g class="ascensor-puerta-izq"><rect x="-98" y="-416" width="97" height="400" rx="10" fill="#FFD45C"/><rect x="-88" y="-404" width="70" height="150" rx="10" fill="#FFE08A" opacity=".55"/><circle cx="-14" cy="-210" r="5" fill="#C9965C"/></g>
+        <g class="ascensor-puerta-der"><rect x="1" y="-416" width="97" height="400" rx="10" fill="#FFD45C"/><rect x="16" y="-404" width="70" height="150" rx="10" fill="#FFE08A" opacity=".55"/><circle cx="14" cy="-210" r="5" fill="#C9965C"/></g>
+      </g>
+      <rect x="-128" y="-478" width="256" height="36" rx="14" fill="#FFC83D"/>
+      <path d="M-46 -468 l-12 14 h24 Z" fill="#2E2545"/><circle cx="-8" cy="-460" r="9" fill="#74C365"/><circle cx="22" cy="-460" r="6" fill="#2E2545"/>
+      <circle cx="50" cy="-186" r="24" fill="#463A74"/><circle cx="50" cy="-186" r="18" fill="#FF6B57"/><path d="M50 -198 V-174 M42 -186 H58" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round" opacity="0"/>
+      <rect x="-138" y="-14" width="276" height="18" rx="9" fill="#6C5CA8"/>`,
+    puerta: () => `<ellipse cx="0" cy="4" rx="74" ry="10" fill="#1E1830" opacity=".12"/>
+      <rect x="-48" y="2" width="96" height="16" rx="7" fill="#FFC83D"/>
+      <path d="M-62 0 V-236 Q-62 -286 0 -286 Q62 -286 62 -236 V0 Z" fill="#FFF7E8"/>
+      <path d="M-46 0 V-238 Q-46 -268 0 -268 Q46 -268 46 -238 V0 Z" fill="#2EC4B6"/>
+      <rect x="-28" y="-236" width="56" height="86" rx="18" fill="#CFF1F3"/><path d="M-16 -224 L4 -224 M8 -212 L-2 -212" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      ${K(0, -122, 13, '#FFF7E8')}<circle cx="30" cy="-84" r="6.5" fill="#FFC83D"/>
+      <path d="M-62 -286 Q0 -306 62 -286" stroke="#FFC83D" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="-298" r="9" fill="#FFC83D"/>`,
+    hamaca: () => `${sombra(150, 14, 4)}
+      <rect x="-156" y="-214" width="22" height="214" rx="10" fill="#B98A55"/><rect x="134" y="-214" width="22" height="214" rx="10" fill="#B98A55"/>
+      <path d="M-146 -198 Q-112 -150 -92 -132 M146 -198 Q112 -150 92 -132" stroke="#E7D2B4" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-134 -168 Q-72 -64 0 -68 Q72 -64 134 -168 Q64 -118 0 -118 Q-64 -118 -134 -168 Z" fill="#FF8FB8"/>
+      <path d="M-108 -128 Q0 -78 108 -128 M-84 -150 Q0 -108 84 -150" stroke="#FFB6D2" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-134 -168 Q-72 -64 0 -68 Q72 -64 134 -168" fill="none" stroke="#E36C98" stroke-width="6" stroke-linecap="round"/>`,
+    pileta: () => `${sombra(176, 16, 4)}
+      <path d="M-172 -74 Q-166 -6 0 -4 Q166 -6 172 -74 Z" fill="#E36C98"/>
+      <ellipse cx="0" cy="-74" rx="172" ry="64" fill="#FF8FB8"/>
+      <ellipse cx="0" cy="-78" rx="146" ry="50" fill="#2F9FDB"/>
+      <ellipse cx="0" cy="-78" rx="146" ry="50" fill="none" stroke="#7FD3F0" stroke-width="7" opacity=".7"/>
+      <path d="M-98 -92 Q-64 -108 -30 -100 M18 -66 Q52 -80 92 -70" stroke="#CFF1F3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="-58" cy="-86" rx="24" ry="12" fill="none" stroke="#FFC83D" stroke-width="10"/>
+      <g><ellipse cx="40" cy="-92" rx="20" ry="15" fill="#FFD45C"/><circle cx="60" cy="-106" r="12" fill="#FFD45C"/><path d="M70 -108 L86 -104 L70 -99 Z" fill="#FF9F43"/><circle cx="63" cy="-109" r="2.6" fill="#2B2233"/></g>
+      <path d="M-136 -60 L-136 -96 M-120 -52 L-120 -88 M-104 -48 L-104 -84 M104 -48 L104 -84 M120 -52 L120 -88 M136 -60 L136 -96" stroke="#FFB6D2" stroke-width="12" stroke-linecap="round" opacity=".8"/>`,
+    parrilla: () => `${sombra(88, 12, 4)}
+      <path d="M-56 -86 L-78 -8 M56 -86 L78 -8 M-30 -80 L-54 -18 M30 -80 L54 -18" stroke="#3B3350" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="-74" cy="-8" r="11" fill="#3B3350"/><circle cx="74" cy="-8" r="11" fill="#3B3350"/>
+      <path d="M-86 -150 Q-86 -64 0 -60 Q86 -64 86 -150 Z" fill="#3B3350"/><path d="M-66 -128 Q-60 -82 -20 -72" stroke="#5B4F78" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="0" cy="-150" rx="90" ry="20" fill="#5B4F78"/><ellipse cx="0" cy="-152" rx="74" ry="13" fill="#2B2233"/>
+      <path d="M-58 -156 H58 M-50 -148 H50" stroke="#C9C2E0" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M-86 -150 Q-86 -214 0 -218 Q86 -214 86 -150" fill="#E8505F"/><path d="M-86 -150 Q-86 -214 0 -218 Q86 -214 86 -150" fill="none" stroke="#C8432F" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="-22" y="-236" width="44" height="14" rx="7" fill="#FFC83D"/>
+      <g class="vapor"><path d="M-30 -190 Q-42 -212 -30 -232 M0 -194 Q-12 -218 0 -242 M30 -190 Q18 -212 30 -232" stroke="#FFFDF8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/></g>`,
+    mesaJardin: () => `${sombra(120, 14, 4)}
+      <rect x="-18" y="-300" width="36" height="276" rx="12" fill="#C9965C"/>
+      <ellipse cx="0" cy="-4" rx="86" ry="16" fill="#8A5433"/><ellipse cx="0" cy="-12" rx="86" ry="16" fill="#B98A55"/>
+      <ellipse cx="0" cy="-140" rx="122" ry="30" fill="#E3CFAE"/><ellipse cx="0" cy="-150" rx="122" ry="30" fill="#FFF7E8"/>
+      <g transform="translate(0 -160)"><path d="M-142 0 Q-136 -86 0 -96 Q136 -86 142 0 Z" fill="#FF6B57"/>
+        <path d="M-70 0 Q-62 -84 0 -96 Q-30 -80 -34 0 Z" fill="#FFF7E8"/><path d="M36 0 Q30 -82 0 -96 Q70 -80 76 0 Z" fill="#FFF7E8"/>
+        <path d="M-142 0 H142" stroke="#E8503F" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-100" r="12" fill="#FFC83D"/></g>
+      <rect x="-54" y="-178" width="22" height="30" rx="7" fill="#FF8FB8"/><path d="M-50 -178 L-54 -196 M-38 -178 L-34 -196" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="-164" rx="26" ry="8" fill="#FFFDF8"/><circle cx="34" cy="-170" r="10" fill="#FFC83D"/><circle cx="34" cy="-170" r="4" fill="#FF8FB8"/>`,
+    reposera: () => `${sombra(96, 12, 4)}
+      <path d="M-96 -8 L44 -8 M-78 -8 L48 -142 M-24 -8 L98 -118" stroke="#C9965C" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-72 -58 L-8 -148 L102 -124 L40 -44 Z" fill="#2EC4B6"/>
+      <path d="M-52 -82 L84 -108 M-32 -56 L62 -74 M-12 -126 L24 -46" stroke="#7FE0D6" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+      <path d="M-96 -8 H44 M-78 -8 L-24 -4 M-24 -8 L-12 -4" stroke="#B98A55" stroke-width="9" stroke-linecap="round"/>`,
+    columpio: () => `${sombra(120, 14, 4)}
+      <path d="M-100 0 L-44 -304 M100 0 L44 -304 M-100 0 L-84 -30 M100 0 L84 -30" stroke="#B98A55" stroke-width="14" stroke-linecap="round"/>
+      <rect x="-62" y="-316" width="124" height="20" rx="10" fill="#C9965C"/>
+      <g class="columpio-in"><path d="M-48 -300 L-60 -124 M48 -300 L60 -124" stroke="#E7D2B4" stroke-width="6" stroke-linecap="round"/>
+        <rect x="-86" y="-128" width="172" height="22" rx="11" fill="#E0A31C"/><rect x="-86" y="-134" width="172" height="22" rx="11" fill="#FFC83D"/>
+        <path d="M-62 -108 Q0 -86 62 -108" stroke="#E7D2B4" stroke-width="6" fill="none" stroke-linecap="round"/></g>`,
+    farol: () => `${sombra(34, 8, 2)}
+      <ellipse cx="0" cy="-4" rx="32" ry="10" fill="#5B4B96"/><rect x="-7" y="-304" width="14" height="300" rx="7" fill="#6C5CA8"/>
+      <path d="M-30 -352 L30 -352 L20 -396 L-20 -396 Z" fill="#6C5CA8"/><rect x="-4" y="-404" width="8" height="14" rx="4" fill="#FFC83D"/>
+      <rect class="faro-luz" x="-20" y="-350" width="40" height="48" rx="10" fill="#C9C2E0"/>
+      <path d="M-20 -334 H20 M-20 -318 H20 M0 -350 V-302" stroke="#5B4B96" stroke-width="5" opacity=".7"/><rect x="-26" y="-304" width="52" height="12" rx="6" fill="#6C5CA8"/>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -459,6 +532,8 @@
     D('silla', 'Silla', 'muebles', 150, 250, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -2 } }),
     D('sillon', 'Sillón chico', 'muebles', 220, 230, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: 0 } }),
     D('tele', 'Tele con mueble', 'muebles', 340, 530, 'piso', { accion: 'tv' }),
+    D('ascensor', 'Ascensor', 'muebles', 280, 482, 'piso', { accion: 'ascensor' }),
+    D('puerta', 'Puerta al patio', 'muebles', 140, 300, 'piso', { accion: 'puerta' }),
     D('nevera', 'Heladera', 'muebles', 180, 345, 'piso', { accion: 'nevera' }),
     D('cocina', 'Cocina', 'muebles', 215, 342, 'piso', { accion: 'cocina' }),
     D('lampara', 'Lámpara', 'muebles', 200, 400, 'piso', { accion: 'lampara' }),
@@ -500,6 +575,14 @@
     D('pinata', 'Piñata', 'fiesta', 200, 256, 'piso', { accion: 'pinata' }),
     D('banderines', 'Banderines', 'fiesta', 440, 160, 'pared', { accion: 'luces' }),
     D('parlante', 'Parlante', 'fiesta', 140, 240, 'piso', { accion: 'radio' }),
+    // patio
+    D('hamaca', 'Hamaca', 'patio', 320, 232, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -12 } }),
+    D('pileta', 'Pileta', 'patio', 360, 160, 'piso', { accion: 'pileta' }),
+    D('parrilla', 'Parrilla', 'patio', 220, 242, 'piso', { accion: 'parrilla' }),
+    D('mesaJardin', 'Mesa con sombrilla', 'patio', 300, 340, 'piso'),
+    D('reposera', 'Reposera', 'patio', 230, 170, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: 0 } }),
+    D('columpio', 'Columpio', 'patio', 240, 340, 'piso', { accion: 'columpio' }),
+    D('farol', 'Farol de jardín', 'patio', 90, 412, 'piso', { accion: 'farol' }),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -509,6 +592,7 @@
     { id: 'halloween', nombre: 'Halloween' },
     { id: 'mascotas', nombre: 'Mascotas' },
     { id: 'fiesta', nombre: 'Fiesta' },
+    { id: 'patio', nombre: 'Patio' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -516,6 +600,23 @@
   // ---------------------------------------------------------------- estado y normalización de la casa
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
   const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function patioDefecto() {
+    return {
+      tipo: 'patio', fondo: 5,
+      items: [
+        { uid: 'p1', t: 'puerta', x: 250, y: 704, esc: 1, flip: 1 },
+        { uid: 'p2', t: 'hamaca', x: 610, y: 720, esc: 1, flip: 1 },
+        { uid: 'p3', t: 'pileta', x: 1040, y: 770, esc: 1, flip: 1 },
+        { uid: 'p4', t: 'parrilla', x: 1400, y: 700, esc: 1, flip: 1 },
+        { uid: 'p5', t: 'mesaJardin', x: 1800, y: 720, esc: 1, flip: 1 },
+        { uid: 'p6', t: 'reposera', x: 2140, y: 770, esc: 1, flip: 1 },
+        { uid: 'p7', t: 'columpio', x: 2520, y: 706, esc: 1, flip: 1, on: false },
+        { uid: 'p8', t: 'farol', x: 2920, y: 640, esc: 1, flip: 1 },
+      ],
+      personajes: [],
+    };
+  }
 
   function casaDefecto() {
     const items = [
@@ -529,28 +630,38 @@
       { uid: 'd8', t: 'tele', x: 1336, y: 700, esc: 1, flip: 1, canal: 0 },
       { uid: 'd9', t: 'planta', x: 86, y: 736, esc: 1, flip: 1 },
       { uid: 'd10', t: 'gatito', x: 1230, y: 884, esc: 0.92, flip: 1 },
+      { uid: 'd11', t: 'puerta', x: 1596, y: 706, esc: 1, flip: 1 },
+      { uid: 'd12', t: 'ascensor', x: 2880, y: 612, esc: 1, flip: 1 },
     ];
+    const patio = patioDefecto();
+    patio.items.forEach(i => { i.on = !!i.on; });
     return {
-      piso: 0, noche: false, sig: 60,
-      pisos: [{ fondo: 0, items, personajes: [{ idx: 0, x: 548, y: 842, sentado: null }, { idx: 1, x: 724, y: 860, sentado: null }] }],
+      piso: 1, noche: false, sig: 80, clima: 0,
+      pisos: [patio, { tipo: 'interior', fondo: 0, items, personajes: [{ idx: 0, x: 548, y: 842, sentado: null }, { idx: 1, x: 724, y: 860, sentado: null }] }],
     };
   }
 
   function normalizarCasa(c) {
     const def = casaDefecto();
     if (!c || !Array.isArray(c.pisos) || !c.pisos.length) return def;
+    const crudos = [];
+    if (!c.pisos.some(p => p && p.tipo === 'patio')) crudos.push(patioDefecto());
+    c.pisos.forEach(p => { if (p && typeof p === 'object') crudos.push(p); });
     const pisos = [], vistos = new Set();
-    c.pisos.slice(0, 4).forEach((p, pi) => {
-      if (!p || typeof p !== 'object') return;
+    let hayPatio = false, nInteriores = 0, agregados = 0;
+    crudos.forEach((p, pi) => {
+      let tipo = p.tipo === 'patio' ? 'patio' : 'interior';
+      if (tipo === 'patio') { if (hayPatio) return; hayPatio = true; }
+      else { nInteriores++; if (nInteriores > 6) { agregados++; return; } }
       const fondo = clampN(p.fondo | 0, 0, 4);
       const items = [];
-      (Array.isArray(p.items) ? p.items : []).slice(0, 50).forEach((it, k) => {
+      (Array.isArray(p.items) ? p.items : []).slice(0, 60).forEach((it, k) => {
         if (!it || !ITEMS[it.t]) return;
         let uid = typeof it.uid === 'string' && it.uid ? it.uid : 'n' + pi + '_' + k;
         while (vistos.has(uid)) uid += 'x';
         vistos.add(uid);
         const d = ITEMS[it.t];
-        const o = { uid, t: it.t, x: num(it.x, 800), y: num(it.y, 760), esc: clampN(num(it.esc, d.esc || 1), 0.6, 1.5), flip: it.flip < 0 ? -1 : 1 };
+        const o = { uid, t: it.t, x: clampN(num(it.x, 800), 0, 3200), y: num(it.y, 760), esc: clampN(num(it.esc, d.esc || 1), 0.6, 1.5), flip: it.flip < 0 ? -1 : 1 };
         if (it.on) o.on = true;
         if (Number.isInteger(it.canal)) o.canal = clampN(it.canal, 0, 3);
         items.push(o);
@@ -560,14 +671,17 @@
         if (!c2 || !Number.isInteger(c2.idx) || c2.idx < 0 || c2.idx > 3 || personajes.some(x => x.idx === c2.idx)) return;
         let sentado = null;
         if (c2.sentado && typeof c2.sentado.uid === 'string' && items.some(i => i.uid === c2.sentado.uid)) sentado = { uid: c2.sentado.uid, slot: Math.max(0, c2.sentado.slot | 0) };
-        personajes.push({ idx: c2.idx, x: clampN(num(c2.x, 560), 90, 1510), y: clampN(num(c2.y, 840), 700, 880), sentado });
+        personajes.push({ idx: c2.idx, x: clampN(num(c2.x, 560), 90, 3100), y: clampN(num(c2.y, 840), 700, 880), sentado });
       });
-      pisos.push({ fondo, items, personajes });
+      pisos.push(tipo === 'patio' ? { tipo: 'patio', fondo: 5, items, personajes } : { tipo: 'interior', fondo, items, personajes });
     });
     if (!pisos.length) return def;
-    const piso = clampN(c.piso | 0, 0, pisos.length - 1);
-    const sig = Math.max(60, num(c.sig, 60) | 0);
-    return { piso, noche: !!c.noche, sig, pisos };
+    const piso = clampN(((c.piso | 0) + (crudos[0].tipo === 'patio' && !c.pisos[0].tipo ? 0 : 0)) - agregados, 0, pisos.length - 1);
+    let idxPiso = clampN(c.piso | 0, 0, pisos.length - 1);
+    if (!c.pisos.some(p => p && p.tipo === 'patio')) idxPiso = clampN(idxPiso + 1, 0, pisos.length - 1);
+    const sig = Math.max(80, num(c.sig, 80) | 0);
+    const clima = clampN(c.clima | 0, 0, 2);
+    return { piso: idxPiso, noche: !!c.noche, sig, clima, pisos };
   }
 
   CC.Muebles = { ITEMS, PACKS, ORDEN, ARTE, tvPantalla, casaDefecto, normalizarCasa };

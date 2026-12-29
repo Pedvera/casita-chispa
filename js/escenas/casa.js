@@ -1,4 +1,4 @@
-/* Casita Chispa — Escena: Mi Casa (juego libre + constructor de casa con pisos y paquetes) */
+/* Casita Chispa — Mi Casa: casa ancha con cámara, patio, ascensor, pisos y constructor */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos, M = CC.Muebles;
@@ -7,7 +7,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ITEMS = M.ITEMS, PACKS = M.PACKS, ORDEN = M.ORDEN;
 
-  const X_MIN = 92, X_MAX = 1508, Y_MIN = 700, Y_MAX = 882;
+  const ANCHO = 3200, CAM_MAX = ANCHO - 1600, MAX_PISOS = 6;
+  const X_MIN = 92, X_MAX = 3108, Y_MIN = 700, Y_MAX = 882;
   const escalaDe = y => 0.74 + clamp((y - Y_MIN) / (Y_MAX - Y_MIN), 0, 1) * 0.12;
   const FONDOS = [
     { nombre: 'Crema', pared: '#FFEFD9', patron: '#FFE2BE', zocalo: '#FFF8EC', borde: '#F2E0C8', piso: '#E8BC8D', tabla: '#D2A071' },
@@ -16,40 +17,108 @@
     { nombre: 'Lila', pared: '#ECE4FA', patron: '#DFD3F5', zocalo: '#FAF7FF', borde: '#EAE1F7', piso: '#E4C7A8', tabla: '#CBA688' },
     { nombre: 'Cielo', pared: '#DFF1FB', patron: '#CDE8F7', zocalo: '#F7FCFF', borde: '#E3F0F8', piso: '#D9E4EA', tabla: '#C0D0DA' },
   ];
+  const MUSICAS = [{ t: 'fiesta', txt: '¡A bailar!' }, { t: 'rock', txt: '¡Rock!' }, { t: 'circo', txt: '¡Circo!' }, { t: 'cajita', txt: 'Musiquita' }];
 
   let raizRef = null, modo = 'jugar', selUid = null, arrastre = null, notasInterval = null, packActual = 'muebles';
-  let posRuntime = {};
+  let posRuntime = {}, camX = 0, bordeCam = 0, rafCam = null, ultimoPuntero = null;
 
   const casa = () => CC.estado.casa;
   const piso = () => casa().pisos[casa().piso];
+  const esPatio = p => p && p.tipo === 'patio';
+  const interiores = () => casa().pisos.map((p, i) => ({ p, i })).filter(o => !esPatio(o.p));
+  const indicePatio = () => casa().pisos.findIndex(p => esPatio(p));
+  const numeroPiso = p => { const k = interiores().findIndex(o => o.p === p); return k < 0 ? 0 : k + 1; };
   const escenaEl = () => raizRef && raizRef.querySelector('.escena-casa');
   const guardar = () => CC.guardar();
   const uidNuevo = () => 'm' + (casa().sig++);
+  const puntoMundo = e => { const p = CC.punto(e); return { x: p.x + camX, y: p.y }; };
 
-  // ---------------------------------------------------------------- fondo
-  function fondoHTML(fi) {
+  // efectos en coordenadas del mundo → pantalla
+  const fx = {
+    estrellitas: (x, y, n, c) => Fx.estrellitas(x - camX, y, n, c),
+    corazones: (x, y, n) => Fx.corazones(x - camX, y, n),
+    confeti: (x, y, n) => Fx.confeti(x - camX, y, n),
+    polvo: (x, y, n) => Fx.polvo(x - camX, y, n),
+    notas: (x, y, n) => Fx.notas(x - camX, y, n),
+    burbuja: (x, y, t, o) => Fx.burbuja(x - camX, y, t, o),
+  };
+
+  // ---------------------------------------------------------------- cámara
+  function aplicarCamara() {
+    if (!raizRef) return;
+    const t = `translate(${(-camX).toFixed(1)} 0)`;
+    raizRef.querySelectorAll('.camara').forEach(g => g.setAttribute('transform', t));
+  }
+  function ponerCamX(v) { camX = clamp(v, 0, CAM_MAX); aplicarCamara(); if (arrastre && arrastre.movido && ultimoPuntero) reaplicarArrastre(); }
+  function moverCamara(dir) {
+    const desde = camX, hasta = clamp(camX + dir * 640, 0, CAM_MAX);
+    if (hasta === desde) { S.clic(); return; }
+    S.whoosh();
+    const t0 = performance.now();
+    const paso = (t) => { const k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3); camX = desde + (hasta - desde) * e; aplicarCamara(); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+  function reaplicarArrastre() {
+    if (!arrastre || !arrastre.movido || !ultimoPuntero || !arrastre.movido) return;
+    const pos = { x: ultimoPuntero.x + camX, y: ultimoPuntero.y };
+    if (arrastre.tipo === 'pj') {
+      const c = piso().personajes.find(x => x.idx === arrastre.idx); if (!c) return;
+      c.x = clamp(pos.x - arrastre.dx, X_MIN, X_MAX); c.y = clamp(pos.y - arrastre.dy + 140, 650, Y_MAX);
+      const el = wrapperDe(c.idx); if (el) el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);
+    } else if (arrastre.tipo === 'item') {
+      const it = porUid(arrastre.uid); if (it) moverItem(it, pos);
+    }
+  }
+  function bucleCamara() {
+    if (bordeCam && raizRef && (!arrastre || arrastre.tipo !== 'cam')) {
+      const antes = camX;
+      camX = clamp(camX + bordeCam * 9, 0, CAM_MAX);
+      if (camX !== antes) aplicarCamara();
+    }
+    rafCam = requestAnimationFrame(bucleCamara);
+  }
+
+  // ---------------------------------------------------------------- fondos
+  function fondoHTML(fi, tipo) {
+    if (tipo === 'patio') return fondoPatioHTML();
     const F = FONDOS[fi] || FONDOS[0];
     let lunares = '';
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 21; c++) {
-      const x = 40 + c * 80 + (r % 2 ? 40 : 0), y = 54 + r * 74;
-      lunares += `<circle cx="${x}" cy="${y}" r="7"/>`;
-    }
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 42; c++) { const x = 40 + c * 80 + (r % 2 ? 40 : 0), y = 54 + r * 74; if (x <= ANCHO + 30) lunares += `<circle cx="${x}" cy="${y}" r="7"/>`; }
     let tablas = '';
     for (let r = 0; r < 5; r++) {
       const y0 = 590 + r * 62;
-      if (r > 0) tablas += `<path d="M0 ${y0} H1600" stroke="${F.tabla}" stroke-width="5" opacity=".7"/>`;
-      for (let x = (r % 2 ? 50 : 190); x < 1600; x += 370) tablas += `<path d="M${x} ${y0 + 5} V${y0 + 57}" stroke="${F.tabla}" stroke-width="5" opacity=".7"/>`;
+      if (r > 0) tablas += `<path d="M0 ${y0} H${ANCHO}" stroke="${F.tabla}" stroke-width="5" opacity=".7"/>`;
+      for (let x = (r % 2 ? 50 : 190); x < ANCHO; x += 370) tablas += `<path d="M${x} ${y0 + 5} V${y0 + 57}" stroke="${F.tabla}" stroke-width="5" opacity=".7"/>`;
     }
-    return `<rect width="1600" height="900" fill="${F.pared}"/><g fill="${F.patron}">${lunares}</g>
-      <rect x="0" y="482" width="1600" height="112" fill="${F.zocalo}"/><rect x="0" y="472" width="1600" height="14" rx="7" fill="${F.borde}"/>
-      <rect x="0" y="584" width="1600" height="16" fill="${F.tabla}"/><rect x="0" y="596" width="1600" height="304" fill="${F.piso}"/>${tablas}`;
+    return `<rect width="${ANCHO}" height="900" fill="${F.pared}"/><g fill="${F.patron}">${lunares}</g>
+      <rect x="0" y="482" width="${ANCHO}" height="112" fill="${F.zocalo}"/><rect x="0" y="472" width="${ANCHO}" height="14" fill="${F.borde}"/>
+      <rect x="0" y="584" width="${ANCHO}" height="16" fill="${F.tabla}"/><rect x="0" y="596" width="${ANCHO}" height="304" fill="${F.piso}"/>${tablas}`;
+  }
+  function fondoPatioHTML() {
+    let nubes = '', flores = '', pasto = '';
+    for (let x = 180; x < ANCHO; x += 560) nubes += `<g class="anim-flotar"><g transform="translate(${x} ${180 + (x % 3) * 34})">${A.nube(0, 0, 0.85)}</g></g>`;
+    for (let x = 90; x < ANCHO; x += 170) flores += `<circle cx="${x}" cy="${560 + (x % 5) * 16}" r="7" fill="${['#FFF7E8', '#FF8FB8', '#FFC83D', '#B9A2F2'][(x / 170 | 0) % 4]}"/><circle cx="${x}" cy="${560 + (x % 5) * 16}" r="3" fill="#FFC83D"/>`;
+    const estrellas = [[140, 120, 3], [360, 80, 2.4], [640, 150, 2.8], [980, 90, 2.2], [1320, 170, 3], [1660, 110, 2.4], [2040, 140, 2.8], [2380, 80, 2.2], [2720, 130, 3], [3060, 100, 2.4], [250, 240, 2], [880, 250, 2.2], [1500, 260, 2], [2200, 230, 2.2], [2900, 250, 2]];
+    for (let x = 20; x < ANCHO; x += 58) pasto += `<rect x="${x}" y="404" width="34" height="86" rx="17" fill="#FFF7E8"/><path d="M${x + 4} 404 L${x + 17} 388 L${x + 30} 404 Z" fill="#FFF7E8"/>`;
+    for (let x = 0; x < ANCHO; x += 130) pasto += `<g stroke="#6FCB6A" stroke-width="6" stroke-linecap="round" fill="none"><path d="M${x + 30} 610 l-8 -18 M${x + 30} 610 l4 -22 M${x + 30} 610 l12 -14"/><path d="M${x + 76} 760 l-8 -16 M${x + 76} 760 l4 -20 M${x + 76} 760 l11 -13"/></g>`;
+    return `<rect width="${ANCHO}" height="560" fill="#8FD7F2"/>
+      <g class="patio-dia"><circle cx="1480" cy="150" r="80" fill="#FFE08A" opacity=".45"/><circle cx="1480" cy="150" r="52" fill="#FFD65C"/>${nubes}</g>
+      <g class="patio-noche"><rect width="${ANCHO}" height="520" fill="#27356A"/>${estrellas.map(e => `<circle cx="${e[0]}" cy="${e[1]}" r="${e[2]}" fill="#FFF3C4"/>`).join('')}<circle cx="1480" cy="150" r="52" fill="#FFF3C4"/><circle cx="1458" cy="136" r="46" fill="#27356A"/></g>
+      <path d="M0 400 Q300 330 640 392 T1340 380 T2040 388 T2700 376 T${ANCHO} 386 L${ANCHO} 500 L0 500 Z" fill="#A8E39A"/>
+      <path d="M0 436 Q380 390 760 428 T1540 424 T2340 430 T${ANCHO} 420 L${ANCHO} 520 L0 520 Z" fill="#8CD47F"/>
+      <g>${pasto}</g>
+      <rect x="0" y="470" width="${ANCHO}" height="20" rx="10" fill="#F3E3C8"/><rect x="0" y="458" width="${ANCHO}" height="16" rx="8" fill="#FFF7E8"/>
+      <rect x="0" y="500" width="${ANCHO}" height="400" fill="#8CD47F"/>
+      <path d="M0 520 Q300 500 640 524 T1360 518 T2080 526 T2760 516 T${ANCHO} 522 L${ANCHO} 548 L0 548 Z" fill="#7ACC6E" opacity=".6"/>
+      ${pasto.replace(/610|760/g, m => String(Number(m) + 40))}
+      <g>${flores}</g>`;
   }
 
   // ---------------------------------------------------------------- límites y orden
   function maxEsc(def) { return def.capa === 'pared' ? 1.05 : def.capa === 'alfombra' ? 1.25 : 1.4; }
   function limitarItem(it, def, x, y) {
     const e = it.esc || 1, hw = def.ancho * e / 2 + 14;
-    x = clamp(x, Math.min(hw, 800), Math.max(1600 - hw, 800));
+    x = clamp(x, Math.min(hw, 1600), Math.max(ANCHO - hw, 1600));
     if (def.capa === 'pared') y = clamp(y, Math.min(126 + def.alto * e, 500), 558);
     else if (def.capa === 'alfombra') y = clamp(y, 700, 842);
     else y = clamp(y, Math.max(590, 126 + def.alto * e), 886);
@@ -59,14 +128,14 @@
   const capaN = { pared: 0, alfombra: 1, piso: 2 };
   function itemEl(uid) { return raizRef && raizRef.querySelector(`.item-casa[data-uid="${uid}"]`); }
   function porUid(uid) { return piso().items.find(i => i.uid === uid); }
-  function radioActivo() { return piso().items.some(it => it.on && ITEMS[it.t] && ITEMS[it.t].accion === 'radio'); }
+  function radioDePiso() { return piso().items.find(it => it.on && ITEMS[it.t] && ITEMS[it.t].accion === 'radio'); }
+  function radioActivo() { return !!radioDePiso(); }
 
   // ---------------------------------------------------------------- pintar
   function pintarFondo() {
     const c = raizRef && raizRef.querySelector('#fondo-casa');
-    if (c) c.innerHTML = fondoHTML(piso().fondo);
+    if (c) { const p = piso(); c.innerHTML = fondoHTML(p.fondo, p.tipo); }
   }
-
   function pintarItems() {
     const cont = raizRef && raizRef.querySelector('#items-casa');
     if (!cont) return;
@@ -79,29 +148,26 @@
       return `<g class="${cls}" data-item="${idx}" data-uid="${it.uid}" transform="translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) scale(${(esc * flip).toFixed(3)} ${esc.toFixed(3)})">${def.arte(it)}</g>`;
     }).join('');
   }
-
   function pintarLuces() {
     const cont = raizRef && raizRef.querySelector('#luces-casa');
     if (!cont) return;
     let s = '';
     piso().items.forEach(it => {
-      const def = ITEMS[it.t];
-      if (!def) return;
-      const e = it.esc || 1;
-      if (def.accion === 'lampara' && it.on) {
-        const x = it.x.toFixed(0), y = (it.y - 250 * e).toFixed(0);
-        s += `<g transform="translate(${x} ${y})"><circle r="${Math.round(440 * e)}" fill="url(#grad-luz)"/><path d="M${(-95 * e).toFixed(0)} 0 L${(95 * e).toFixed(0)} 0 L${(340 * e).toFixed(0)} ${(420 * e).toFixed(0)} L${(-340 * e).toFixed(0)} ${(420 * e).toFixed(0)} Z" fill="url(#grad-luz)" opacity=".55"/></g>`;
+      const def = ITEMS[it.t]; if (!def) return;
+      const e = it.esc || 1, x = it.x.toFixed(0);
+      if ((def.accion === 'lampara' || def.accion === 'farol') && it.on) {
+        const y = (it.y - (def.accion === 'farol' ? 320 : 250) * e).toFixed(0), r = Math.round((def.accion === 'farol' ? 380 : 440) * e);
+        s += `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#grad-luz)"/>${def.accion === 'lampara' ? `<path d="M${(-95 * e).toFixed(0)} 0 L${(95 * e).toFixed(0)} 0 L${(340 * e).toFixed(0)} ${(420 * e).toFixed(0)} L${(-340 * e).toFixed(0)} ${(420 * e).toFixed(0)} Z" fill="url(#grad-luz)" opacity=".55"/>` : ''}</g>`;
       } else if (def.accion === 'calabaza' && it.on) {
-        s += `<g transform="translate(${it.x.toFixed(0)} ${(it.y - 56 * e).toFixed(0)})"><circle r="${Math.round(160 * e)}" fill="url(#grad-calabaza)"/></g>`;
+        s += `<g transform="translate(${x} ${(it.y - 56 * e).toFixed(0)})"><circle r="${Math.round(160 * e)}" fill="url(#grad-calabaza)"/></g>`;
       } else if (def.accion === 'chimenea' && it.on) {
-        s += `<g transform="translate(${it.x.toFixed(0)} ${(it.y - 50 * e).toFixed(0)})"><circle r="${Math.round(250 * e)}" fill="url(#grad-luz)"/></g>`;
+        s += `<g transform="translate(${x} ${(it.y - 50 * e).toFixed(0)})"><circle r="${Math.round(250 * e)}" fill="url(#grad-luz)"/></g>`;
       } else if (def.accion === 'arbol' && it.on) {
-        s += `<g transform="translate(${it.x.toFixed(0)} ${(it.y - 190 * e).toFixed(0)})"><circle r="${Math.round(220 * e)}" fill="url(#grad-luz)" opacity=".8"/></g>`;
+        s += `<g transform="translate(${x} ${(it.y - 190 * e).toFixed(0)})"><circle r="${Math.round(220 * e)}" fill="url(#grad-luz)" opacity=".8"/></g>`;
       }
     });
     cont.innerHTML = s;
   }
-
   function pintarPersonajes() {
     const cont = raizRef && raizRef.querySelector('#personajes-casa');
     if (!cont) return;
@@ -130,10 +196,10 @@
     cont.innerHTML = lista.map(({ c, pos }) => {
       const cfg = CC.estado.crew[c.idx], esc = pos.esc;
       const cara = c.caraTemp || cfg.cara || 'feliz';
-      const clases = (c.salta ? 'salta' : 'respira') + (radio && !c.comiendo ? ' baila' : '');
+      const clases = (c.salta ? 'salta' : 'respira') + (radio && !c.comiendo ? ' baila' : '') + (c.caminando ? ' camina' : '');
       const pj = A.personaje(cfg, { x: -120 * esc, y: -414 * esc, escala: esc, pose: 'parado', cara, sombra: pos.sombra, clase: clases, attrs: `style="--retraso:${(-c.idx * 0.4).toFixed(2)}s"` });
       const comida = `<g class="pj-comida" transform="translate(${(76 * esc).toFixed(1)} ${(-124 * esc).toFixed(1)})" pointer-events="none"></g>`;
-      return `<g class="pj-casa${radio && !c.comiendo ? ' baila' : ''}" data-pj="${c.idx}" role="button" tabindex="0" aria-label="Jugar con ${cfg.nombre}" transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})">${pj}${comida}</g>`;
+      return `<g class="pj-casa${radio && !c.comiendo ? ' baila' : ''}${c.caminando ? ' caminando' : ''}" data-pj="${c.idx}" role="button" tabindex="0" aria-label="Jugar con ${cfg.nombre}" transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})">${pj}${comida}</g>`;
     }).join('');
   }
   function wrapperDe(idx) { return raizRef && raizRef.querySelector(`.pj-casa[data-pj="${idx}"]`); }
@@ -143,7 +209,7 @@
     let s = '';
     CC.estado.crew.forEach((cfg, i) => {
       const x = 158 + i * 76, y = 74, sel = p.personajes.some(c => c.idx === i);
-      s += `<g class="chip-cliente" data-cliente="${i}" role="button" tabindex="0" aria-label="${sel ? 'Sacar' : 'Traer'} a ${cfg.nombre} de este piso" transform="translate(${x} ${y})">
+      s += `<g class="chip-cliente" data-cliente="${i}" role="button" tabindex="0" aria-label="${sel ? 'Sacar' : 'Traer'} a ${cfg.nombre} de este lugar" transform="translate(${x} ${y})">
         <g class="btn-cuerpo">
           <circle cy="4" r="32" fill="${sel ? '#D69C14' : '#D9C4A3'}"/><circle r="32" fill="${sel ? '#FFC83D' : '#FFF7E8'}" stroke="${sel ? '#FFFDF8' : 'none'}" stroke-width="5"/>
           <g clip-path="url(#clip-cli-casa)">${A.mini(cfg, { x: -34, y: -43, ancho: 68, alto: 70 })}</g>
@@ -153,7 +219,6 @@
     });
     return s;
   }
-
   function pildora(x, y, w, h, texto, fill, labio, icono, accion, colorTexto, colorIcono) {
     return `<g class="boton-ui" data-accion="${accion}" role="button" tabindex="0" aria-label="${texto}" transform="translate(${x} ${y})">
       <g class="btn-cuerpo">
@@ -163,11 +228,10 @@
         <text x="${68 + (w - 80) / 2}" y="${h / 2 + 11}" text-anchor="middle" font-size="31" font-weight="600" fill="${colorTexto || '#FFFDF8'}">${texto}</text>
       </g></g>`;
   }
-
   function pintarBarra() {
     const cont = raizRef && raizRef.querySelector('#barra-casa');
     if (!cont) return;
-    const c = casa(), p = piso(), N = c.pisos.length;
+    const c = casa(), p = piso(), ints = interiores(), N = ints.length, iPatio = indicePatio();
     let s = '';
     if (modo === 'jugar') {
       s += pildora(690, 42, 220, 64, 'Diseñar', '#8A6BE0', '#6648BF', 'pincel', 'modo', '#FFFDF8', '#FFFDF8');
@@ -176,92 +240,78 @@
       s += pildora(690, 42, 220, 64, 'Jugar', '#74C365', '#57A44A', 'check', 'modo', '#FFFDF8', '#FFFDF8');
       s += `<g id="chips-casa"></g>`;
     }
-    // botón día / noche
-    s += CC.botonUI({ x: 960, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: c.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: c.noche ? 'Cambiar a día' : 'Cambiar a noche' });
-    // botones de pisos
-    for (let i = 0; i < N; i++) {
-      const y = 628 - i * 62, act = i === c.piso;
-      s += `<g class="boton-ui" data-accion="piso" data-val="${i}" role="button" tabindex="0" aria-label="Ir al piso ${i + 1}" transform="translate(1528 ${y})">
+    // flechas de cámara
+    s += CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Mirar hacia la izquierda' });
+    s += CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Mirar hacia la derecha' });
+    s += CC.botonUI({ x: 1130, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: c.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: c.noche ? 'Cambiar a día' : 'Cambiar a noche' });
+    s += CC.botonUI({ x: 1222, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA[c.clima || 0], accion: 'clima', etiqueta: SIGUE_CLIMA[c.clima || 0] });
+    // pisos interiores (de abajo hacia arriba)
+    ints.forEach((o, k) => {
+      const y = 586 - k * 58, act = o.i === c.piso;
+      s += `<g class="boton-ui" data-accion="piso" data-val="${o.i}" role="button" tabindex="0" aria-label="Ir al piso ${k + 1}" transform="translate(1528 ${y})">
         <g class="btn-cuerpo">
-          <circle cy="4" r="30" fill="${act ? '#D69C14' : '#D9C4A3'}"/><circle r="30" fill="${act ? '#FFD45C' : '#FFF7E8'}" stroke="${act ? '#FFFDF8' : 'none'}" stroke-width="5"/>
-          <text x="0" y="11" text-anchor="middle" font-size="30" font-weight="700" fill="${C.tinta}">${i + 1}</text>
+          <circle cy="4" r="27" fill="${act ? '#D69C14' : '#D9C4A3'}"/><circle r="27" fill="${act ? '#FFD45C' : '#FFF7E8'}" stroke="${act ? '#FFFDF8' : 'none'}" stroke-width="5"/>
+          <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="700" fill="${C.tinta}">${k + 1}</text>
+        </g></g>`;
+    });
+    if (modo === 'diseno' && N < MAX_PISOS) {
+      s += CC.botonUI({ x: 1528, y: 586 - N * 58, r: 27, fill: '#2EC4B6', labio: '#178F84', icono: 'mas', colorIcono: '#FFFDF8', accion: 'addPiso', etiqueta: 'Agregar un piso' });
+    }
+    if (iPatio >= 0) {
+      const act = c.piso === iPatio;
+      s += `<g class="boton-ui" data-accion="piso" data-val="${iPatio}" role="button" tabindex="0" aria-label="Ir al patio" transform="translate(1528 654)">
+        <g class="btn-cuerpo">
+          <circle cy="4" r="27" fill="${act ? '#3E9A4E' : '#9CCB9A'}"/><circle r="27" fill="${act ? '#74C365' : '#E3F7EC'}" stroke="${act ? '#FFFDF8' : 'none'}" stroke-width="5"/>
+          ${A.iconoSVG('sol', -14, -14, 28, act ? '#FFFDF8' : '#3E9A4E')}
         </g></g>`;
     }
-    if (modo === 'diseno' && N < 4) {
-      const y = 628 - N * 62;
-      s += CC.botonUI({ x: 1528, y, r: 30, fill: '#2EC4B6', labio: '#178F84', icono: 'mas', colorIcono: '#FFFDF8', accion: 'addPiso', etiqueta: 'Agregar un piso' });
-    }
-    if (modo === 'diseno' && N > 1) {
-      s += CC.botonUI({ x: 1522, y: 688, r: 28, fill: '#FF6B57', labio: '#C8432F', icono: 'basura', colorIcono: '#FFFDF8', accion: 'borrarPiso', etiqueta: 'Quitar este piso' });
+    if (modo === 'diseno' && N > 1 && !esPatio(p)) {
+      s += CC.botonUI({ x: 1454, y: 654, r: 26, fill: '#FF6B57', labio: '#C8432F', icono: 'basura', colorIcono: '#FFFDF8', accion: 'borrarPiso', etiqueta: 'Quitar este piso' });
     }
     cont.innerHTML = s;
   }
-
-  function buscarLugar(def, esc) {
-    const p = piso(), capa = def.capa;
-    const hw = def.ancho * esc / 2 + 12, top0 = def.alto * esc;
-    const ys = capa === 'pared' ? [360, 460, 280, 500] : capa === 'alfombra' ? [760] : [700, 790, 660];
-    const xs = [770, 950, 590, 1130, 420, 1310, 250, 1430, 1010, 520, 860, 1200, 690];
-    for (const y0 of ys) for (const x0 of xs) {
-      const lim = limitarItem({ esc }, def, x0, y0);
-      const top = lim.y - top0, bot = lim.y;
-      const choca = p.items.some(it => {
-        const d2 = ITEMS[it.t]; if (!d2 || d2.capa !== capa) return false;
-        const e2 = it.esc || 1, hw2 = d2.ancho * e2 / 2 + 12;
-        if (Math.abs(it.x - lim.x) > hw + hw2 - 26) return false;
-        if (capa === 'alfombra') return true;
-        const top2 = it.y - d2.alto * e2;
-        return !(bot < top2 - 6 || top > it.y + 18);
-      });
-      if (!choca) return lim;
-    }
-    return limitarItem({ esc }, def, 800, capa === 'pared' ? 360 : capa === 'alfombra' ? 760 : 700);
+  function vistaItem(def, tam) {
+    const t = tam || 76, vx = -def.ancho / 2 - 6, vy = -def.alto - 8, vw = def.ancho + 12, vh = def.alto + 18;
+    return `<svg x="${-t / 2}" y="${-t / 2}" width="${t}" height="${t}" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" pointer-events="none">${def.arte({})}</svg>`;
   }
-
-  function vistaItem(def) {
-    const vx = -def.ancho / 2 - 6, vy = -def.alto - 8, vw = def.ancho + 12, vh = def.alto + 18;
-    return `<svg x="-38" y="-38" width="76" height="76" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" pointer-events="none">${def.arte({})}</svg>`;
-  }
-
   function pintarPanel() {
     const cont = raizRef && raizRef.querySelector('#panel-casa');
     if (!cont) return;
     if (modo !== 'diseno') { cont.innerHTML = ''; return; }
-    const p = piso();
+    const p = piso(), patio = esPatio(p);
     let s = `<rect x="36" y="722" width="1528" height="170" rx="50" fill="#E3CEAA"/><rect x="36" y="714" width="1528" height="170" rx="50" fill="#FFF8EA"/>`;
     s += `<rect x="62" y="734" width="1476" height="130" rx="38" fill="none" stroke="#F1E3CC" stroke-width="4"/>`;
-    // pestañas de paquetes
     PACKS.forEach((pk, i) => {
-      const act = pk.id === packActual, x = 58 + i * 158;
-      s += `<g class="pestana ${act ? 'activa' : ''}" data-accion="pack" data-val="${pk.id}" role="tab" aria-selected="${act}" tabindex="0" aria-label="Paquete ${pk.nombre}" transform="translate(${x} 658)">
+      const act = pk.id === packActual, x = 58 + i * 140;
+      s += `<g class="pestana ${act ? 'activa' : ''}" data-accion="pack" data-val="${pk.id}" role="tab" aria-selected="${act}" tabindex="0" aria-label="Paquete ${pk.nombre}" transform="translate(${x} 660)">
         <g class="btn-cuerpo">
-          <rect x="0" y="6" width="150" height="52" rx="26" fill="${act ? '#D69C14' : '#E0CBA7'}"/><rect x="0" y="0" width="150" height="52" rx="26" fill="${act ? '#FFC83D' : '#FFF1D9'}"/>
-          <text x="75" y="35" text-anchor="middle" font-size="25" font-weight="600" fill="${C.tinta}">${pk.nombre}</text>
+          <rect x="0" y="6" width="132" height="50" rx="25" fill="${act ? '#D69C14' : '#E0CBA7'}"/><rect x="0" y="0" width="132" height="50" rx="25" fill="${act ? '#FFC83D' : '#FFF1D9'}"/>
+          <text x="66" y="34" text-anchor="middle" font-size="23" font-weight="600" fill="${C.tinta}">${pk.nombre}</text>
         </g></g>`;
     });
-    // fondos
-    s += `<rect x="966" y="664" width="352" height="52" rx="26" fill="#E0CBA7"/><rect x="966" y="658" width="352" height="52" rx="26" fill="#FFF1D9"/>
-      <text x="1008" y="692" text-anchor="middle" font-size="20" font-weight="600" fill="#9A7B55">FONDO</text>`;
-    FONDOS.forEach((F, i) => {
-      const act = p.fondo === i, x = 1072 + i * 50;
-      s += `<g class="opcion ${act ? 'sel' : ''}" data-accion="fondo" data-val="${i}" role="button" tabindex="0" aria-label="Fondo ${F.nombre}" transform="translate(${x} 684)">
-        <g class="btn-cuerpo">
-          <circle cy="3" r="21" fill="#D9C4A3"/><circle r="21" fill="${F.pared}"/><path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="${F.piso}"/>
-          <circle r="21" fill="none" stroke="${act ? '#FFC83D' : '#FFFDF8'}" stroke-width="${act ? 6 : 4}"/>
-        </g></g>`;
-    });
-    // catálogo
+    if (!patio) {
+      s += `<rect x="952" y="664" width="376" height="52" rx="26" fill="#E0CBA7"/><rect x="952" y="658" width="376" height="52" rx="26" fill="#FFF1D9"/>
+        <text x="994" y="691" text-anchor="middle" font-size="19" font-weight="600" fill="#9A7B55">FONDO</text>`;
+      FONDOS.forEach((F, i) => {
+        const act = p.fondo === i, x = 1058 + i * 52;
+        s += `<g class="opcion ${act ? 'sel' : ''}" data-accion="fondo" data-val="${i}" role="button" tabindex="0" aria-label="Fondo ${F.nombre}" transform="translate(${x} 684)">
+          <g class="btn-cuerpo"><circle cy="3" r="21" fill="#D9C4A3"/><circle r="21" fill="${F.pared}"/><path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="${F.piso}"/>
+            <circle r="21" fill="none" stroke="${act ? '#FFC83D' : '#FFFDF8'}" stroke-width="${act ? 6 : 4}"/></g></g>`;
+      });
+    } else {
+      s += `<rect x="952" y="664" width="376" height="52" rx="26" fill="#CFE8D2"/><rect x="952" y="658" width="376" height="52" rx="26" fill="#E9F8E7"/>
+        ${A.iconoSVG('sol', 974, 672, 26, '#3E9A4E')}<text x="1108" y="691" text-anchor="middle" font-size="22" font-weight="600" fill="#3E7A4A">Patio al aire libre</text>`;
+    }
     const ids = ORDEN[packActual] || [];
-    const n = ids.length, esp = n > 12 ? 94 : 104, r = n > 12 ? 39 : 42;
+    const n = ids.length, esp = n > 14 ? 86 : n > 12 ? 94 : 104, r = n > 14 ? 35 : n > 12 ? 39 : 42, tam = n > 14 ? 64 : 76;
     const inicio = 800 - ((n - 1) * esp) / 2;
     ids.forEach((id, i) => {
       const def = ITEMS[id];
       s += `<g class="opcion" data-accion="add" data-val="${id}" role="button" tabindex="0" aria-label="Agregar ${def.nombre}" transform="translate(${(inicio + i * esp).toFixed(1)} 800)">
-        <g class="btn-cuerpo"><circle r="${r}" fill="#FFE9C9"/>${vistaItem(def)}</g></g>`;
+        <g class="btn-cuerpo"><circle r="${r}" fill="#FFE9C9"/>${vistaItem(def, tam)}</g></g>`;
     });
     cont.innerHTML = s;
   }
-
   function pintarAccionesSel() {
     const cont = raizRef && raizRef.querySelector('#acciones-sel');
     if (!cont) return;
@@ -274,87 +324,149 @@
       ${CC.botonUI({ x: 882, y, r, fill: '#FFC83D', labio: '#D69C14', icono: 'menos', colorIcono: C.tinta, accion: 'menos', etiqueta: 'Hacer más chico' })}
       ${CC.botonUI({ x: 964, y, r, fill: '#FF6B57', labio: '#C8432F', icono: 'basura', colorIcono: '#FFFDF8', accion: 'borrar', etiqueta: 'Borrar mueble' })}`;
   }
-
-  function refrescar() {
-    pintarFondo(); pintarItems(); pintarLuces(); pintarPersonajes();
-    pintarBarra(); pintarPanel(); pintarAccionesSel();
+  const ICONO_CLIMA = ['sol', 'lluvia', 'nieve'];
+  const NOMBRE_CLIMA = ['¡Sol!', '¡Lluvia!', '¡Nieve!'];
+  const SIGUE_CLIMA = ['Poner lluvia', 'Poner nieve', 'Poner sol'];
+  function aplicarClima() {
+    const e = escenaEl(); if (!e) return;
+    const cl = casa().clima || 0;
+    e.classList.toggle('clima-lluvia', cl === 1);
+    e.classList.toggle('clima-nieve', cl === 2);
+    e.classList.toggle('en-patio', esPatio(piso()));
   }
-  function refrescarSuave() { pintarItems(); pintarPersonajes(); pintarBarra(); pintarPanel(); pintarAccionesSel(); pintarLuces(); }
+  function climaHTML() {
+    let s = '<g class="lluvia">';
+    for (let i = 0; i < 30; i++) {
+      const x = (i * 61 + 20) % 1760, dl = -(((i * 37) % 100) / 100 * 1.2), dur = 0.7 + ((i * 29) % 40) / 100;
+      s += `<g class="gota" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><line x1="${x}" y1="-60" x2="${x - 16}" y2="-16" stroke="#E3F2FF" stroke-width="5" stroke-linecap="round" opacity=".8"/><line x1="${x + 34}" y1="-160" x2="${x + 18}" y2="-116" stroke="#E3F2FF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>`;
+    }
+    s += '</g><g class="nieve">';
+    for (let i = 0; i < 40; i++) {
+      const x = (i * 73 + 40) % 1740, dl = -(((i * 41) % 100) / 100 * 4), dur = 3.2 + ((i * 17) % 30) / 10, r = 4 + (i % 4) * 2;
+      s += `<g class="copo" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><circle cx="${x}" cy="-30" r="${r}" fill="#FFFFFF" opacity=".92"/></g>`;
+    }
+    return s + '</g>';
+  }
+  function cambiarClima() {
+    const c = casa();
+    c.clima = ((c.clima || 0) + 1) % 3;
+    guardar(); aplicarClima(); pintarBarra();
+    if (c.clima === 1) { S.whoosh(); S.burbujas(); } else if (c.clima === 2) { S.campana(); S.chispa(); } else { S.campana(); S.yupi(); }
+    Fx.burbuja(1050, 520, NOMBRE_CLIMA[c.clima], { fs: 32, dur: 1300 });
+  }
+  function refrescar() {
+    aplicarClima(); aplicarCamara(); pintarFondo(); pintarItems(); pintarLuces(); pintarPersonajes(); pintarBarra(); pintarPanel(); pintarAccionesSel();
+  }
 
-  // ---------------------------------------------------------------- notitas de la radio
+  // ---------------------------------------------------------------- música de la radio / parlante
   function actualizarRadio() {
-    const act = radioActivo();
-    if (act && !notasInterval) {
+    const r = radioDePiso();
+    const tema = r ? (MUSICAS[(r.tema || 0) % MUSICAS.length] || MUSICAS[0]).t : 'barrio';
+    S.musica(tema);
+    if (r && !notasInterval) {
       notasInterval = CC.util.cada(1350, () => {
         if (modo === 'diseno') return;
-        const r = piso().items.find(it => it.on && ITEMS[it.t] && ITEMS[it.t].accion === 'radio');
-        if (r) Fx.notas(r.x, r.y - 112 * (r.esc || 1), 2);
+        const r2 = radioDePiso();
+        if (r2) fx.notas(r2.x, r2.y - 112 * (r2.esc || 1), 2);
       });
-    } else if (!act && notasInterval) { clearInterval(notasInterval); notasInterval = null; }
-    S.musica(act ? 'fiesta' : 'barrio');
+    } else if (!r && notasInterval) { clearInterval(notasInterval); notasInterval = null; }
+  }
+  function siguienteRadio(it) {
+    const e = it.esc || 1;
+    if (!it.on) { it.on = true; it.tema = 0; }
+    else { const n = (it.tema || 0) + 1; if (n >= MUSICAS.length) { it.on = false; it.tema = 0; } else it.tema = n; }
+    guardar(); actualizarRadio(); pintarItems(); pintarPersonajes(); pintarLuces();
+    if (it.on) { S.tap(); S.chispa(); const m = MUSICAS[(it.tema || 0) % MUSICAS.length]; fx.burbuja(it.x + 20, it.y - 140 * e, m.txt, { fs: 28, dur: 1500 }); }
+    else S.clic();
   }
 
-  // ---------------------------------------------------------------- acciones de muebles
+  // ---------------------------------------------------------------- acciones
+  function siguientePisoActual() {
+    const ints = interiores(); if (!ints.length) return null;
+    const k = ints.findIndex(o => o.i === casa().piso);
+    if (k < 0) return ints[0].i;
+    if (ints.length <= 1) return null;
+    return ints[(k + 1) % ints.length].i;
+  }
   function accionCasa(nombre, it) {
-    const def = ITEMS[it.t], e = it.esc || 1;
-    const cx = it.x, cy = it.y;
+    const def = ITEMS[it.t], e = it.esc || 1, cx = it.x, cy = it.y;
     switch (nombre) {
       case 'tv': {
         it.canal = ((it.canal || 0) + 1) % 4;
         if (it.canal === 0) S.maullido(); else if (it.canal === 1) { S.whoosh(); S.sorpresa(); } else if (it.canal === 2) S.yupi(); else S.clic();
         guardar(); pintarItems();
-        Fx.estrellitas(cx + 150 * e, cy - 400 * e, 3, ['#FFF7E8', '#FFC83D']);
+        fx.estrellitas(cx + 146 * e, cy - 400 * e, 3, ['#FFF7E8', '#FFC83D']);
         break;
       }
-      case 'radio': {
-        it.on = !it.on;
-        if (it.on) { S.tap(); S.chispa(); } else S.clic();
-        guardar(); actualizarRadio(); pintarItems(); pintarPersonajes(); pintarLuces();
-        break;
-      }
-      case 'lampara': {
+      case 'radio': siguienteRadio(it); break;
+      case 'lampara': case 'farol': {
         it.on = !it.on; S.clic(); if (it.on) S.chispa();
         guardar(); pintarItems(); pintarLuces();
         break;
       }
       case 'planta': {
         it.on = !it.on; guardar();
-        if (it.on) { S.magia(); Fx.estrellitas(cx, cy - 185 * e, 10, ['#FF8FB8', '#FFC83D', '#B9A2F2', '#FFF7E8']); } else S.pop(0.8);
-        pintarItems();
-        break;
+        if (it.on) { S.magia(); fx.estrellitas(cx, cy - 185 * e, 10, ['#FF8FB8', '#FFC83D', '#B9A2F2', '#FFF7E8']); } else S.pop(0.8);
+        pintarItems(); break;
       }
       case 'galletas': {
-        const p = piso(); const c = p.personajes.find(x => !x.comiendo) || p.personajes[0];
-        if (!c) { S.pop(0.9); Fx.estrellitas(cx, cy - 80 * e, 5, ['#DFA96C', '#FFF7E8', '#FFC83D']); Fx.burbuja(cx, cy - 190, '¡Galletas!', { fs: 28, dur: 1200 }); break; }
+        const p = piso(), c = p.personajes.find(x => !x.comiendo) || p.personajes[0];
+        if (!c) { S.pop(0.9); fx.estrellitas(cx, cy - 80 * e, 5, ['#DFA96C', '#FFF7E8', '#FFC83D']); fx.burbuja(cx, cy - 190, '¡Galletas!', { fs: 28, dur: 1200 }); break; }
         alimentar(c); break;
       }
-      case 'nevera': S.sorbo(); S.chispa(); Fx.estrellitas(cx, cy - 270 * e, 9, ['#9FE0FF', '#FFFDF8', '#7FE0D6']); Fx.burbuja(cx, cy - 390 * e, '¡Fresquito!', { fs: 28, dur: 1200 }); break;
-      case 'cocina': S.campana(); S.sorbo(); Fx.corazones(cx, cy - 310 * e, 4); Fx.estrellitas(cx, cy - 330 * e, 6, ['#FFFDF8', '#FFC83D']); break;
+      case 'nevera': S.sorbo(); S.chispa(); fx.estrellitas(cx, cy - 270 * e, 9, ['#9FE0FF', '#FFFDF8', '#7FE0D6']); fx.burbuja(cx, cy - 390 * e, '¡Fresquito!', { fs: 28, dur: 1200 }); break;
+      case 'cocina': S.campana(); S.sorbo(); fx.corazones(cx, cy - 310 * e, 4); fx.estrellitas(cx, cy - 330 * e, 6, ['#FFFDF8', '#FFC83D']); break;
       case 'arbol': case 'luces': {
-        it.on = !it.on; guardar(); S.chispa(); if (!it.on) S.clic();
-        pintarItems(); pintarLuces();
-        Fx.estrellitas(cx, cy - (def.capa === 'pared' ? 0.55 : 0.72) * def.alto * e, 8, ['#FFE45C', '#FF8FB8', '#7FE0FF', '#FFFDF8']);
+        it.on = !it.on; guardar(); S.chispa(); if (!it.on) S.clic(); pintarItems(); pintarLuces();
+        fx.estrellitas(cx, cy - (def.capa === 'pared' ? 0.55 : 0.72) * def.alto * e, 8, ['#FFE45C', '#FF8FB8', '#7FE0FF', '#FFFDF8']);
         break;
       }
-      case 'calabaza': { it.on = !it.on; guardar(); S.buu(); pintarItems(); pintarLuces(); Fx.burbuja(cx + 30, cy - 150 * e, '¡Buu!', { fs: 30, dur: 1200 }); break; }
-      case 'chimenea': { it.on = !it.on; guardar(); S.chispa(); if (!it.on) S.clic(); pintarItems(); pintarLuces(); break; }
-      case 'santa': S.jojojo(); Fx.burbuja(cx + 20, cy - 262 * e, '¡Jo, jo, jo!', { fs: 30, dur: 1400 }); Fx.corazones(cx, cy - 200 * e, 4); break;
-      case 'nieve': S.campana(); S.chispa(); Fx.estrellitas(cx, cy - 190 * e, 10, ['#FFFDF8', '#9FE0FF', '#FFC83D']); break;
-      case 'regalo': S.yupi(); Fx.confeti(cx, cy - 120 * e, 30); Fx.estrellitas(cx, cy - 90 * e, 8); break;
-      case 'fantasma': S.buu(); Fx.burbuja(cx + 30, cy - 190 * e, '¡Buu!', { fs: 30, dur: 1300 }); Fx.estrellitas(cx, cy - 120 * e, 6, ['#FFFDF8', '#B9A2F2']); break;
-      case 'magia': S.magia(); Fx.estrellitas(cx, cy - 150 * e, 10, ['#FFE45C', '#B9A2F2', '#FF8FB8']); break;
-      case 'arana': S.quien(); S.buu(); Fx.burbuja(cx, cy - 190 * e, '¡Ay!', { fs: 26, dur: 1000 }); break;
-      case 'caldero': S.magia(); S.burbujas(); Fx.estrellitas(cx, cy - 150 * e, 10, ['#9BF07F', '#C4FFA8', '#FFE45C']); break;
-      case 'monstruo': S.grunido(); Fx.burbuja(cx + 30, cy - 220 * e, '¡Gruñ!', { fs: 30, dur: 1100 }); Fx.estrellitas(cx, cy - 140 * e, 5, ['#9BF07F', '#FFE45C']); break;
-      case 'gatoNegro': case 'gatito': S.maullido(); Fx.corazones(cx, cy - 140 * e, 4); break;
-      case 'perrito': S.ladrido(); Fx.corazones(cx, cy - 130 * e, 4); break;
-      case 'conejo': S.salto(); S.pop(1.5); Fx.burbuja(cx + 26, cy - 190 * e, '¡Boing!', { fs: 28, dur: 1100 }); Fx.estrellitas(cx, cy - 120 * e, 5); break;
-      case 'pecera': S.burbujas(); Fx.estrellitas(cx, cy - 150 * e, 8, ['#9FE0FF', '#FFFDF8', '#5AB8F0']); break;
-      case 'comedero': S.crunch(); Fx.corazones(cx, cy - 60 * e, 3); break;
-      case 'torta': S.yupi(); S.exito(); Fx.confeti(cx, cy - 190 * e, 46); Fx.burbuja(cx + 30, cy - 250 * e, '¡Feliz cumple!', { fs: 30, dur: 1500 }); break;
-      case 'globos': S.boing(); Fx.corazones(cx, cy - 200 * e, 5); Fx.estrellitas(cx, cy - 170 * e, 5); break;
-      case 'pinata': S.yupi(); S.chispa(); Fx.confeti(cx, cy - 190 * e, 54); Fx.estrellitas(cx, cy - 160 * e, 14, ['#FFC83D', '#FF8FB8', '#2EC4B6', '#8A6BE0', '#FF6B57']); break;
-      default: S.pop(1.1); Fx.estrellitas(cx, cy - def.alto * e * 0.5, 5);
+      case 'calabaza': it.on = !it.on; guardar(); S.buu(); pintarItems(); pintarLuces(); fx.burbuja(cx + 30, cy - 150 * e, '¡Buu!', { fs: 30, dur: 1200 }); break;
+      case 'chimenea': it.on = !it.on; guardar(); S.chispa(); if (!it.on) S.clic(); pintarItems(); pintarLuces(); break;
+      case 'santa': S.jojojo(); fx.burbuja(cx + 20, cy - 262 * e, '¡Jo, jo, jo!', { fs: 30, dur: 1400 }); fx.corazones(cx, cy - 200 * e, 4); break;
+      case 'nieve': S.campana(); S.chispa(); fx.estrellitas(cx, cy - 190 * e, 10, ['#FFFDF8', '#9FE0FF', '#FFC83D']); break;
+      case 'regalo': S.yupi(); fx.confeti(cx, cy - 120 * e, 30); fx.estrellitas(cx, cy - 90 * e, 8); break;
+      case 'fantasma': S.buu(); fx.burbuja(cx + 30, cy - 190 * e, '¡Buu!', { fs: 30, dur: 1300 }); fx.estrellitas(cx, cy - 120 * e, 6, ['#FFFDF8', '#B9A2F2']); break;
+      case 'magia': S.magia(); fx.estrellitas(cx, cy - 150 * e, 10, ['#FFE45C', '#B9A2F2', '#FF8FB8']); break;
+      case 'arana': S.quien(); S.buu(); fx.burbuja(cx, cy - 190 * e, '¡Ay!', { fs: 26, dur: 1000 }); break;
+      case 'caldero': S.magia(); S.burbujas(); fx.estrellitas(cx, cy - 150 * e, 10, ['#9BF07F', '#C4FFA8', '#FFE45C']); break;
+      case 'monstruo': S.grunido(); fx.burbuja(cx + 30, cy - 220 * e, '¡Gruñ!', { fs: 30, dur: 1100 }); fx.estrellitas(cx, cy - 140 * e, 5, ['#9BF07F', '#FFE45C']); break;
+      case 'gatoNegro': case 'gatito': S.maullido(); fx.corazones(cx, cy - 140 * e, 4); break;
+      case 'perrito': S.ladrido(); fx.corazones(cx, cy - 130 * e, 4); break;
+      case 'conejo': S.salto(); S.pop(1.5); fx.burbuja(cx + 26, cy - 190 * e, '¡Boing!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 120 * e, 5); break;
+      case 'pecera': S.burbujas(); fx.estrellitas(cx, cy - 150 * e, 8, ['#9FE0FF', '#FFFDF8', '#5AB8F0']); break;
+      case 'comedero': S.crunch(); fx.corazones(cx, cy - 60 * e, 3); break;
+      case 'torta': S.yupi(); S.exito(); fx.confeti(cx, cy - 190 * e, 46); fx.burbuja(cx + 30, cy - 250 * e, '¡Feliz cumple!', { fs: 30, dur: 1500 }); break;
+      case 'globos': S.boing(); fx.corazones(cx, cy - 200 * e, 5); fx.estrellitas(cx, cy - 170 * e, 5); break;
+      case 'pinata': S.yupi(); S.chispa(); fx.confeti(cx, cy - 190 * e, 54); fx.estrellitas(cx, cy - 160 * e, 14, ['#FFC83D', '#FF8FB8', '#2EC4B6', '#8A6BE0', '#FF6B57']); break;
+      case 'pileta': S.burbujas(); S.sorbo(); fx.estrellitas(cx, cy - 90 * e, 12, ['#9FE0FF', '#CFF1F3', '#FFFDF8', '#5AB8F0']); fx.burbuja(cx, cy - 210 * e, '¡Chapuzón!', { fs: 28, dur: 1200 }); break;
+      case 'parrilla': S.campana(); S.crunch(); fx.burbuja(cx + 20, cy - 250 * e, '¡Rico asado!', { fs: 28, dur: 1300 }); fx.corazones(cx, cy - 190 * e, 3); break;
+      case 'columpio': {
+        S.boing(); S.rueda();
+        const el = itemEl(it.uid), col = el && el.querySelector('.columpio-in');
+        if (col) {
+          col.style.transformBox = 'fill-box'; col.style.transformOrigin = '50% 0%';
+          CC.util.anim(col, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-15deg)' }, { transform: 'rotate(13deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0deg)' }], { duration: 1300, easing: 'ease-in-out' });
+        }
+        break;
+      }
+      case 'ascensor': {
+        const el = itemEl(it.uid);
+        if (el) { el.classList.add('abriendo'); esperar(430, () => { if (el) el.classList.remove('abriendo'); }); }
+        S.campana();
+        const dest = siguientePisoActual();
+        if (dest === null) { fx.burbuja(cx + 40, cy - 470 * e, '¡Agregá pisos con Diseñar!', { fs: 25, dur: 2000 }); break; }
+        esperar(320, () => cambiarPiso(dest, true));
+        break;
+      }
+      case 'puerta': {
+        S.tap(); S.pop(1.1);
+        const c = casa();
+        if (esPatio(piso())) { const i0 = interiores()[0]; if (i0) esperar(120, () => cambiarPiso(i0.i, true)); }
+        else { const ip = indicePatio(); if (ip >= 0) esperar(120, () => cambiarPiso(ip, true)); }
+        break;
+      }
+      default: S.pop(1.1); fx.estrellitas(cx, cy - def.alto * e * 0.5, 5);
     }
   }
 
@@ -382,57 +494,56 @@
     pasos.forEach(([t, esc, tipo]) => esperar(t, () => {
       const pos = posRuntime[c.idx];
       if (c.comidaTurno !== turno || !piso().personajes.includes(c) || !pos) return;
-      if (tipo === 'crunch') { S.crunch(); colocar(esc); Fx.estrellitas(pos.x + 76 * pos.esc, pos.y - 124 * pos.esc, 6, ['#DFA96C', '#C98F55', '#F0C48E', '#FFF7E8']); }
+      if (tipo === 'crunch') { S.crunch(); colocar(esc); fx.estrellitas(pos.x + 76 * pos.esc, pos.y - 124 * pos.esc, 6, ['#DFA96C', '#C98F55', '#F0C48E', '#FFF7E8']); }
       else {
         c.comiendo = false; c.caraTemp = 'risa';
-        pintarPersonajes();
-        S.nom(); S.yupi();
-        Fx.corazones(pos.x, pos.y - 290, 5); Fx.estrellitas(pos.x, pos.y - 250, 6);
-        Fx.burbuja(pos.x + 40, pos.y - 300, ['¡Ñam!', '¡Rico!', '¡Mmm!'][Math.floor(Math.random() * 3)], { fs: 30, dur: 1300 });
+        pintarPersonajes(); S.nom(); S.yupi();
+        fx.corazones(pos.x, pos.y - 290, 5); fx.estrellitas(pos.x, pos.y - 250, 6);
+        fx.burbuja(pos.x + 40, pos.y - 300, ['¡Ñam!', '¡Rico!', '¡Mmm!'][Math.floor(Math.random() * 3)], { fs: 30, dur: 1300 });
         esperar(1300, () => { if (c.comidaTurno === turno && piso().personajes.includes(c) && !c.comiendo) { c.caraTemp = null; pintarPersonajes(); } });
       }
     }));
   }
 
-  // ---------------------------------------------------------------- personajes: arrastrar, sentar, tocar
-  function liberarBien(c) { c.sentado = null; }
+  // ---------------------------------------------------------------- personajes
   function iniciarPj(e, pjEl) {
     if (modo !== 'jugar') return;
     const idx = Number(pjEl.getAttribute('data-pj'));
     const c = piso().personajes.find(x => x.idx === idx);
     if (!c) return;
-    const pos = CC.punto(e);
-    if (c.comiendo) { S.quien(); const rp = posRuntime[idx]; if (rp) Fx.corazones(rp.x, rp.y - 280, 2); return; }
+    const pos = puntoMundo(e);
+    if (c.comiendo) { S.quien(); const rp = posRuntime[idx]; if (rp) fx.corazones(rp.x, rp.y - 280, 2); return; }
     let dx = 0, dy = 0;
     if (c.sentado) {
-      liberarBien(c);
+      c.sentado = null;
       c.x = clamp(pos.x, X_MIN, X_MAX); c.y = clamp(pos.y + 120, Y_MIN, Y_MAX);
       dx = 0; dy = pos.y - (c.y - 140);
-      pintarPersonajes();
+      c.caminando = true; pintarPersonajes(); c.caminando = false;
     } else {
       dx = pos.x - c.x; dy = pos.y - (c.y - 140);
     }
     const el = wrapperDe(idx); if (!el) return;
-    el.classList.add('arrastrando');
+    el.classList.add('arrastrando', 'caminando');
     arrastre = { tipo: 'pj', idx, dx, dy, movido: false, x0: pos.x, y0: pos.y };
   }
   function soltarPj(a, pos) {
     const p = piso(), c = p.personajes.find(x => x.idx === a.idx);
     if (!c) return;
-    const el = wrapperDe(c.idx); if (el) el.classList.remove('arrastrando');
+    c.caminando = false;
+    const el = wrapperDe(c.idx); if (el) el.classList.remove('arrastrando', 'caminando');
     if (!a.movido) {
       c.salta = true; c.caraTemp = 'risa';
       c.saltaTurno = (c.saltaTurno || 0) + 1;
       const st = c.saltaTurno;
       S.quien(); pintarPersonajes();
       const rp = posRuntime[c.idx] || { x: c.x, y: c.y };
-      Fx.corazones(rp.x, rp.y - 300, 4);
+      fx.corazones(rp.x, rp.y - 300, 4);
       esperar(660, () => { if (c.saltaTurno === st && p.personajes.includes(c) && !c.comiendo) { c.salta = false; c.caraTemp = null; pintarPersonajes(); } });
     } else if (pos.y < 772 && intentarSentar(c, pos)) {
       guardar(); pintarPersonajes();
     } else {
       c.x = clamp(c.x, X_MIN, X_MAX); c.y = clamp(c.y, Y_MIN, Y_MAX);
-      S.boing(); S.pop(0.8); Fx.polvo(c.x, c.y + 2, 5);
+      S.boing(); S.pop(0.8); fx.polvo(c.x, c.y + 2, 5);
       guardar(); pintarPersonajes();
     }
   }
@@ -459,14 +570,13 @@
     if (slot < 0) {
       for (let s = 0; s < n; s++) { const d = Math.abs(pos.x - xSlot(s)); if (d < mejorD) { mejorD = d; slot = s; } }
       const oc = ocupados[slot];
-      if (oc) { oc.sentado = null; oc.x = clamp(mejor.x + (slot === 0 ? -1 : 1) * def.ancho * 0.32, X_MIN, X_MAX); oc.y = Math.min(880, mejor.y + 64); Fx.polvo(oc.x, oc.y, 4); }
+      if (oc) { oc.sentado = null; oc.x = clamp(mejor.x + (slot === 0 ? -1 : 1) * def.ancho * 0.32, X_MIN, X_MAX); oc.y = Math.min(880, mejor.y + 64); fx.polvo(oc.x, oc.y, 4); }
     }
     c.sentado = { uid: mejor.uid, slot }; c.salta = false; c.caraTemp = null;
     S.boing(); S.pop(1.1);
-    Fx.corazones(xSlot(slot), mejor.y - def.alto * ei * 0.55, 3); Fx.estrellitas(xSlot(slot), mejor.y - def.alto * ei * 0.5, 5);
+    fx.corazones(xSlot(slot), mejor.y - def.alto * ei * 0.55, 3); fx.estrellitas(xSlot(slot), mejor.y - def.alto * ei * 0.5, 5);
     return true;
   }
-
   function togglePersonaje(i) {
     if (modo !== 'jugar' || arrastre) return;
     const p = piso();
@@ -476,25 +586,47 @@
       p.personajes = p.personajes.filter(c => c !== ex);
       S.pop(0.85);
     } else {
-      const spots = [[560, 840], [730, 856], [882, 838], [420, 860], [1010, 852]];
-      const spot = spots.find(([x, y]) => !p.personajes.some(c => !c.sentado && Math.hypot(c.x - x, c.y - y) < 120)) || [700, 860];
+      const x0 = clamp(camX + 560, 200, 2900);
+      const spots = [[x0, 842], [x0 + 160, 858], [x0 + 320, 840], [x0 - 140, 860], [x0 + 470, 852]];
+      const spot = spots.find(([x, y]) => !p.personajes.some(c => !c.sentado && Math.hypot(c.x - x, c.y - y) < 120)) || [x0, 860];
       const c = { idx: i, x: spot[0], y: spot[1], sentado: null, salta: true, caraTemp: 'risa' };
       c.saltaTurno = (c.saltaTurno || 0) + 1;
       const st = c.saltaTurno;
       p.personajes.push(c);
       S.pop(1.15); S.yupi();
-      Fx.estrellitas(spot[0], spot[1] - 200, 6);
+      fx.estrellitas(spot[0], spot[1] - 200, 6);
       esperar(660, () => { if (c.saltaTurno === st && p.personajes.includes(c) && !c.comiendo) { c.salta = false; c.caraTemp = null; pintarPersonajes(); } });
     }
     guardar(); pintarPersonajes(); pintarBarra();
   }
 
-  // ---------------------------------------------------------------- muebles: agregar, arrastrar, transformar
+  // ---------------------------------------------------------------- items
+  function buscarLugar(def, esc) {
+    const p = piso(), capa = def.capa;
+    const hw = def.ancho * esc / 2 + 12, top0 = def.alto * esc;
+    const ys = capa === 'pared' ? [360, 460, 280, 500] : capa === 'alfombra' ? [770] : [700, 800, 650];
+    const base = Math.round(clamp(camX + 800, 400, 2800));
+    const xs = [base, base + 180, base - 180, base + 380, base - 380, 770, 950, 590, 1130, 420, 1310, 250, 1430, 1660, 1840, 2100, 2300, 2500, 2700, 2900, 3060];
+    for (const y0 of ys) for (const x0 of xs) {
+      const lim = limitarItem({ esc }, def, x0, y0);
+      const top = lim.y - top0, bot = lim.y;
+      const choca = p.items.some(it => {
+        const d2 = ITEMS[it.t]; if (!d2 || d2.capa !== capa) return false;
+        const e2 = it.esc || 1, hw2 = d2.ancho * e2 / 2 + 12;
+        if (Math.abs(it.x - lim.x) > hw + hw2 - 26) return false;
+        if (capa === 'alfombra') return true;
+        const top2 = it.y - d2.alto * e2;
+        return !(bot < top2 - 6 || top > it.y + 18);
+      });
+      if (!choca) return lim;
+    }
+    return limitarItem({ esc }, def, base, capa === 'pared' ? 360 : capa === 'alfombra' ? 770 : 700);
+  }
   function iniciarItem(e, el) {
     const uid = el.getAttribute('data-uid');
     const it = porUid(uid), def = it && ITEMS[it.t];
     if (!it || !def) return;
-    const pos = CC.punto(e);
+    const pos = puntoMundo(e);
     if (modo === 'diseno' && selUid !== uid) { selUid = uid; pintarItems(); pintarAccionesSel(); S.clic(); }
     const el2 = itemEl(uid);
     if (el2) el2.classList.add('arrastrando');
@@ -517,18 +649,14 @@
       pintarItems(); pintarAccionesSel();
       return;
     }
-    guardar();
-    S.boing();
-    if (!a.play) S.clic();
+    guardar(); S.boing(); if (!a.play) S.clic();
     pintarItems(); pintarPersonajes(); pintarAccionesSel(); pintarLuces();
   }
-
   function agregarItem(tipo) {
     const def = ITEMS[tipo]; if (!def) return;
     const p = piso();
-    if (p.items.length >= 46) { S.nada(); Fx.burbuja(800, 640, '¡Muchos muebles!', { fs: 28, dur: 1400 }); return; }
-    const c = casa();
-    c.sig = (c.sig || 60) + 1;
+    if (p.items.length >= 60) { S.nada(); Fx.burbuja(800, 620, '¡Muchos muebles!', { fs: 28, dur: 1400 }); return; }
+    casa().sig = (casa().sig || 80) + 1;
     const it = { uid: uidNuevo(), t: tipo, x: 800, y: 700, esc: def.esc || 1, flip: 1 };
     if (tipo === 'tele') it.canal = 0;
     const lim = buscarLugar(def, it.esc);
@@ -536,15 +664,17 @@
     p.items.push(it); selUid = it.uid;
     S.pop(1.1 + Math.random() * 0.3);
     guardar(); pintarItems(); pintarAccionesSel();
-    Fx.estrellitas(it.x, it.y - def.alto * (it.esc || 1) * 0.5, 7);
+    const px = it.x - camX;
+    if (px > 60 && px < 1540) fx.estrellitas(it.x, it.y - def.alto * (it.esc || 1) * 0.5, 7);
+    else Fx.burbuja(800, 600, '¡Lo puse más a la derecha!', { fs: 26, dur: 1500 });
   }
   function transformarSel(op) {
     const it = porUid(selUid), def = it && ITEMS[it.t];
     if (!it || !def) return;
     const p = piso();
     if (op === 'dup') {
-      if (p.items.length >= 46) { S.nada(); return; }
-      casa().sig = (casa().sig || 60) + 1;
+      if (p.items.length >= 60) { S.nada(); return; }
+      casa().sig = (casa().sig || 80) + 1;
       const lim = limitarItem(it, def, it.x + 50, it.y + 26);
       const copia = { uid: uidNuevo(), t: it.t, x: lim.x, y: lim.y, esc: it.esc || 1, flip: it.flip < 0 ? -1 : 1 };
       if (it.canal !== undefined) copia.canal = it.canal;
@@ -566,44 +696,50 @@
   }
 
   // ---------------------------------------------------------------- pisos, fondo, modo
-  function cambiarPiso(i) {
-    if (arrastre || i === casa().piso) return;
-    casa().piso = clamp(i, 0, casa().pisos.length - 1);
-    selUid = null; guardar(); S.tap();
+  function cambiarPiso(i, silencioso) {
+    if (arrastre || i === casa().piso || i < 0 || i >= casa().pisos.length) return;
+    casa().piso = i; selUid = null; camX = 0; bordeCam = 0; guardar();
+    const p = piso();
+    if (modo === 'diseno' && esPatio(p)) packActual = 'patio';
     refrescar(); actualizarRadio();
-    Fx.burbuja(1460, 560, 'Piso ' + (casa().piso + 1), { fs: 28, dur: 1000 });
+    if (!silencioso) {
+      S.tap();
+      Fx.burbuja(1400, 300, esPatio(p) ? '¡Al patio!' : 'Piso ' + numeroPiso(p), { fs: 28, dur: 1100 });
+    }
   }
   function agregarPiso() {
-    const c = casa();
-    if (c.pisos.length >= 4) { S.nada(); Fx.burbuja(1528, 420, '¡Máximo 4 pisos!', { fs: 26, dur: 1500 }); return; }
-    const ult = c.pisos[c.pisos.length - 1];
-    c.pisos.push({ fondo: (ult.fondo + 1) % 5, items: [], personajes: [] });
-    c.piso = c.pisos.length - 1; selUid = null;
+    const c = casa(), ints = interiores();
+    if (ints.length >= MAX_PISOS) { S.nada(); Fx.burbuja(1528, 300, '¡Máximo ' + MAX_PISOS + ' pisos!', { fs: 25, dur: 1500 }); return; }
+    const ult = ints[ints.length - 1].p;
+    c.pisos.push({ tipo: 'interior', fondo: (ult.fondo + 1) % 5, items: [], personajes: [] });
+    c.piso = c.pisos.length - 1; selUid = null; camX = 0;
     S.yupi(); S.pop(1.2); guardar();
     refrescar(); actualizarRadio();
     Fx.confeti(800, 240, 30);
-    Fx.burbuja(800, 640, '¡Piso nuevo!', { fs: 32, dur: 1700 });
+    Fx.burbuja(800, 600, '¡Piso nuevo!', { fs: 32, dur: 1600 });
   }
   function borrarPiso() {
     const c = casa(), p = piso();
-    if (c.pisos.length <= 1) return;
-    if (p.items.length > 0) { S.nada(); Fx.burbuja(1522, 610, '¡Sacá los muebles primero!', { fs: 26, dur: 1700 }); return; }
-    c.pisos.splice(c.piso, 1);
-    c.piso = clamp(c.piso, 0, c.pisos.length - 1);
-    selUid = null; S.plop(); guardar(); refrescar(); actualizarRadio();
+    if (esPatio(p) || interiores().length <= 1) return;
+    if (p.items.length > 0) { S.nada(); Fx.burbuja(1454, 600, '¡Sacá los muebles primero!', { fs: 25, dur: 1700 }); return; }
+    const k = c.piso;
+    c.pisos.splice(k, 1);
+    c.piso = clamp(k, 0, c.pisos.length - 1); selUid = null; camX = 0;
+    S.plop(); guardar(); refrescar(); actualizarRadio();
   }
   function cambiarFondo(i) {
-    if (piso().fondo === i) return;
+    if (esPatio(piso()) || piso().fondo === i) return;
     piso().fondo = i; S.tap(); S.chispa(); guardar(); pintarFondo(); pintarPanel();
   }
   function cambiarModo(m) {
     if (arrastre || modo === m) return;
-    modo = m; selUid = null;
+    modo = m; selUid = null; bordeCam = 0;
     const e = escenaEl(); if (e) e.classList.toggle('modo-diseno', m === 'diseno');
+    if (m === 'diseno' && esPatio(piso())) packActual = 'patio';
     S.pop(m === 'diseno' ? 1.25 : 0.9); S.tap();
     refrescar();
-    if (m === 'diseno') Fx.burbuja(800, 596, 'Tocá un mueble para moverlo o cambiarlo', { fs: 27, dur: 2000 });
-    else Fx.burbuja(800, 620, '¡A jugar!', { fs: 30, dur: 1000 });
+    if (m === 'diseno') Fx.burbuja(800, 560, 'Tocá un mueble para moverlo · flechas o mouse en los bordes para recorrer', { fs: 25, dur: 2400 });
+    else Fx.burbuja(800, 600, '¡A jugar!', { fs: 30, dur: 1000 });
   }
   function toggleNoche() {
     casa().noche = !casa().noche;
@@ -611,12 +747,12 @@
     guardar(); pintarBarra();
     if (casa().noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
   }
-
-  // ---------------------------------------------------------------- UI
-  function accionUI(accion, val, acc) {
+  function accionUI(accion, val) {
     switch (accion) {
       case 'modo': cambiarModo(val === 'diseno' || val === 'jugar' ? val : (modo === 'jugar' ? 'diseno' : 'jugar')); break;
+      case 'cam': moverCamara(Number(val) || 1); break;
       case 'noche': toggleNoche(); break;
+      case 'clima': cambiarClima(); break;
       case 'piso': cambiarPiso(Number(val)); break;
       case 'addPiso': agregarPiso(); break;
       case 'borrarPiso': borrarPiso(); break;
@@ -629,13 +765,25 @@
 
   // ---------------------------------------------------------------- puntero
   function alMover(e) {
+    const p = CC.punto(e);
+    ultimoPuntero = p;
+    // borde para mover la cámara con el mouse
+    const zonaY = p.y > 128 && p.y < (modo === 'diseno' ? 640 : 890);
+    let b = 0;
+    const enBotonesPiso = p.x > 1476 && p.y > 240 && p.y < 704;
+    if (e.pointerType !== 'touch' && zonaY && !enBotonesPiso) { if (p.x < 80 && camX > 0) b = -1; else if (p.x > 1522 && camX < CAM_MAX) b = 1; }
+    bordeCam = b;
     if (!arrastre) return;
-    const pos = CC.punto(e);
+    if (arrastre.tipo === 'cam') {
+      if (!arrastre.movido && Math.abs(p.x - arrastre.sx0) > 7) arrastre.movido = true;
+      if (arrastre.movido) { camX = clamp(arrastre.camX0 - (p.x - arrastre.sx0), 0, CAM_MAX); aplicarCamara(); }
+      return;
+    }
+    const pos = { x: p.x + camX, y: p.y };
     if (!arrastre.movido && Math.hypot(pos.x - arrastre.x0, pos.y - arrastre.y0) > 7) arrastre.movido = true;
     if (!arrastre.movido) return;
     if (arrastre.tipo === 'pj') {
-      const c = piso().personajes.find(x => x.idx === arrastre.idx);
-      if (!c) return;
+      const c = piso().personajes.find(x => x.idx === arrastre.idx); if (!c) return;
       c.x = clamp(pos.x - arrastre.dx, X_MIN, X_MAX);
       c.y = clamp(pos.y - arrastre.dy + 140, 650, Y_MAX);
       const el = wrapperDe(c.idx);
@@ -647,9 +795,10 @@
   function alSoltar(e) {
     if (!arrastre) return;
     const a = arrastre; arrastre = null;
-    const pos = CC.punto(e);
+    const p = CC.punto(e), pos = { x: p.x + camX, y: p.y };
     if (a.tipo === 'pj') soltarPj(a, pos);
     else if (a.tipo === 'item') soltarItem(a, pos);
+    else if (a.tipo === 'cam' && !a.movido && modo === 'diseno' && selUid) { selUid = null; pintarItems(); pintarAccionesSel(); }
   }
 
   // ---------------------------------------------------------------- montaje
@@ -657,17 +806,15 @@
     montar(raiz) {
       raizRef = raiz;
       if (!CC.estado.casa) CC.estado.casa = M.casaDefecto();
-      modo = 'jugar'; selUid = null; arrastre = null; notasInterval = null; packActual = 'muebles';
+      modo = 'jugar'; selUid = null; arrastre = null; notasInterval = null; packActual = 'muebles'; camX = 0; bordeCam = 0; ultimoPuntero = null;
       const c = casa();
 
       raiz.innerHTML = `
-      <g class="escena-casa${c.noche ? ' casa-noche' : ''}">
+      <g class="escena-casa${c.noche ? ' casa-noche' : ''}${(c.clima || 0) === 1 ? ' clima-lluvia' : (c.clima || 0) === 2 ? ' clima-nieve' : ''}">
         <g class="zona-juego">
-          <g id="fondo-casa"></g>
-          <g id="items-casa"></g>
+          <g class="camara"><g id="fondo-casa"></g><g id="items-casa"></g></g>
           <rect id="filtro-noche" width="1600" height="900" fill="#1B1F4A" opacity="0" pointer-events="none"/>
-          <g id="luces-casa" pointer-events="none"></g>
-          <g id="personajes-casa"></g>
+          <g class="camara"><g id="luces-casa" pointer-events="none"></g><g id="personajes-casa"></g></g>
           <defs>
             <clipPath id="clip-cli-casa"><circle cx="0" cy="0" r="27"/></clipPath>
             <radialGradient id="grad-luz" cx="50%" cy="50%" r="50%">
@@ -678,6 +825,7 @@
             </radialGradient>
           </defs>
         </g>
+        <g id="clima-casa" pointer-events="none">${climaHTML()}</g>
         <g id="barra-casa"></g>
         <g id="acciones-sel"></g>
         <g id="panel-casa"></g>
@@ -685,8 +833,7 @@
         ${CC.htmlControles({ volver: true })}
       </g>`;
 
-      refrescar();
-      actualizarRadio();
+      refrescar(); actualizarRadio();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
@@ -694,26 +841,33 @@
         const chip = CC.cerca(e, '[data-cliente]');
         if (chip) { togglePersonaje(Number(chip.getAttribute('data-cliente'))); return; }
         const acc = CC.cerca(e, '[data-accion]');
-        if (acc) { accionUI(acc.getAttribute('data-accion'), acc.getAttribute('data-val'), acc); return; }
-        if (modo === 'jugar') {
-          const pj = CC.cerca(e, '.pj-casa');
-          if (pj) { iniciarPj(e, pj); return; }
-        }
+        if (acc) { accionUI(acc.getAttribute('data-accion'), acc.getAttribute('data-val')); return; }
+        if (modo === 'jugar') { const pj = CC.cerca(e, '.pj-casa'); if (pj) { iniciarPj(e, pj); return; } }
         const itEl = CC.cerca(e, '.item-casa');
         if (itEl) { iniciarItem(e, itEl); return; }
-        if (modo === 'diseno' && selUid) { selUid = null; pintarItems(); pintarAccionesSel(); }
+        // arrastrar el fondo para recorrer la casa
+        const p = CC.punto(e);
+        arrastre = { tipo: 'cam', sx0: p.x, camX0: camX, movido: false };
       });
+      CC.util.escuchar(raiz, 'wheel', (e) => {
+        e.preventDefault();
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        ponerCamX(camX + d * 1.4);
+      }, { passive: false });
       CC.util.escuchar(window, 'pointermove', alMover);
       CC.util.escuchar(window, 'pointerup', alSoltar);
       CC.util.escuchar(window, 'pointercancel', alSoltar);
+      CC.util.escuchar(document.documentElement, 'mouseleave', () => { bordeCam = 0; });
+      rafCam = requestAnimationFrame(bucleCamara);
 
       esperar(600, () => {
-        if (modo === 'jugar') Fx.burbuja(600, 518, 'Jugá con la casa o tocá Diseñar', { fs: 27, dur: 2100 });
+        if (modo === 'jugar') Fx.burbuja(560, 512, 'Jugá con la casa o tocá Diseñar', { fs: 27, dur: 2000 });
       });
     },
     desmontar() {
       if (notasInterval) { clearInterval(notasInterval); notasInterval = null; }
-      arrastre = null; selUid = null; modo = 'jugar'; raizRef = null; posRuntime = {};
+      if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
+      arrastre = null; selUid = null; modo = 'jugar'; raizRef = null; posRuntime = {}; bordeCam = 0; camX = 0; ultimoPuntero = null;
     },
   });
 })();

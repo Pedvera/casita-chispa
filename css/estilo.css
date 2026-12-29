@@ -272,13 +272,49 @@ body {
 .item-telarana .arana-in { animation: aranaBaja 3.2s ease-in-out infinite alternate; }
 @keyframes aranaBaja { from { transform: translateY(0); } to { transform: translateY(14px); } }
 .item-caldero .burbujas { animation: lucesBaile 1.1s ease-in-out infinite alternate; }
+.item-farol .faro-luz { fill: #C9C2E0; transition: fill .3s ease; }
+.item-farol.item-on .faro-luz { fill: #FFF3B0; }
+.item-casa.abriendo .ascensor-puerta-izq { animation: ascIzq .9s ease-in-out; }
+.item-casa.abriendo .ascensor-puerta-der { animation: ascDer .9s ease-in-out; }
+@keyframes ascIzq { 0%, 100% { transform: translateX(0); } 38%, 62% { transform: translateX(-68px); } }
+@keyframes ascDer { 0%, 100% { transform: translateX(0); } 38%, 62% { transform: translateX(68px); } }
+/* clima: lluvia y nieve */
+#clima-casa .lluvia, #clima-casa .nieve { display: none; }
+.escena-casa.en-patio.clima-lluvia #clima-casa .lluvia { display: block; }
+.escena-casa.en-patio.clima-nieve #clima-casa .nieve { display: block; }
+#clima-casa .gota { animation-name: gotaCae; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes gotaCae { from { transform: translate(0, 0); } to { transform: translate(-240px, 1080px); } }
+#clima-casa .copo { animation-name: copoCae; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes copoCae { from { transform: translate(0, 0); } 50% { transform: translate(44px, 520px); } to { transform: translate(0, 1040px); } }
+.escena-casa .vista-lluvia, .escena-casa .vista-nieve { display: none; }
+.escena-casa.clima-lluvia .vista-lluvia { display: inline; }
+.escena-casa.clima-nieve .vista-nieve { display: inline; }
+.escena-casa.clima-lluvia .vista-dia > circle, .escena-casa.clima-nieve .vista-dia > circle { opacity: .2; }
+.escena-casa.clima-lluvia .patio-dia > circle, .escena-casa.clima-nieve .patio-dia > circle { opacity: .2; }
+.escena-barrio { cursor: grab; }
+.escena-barrio .edificio, .escena-barrio [role="button"], .escena-barrio .crew-miembro { cursor: pointer; }
+
+.escena-casa .patio-noche { display: none; }
+.escena-casa.casa-noche .patio-noche { display: inline; }
+.escena-casa.casa-noche .patio-dia { display: none; }
+.escena-casa.modo-diseno .zona-juego { cursor: grab; }
 
 /* personajes en la casa */
 [role="button"].pj-casa { cursor: grab; }
 .pj-casa.arrastrando { cursor: grabbing; }
-.pj-casa.arrastrando .personaje .cuerpo { animation: none !important; }
 .pj-casa.baila .personaje .cuerpo { animation: bailar .52s ease-in-out infinite alternate !important; }
 @keyframes bailar { from { transform: rotate(-3.5deg) translateY(0); } to { transform: rotate(3.5deg) translateY(-8px); } }
+/* caminar mientras se arrastra */
+.pj-casa.caminando .personaje .cuerpo { animation: caminarCuerpo .34s ease-in-out infinite alternate !important; }
+.pj-casa.caminando .personaje .pierna-izq { animation: pasoA .34s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+.pj-casa.caminando .personaje .pierna-der { animation: pasoB .34s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+.pj-casa.caminando .personaje .brazo-izq { animation: brazoA .34s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+.pj-casa.caminando .personaje .brazo-der { animation: brazoB .34s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+@keyframes caminarCuerpo { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(2.5deg); } }
+@keyframes pasoA { from { transform: rotate(10deg); } to { transform: rotate(-10deg); } }
+@keyframes pasoB { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes brazoA { from { transform: rotate(11deg); } to { transform: rotate(-11deg); } }
+@keyframes brazoB { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
 
 /* tele */
 .tv-pelota { animation: tvPelota 1.05s ease-in-out infinite alternate; transform-box: fill-box; }
@@ -312,7 +348,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .anim-flotar, .anim-flotar-lento, .anim-flotar-suave, .anim-vaiven-suave, .anim-latir,
   .anim-girar-lento, .anim-girar, .anim-mecer, .anim-brincar, .cola-gato, .ojos-gato,
-  .personaje.respira .cuerpo, .personaje.pop .cuerpo, .personaje.salta .cuerpo, .personaje.soplado .pelo-frente {
+  .personaje.respira .cuerpo, .personaje.pop .cuerpo, .personaje.salta .cuerpo, .personaje.soplado .pelo-frente,
+  .pj-casa.caminando .personaje .cuerpo, .pj-casa.caminando .personaje .pierna-izq, .pj-casa.caminando .personaje .pierna-der,
+  .pj-casa.caminando .personaje .brazo-izq, .pj-casa.caminando .personaje .brazo-der, .pj-casa.baila .personaje .cuerpo {
     animation: none !important;
   }
   .btn-cuerpo, .edificio .edificio-in { transition: none !important; }

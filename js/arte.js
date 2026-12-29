@@ -419,13 +419,12 @@
     // parado
     if (estiloRopa === 'vestido') {
       return `
-        <circle cx="64" cy="218" r="23" fill="${ropa.base}"/><circle cx="176" cy="218" r="23" fill="${ropa.base}"/>
-        ${brazo(58, 236, 46, 288, 44, 296)}
-        ${brazo(182, 236, 194, 288, 196, 296)}`;
+        <g class="brazo brazo-izq"><circle cx="64" cy="218" r="23" fill="${ropa.base}"/>${brazo(58, 236, 46, 288, 44, 296)}</g>
+        <g class="brazo brazo-der"><circle cx="176" cy="218" r="23" fill="${ropa.base}"/>${brazo(182, 236, 194, 288, 196, 296)}</g>`;
     }
     return `
-      ${manga(70, 212, 54, 246)}${brazo(54, 246, 44, 288, 42, 295)}
-      ${manga(170, 212, 186, 246)}${brazo(186, 246, 196, 288, 198, 295)}`;
+      <g class="brazo brazo-izq">${manga(70, 212, 54, 246)}${brazo(54, 246, 44, 288, 42, 295)}</g>
+      <g class="brazo brazo-der">${manga(170, 212, 186, 246)}${brazo(186, 246, 196, 288, 198, 295)}</g>`;
   }
 
   function torso(piel, ropa, estiloRopa) {
@@ -481,6 +480,21 @@
     return cuello + cuerpo;
   }
 
+  function piernaLado(lado, piel, ropa, estiloRopa) {
+    const izq = lado === 'izq';
+    const x1 = izq ? 98 : 142, x2 = izq ? 96 : 144;
+    const shoe = zapato(izq ? 92 : 148, izq ? -1 : 1, ropa.base);
+    if (estiloRopa === 'overol' || estiloRopa === 'pijama') {
+      let s = `<path d="M${x1} 300 L${x2} 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/><path d="M${x2} 370 L${x2} 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>`;
+      if (estiloRopa === 'pijama') s += izq ? `<circle cx="90" cy="340" r="4.5" fill="${ropa.luz}"/><circle cx="104" cy="358" r="3.5" fill="${ropa.luz}"/>` : `<circle cx="148" cy="356" r="4.5" fill="${ropa.luz}"/><circle cx="136" cy="328" r="3.5" fill="${ropa.luz}"/>`;
+      return s + shoe;
+    }
+    if (estiloRopa === 'superheroe') {
+      return `<path d="M${x1} 310 L${x2} 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/><path d="M${x2} 358 L${x2} 372" stroke="${ropa.luz}" stroke-width="32" stroke-linecap="round"/>${shoe}`;
+    }
+    return `<path d="M${x1} 310 L${x2} 384" stroke="${piel.base}" stroke-width="30" stroke-linecap="round" fill="none"/>${shoe}`;
+  }
+
   function piernas(pose, piel, ropa, estiloRopa) {
     if (pose === 'sentado') return '';
     const pierna = (x1, x2) => `<path d="M${x1} 310 L${x2} 384" stroke="${piel.base}" stroke-width="30" stroke-linecap="round" fill="none"/>`;
@@ -512,7 +526,7 @@
     return `
       <g class="pelo-atras">${peloAtras(cfg)}</g>
       ${capaExtra}
-      <g class="piernas">${piernas(pose, piel, ropa, estiloRopa)}${zapato(92, -1, ropa.base)}${zapato(148, 1, ropa.base)}</g>
+      <g class="piernas"><g class="pierna pierna-izq">${piernaLado('izq', piel, ropa, estiloRopa)}</g><g class="pierna pierna-der">${piernaLado('der', piel, ropa, estiloRopa)}</g>${estiloRopa === 'camiseta' ? `<path d="M74 300 L162 300 C168 300 170 304 170 310 L168 326 C168 334 160 338 152 338 L126 338 C122 338 120 334 120 330 L118 326 L116 330 C116 334 114 338 110 338 L84 338 C76 338 68 334 68 326 L66 310 C66 304 68 300 74 300 Z" fill="${ropa.sombra}"/>` : ''}</g>
       ${torso(piel, ropa, estiloRopa)}
       <g class="brazos">${brazos(pose, piel, ropa, estiloRopa)}</g>
       <g class="cabeza">${baseCabeza(piel)}${caraSVG(piel, cara)}<g class="pelo-frente">${peloFrente(cfg)}${extraSVG(cfg)}</g></g>`;
@@ -655,6 +669,8 @@
     nota2: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="16.5" cy="16" r="2.8"/>',
     camara2: '<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z"/><circle cx="12" cy="13.3" r="3.4"/>',
     piso: '<path d="M4 20V8l8-5 8 5v12"/><path d="M4 12h16M4 16h16M9 3.6V20M15 3.6V20"/>',
+    lluvia: '<path d="M7 15a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 17.2 7.5 3.8 3.8 0 0 1 17 15Z"/><path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',
+    nieve: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
   function icono(nombre, tam = 28, color = 'currentColor', extra = '') {
     return `<svg class="icono" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONOS[nombre] || ''}</svg>`;

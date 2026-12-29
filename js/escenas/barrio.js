@@ -173,26 +173,25 @@
   // ---------------------------------------------------------------- escena
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
-  function dibujarCrew() {
-    const cont = raizRef && raizRef.querySelector('#crew-hub');
-    if (!cont) return;
-    const centros = [178, 366, 554, 742];
+  const L_MUNDO = 3200;
+  let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null;
+
+  function fichasCrew() {
+    const centros = [190, 378, 566, 754];
     let s = '';
     CC.estado.crew.forEach((cfg, i) => {
-      const cx = centros[i], y = 693;
-            s += `<g class="crew-miembro" data-editar="${i}" role="button" tabindex="0" aria-label="Cambiar el look de ${cfg.nombre}" transform="translate(${cx} 0)">
+      const cx = centros[i];
+      s += `<g class="crew-miembro" data-editar="${i}" role="button" tabindex="0" aria-label="Cambiar el look de ${cfg.nombre}" transform="translate(${cx} 0)">
         <ellipse cx="0" cy="890" rx="66" ry="12" fill="#1E1830" opacity=".13"/>
         ${A.personaje(cfg, { x: -120 * 0.47, y: 693, escala: 0.47, pose: 'parado', sombra: false, clase: 'respira', attrs: `style="--retraso:${i * -0.45}s"` })}
-        <g class="badge-lapiz" transform="translate(50 704)">
-          <g class="btn-cuerpo">
-            <circle cy="4" r="21" fill="#D69C14"/>
-            <circle r="21" fill="#FFC83D" stroke="#FFFDF8" stroke-width="4"/>
-            ${A.iconoSVG('lapiz', -12, -12, 24, C.tinta)}
-          </g>
-        </g>
+        <g class="badge-lapiz" transform="translate(50 704)"><g class="btn-cuerpo"><circle cy="4" r="21" fill="#D69C14"/><circle r="21" fill="#FFC83D" stroke="#FFFDF8" stroke-width="4"/>${A.iconoSVG('lapiz', -12, -12, 24, C.tinta)}</g></g>
       </g>`;
     });
-    cont.innerHTML = s;
+    return s;
+  }
+  function dibujarCrew() {
+    if (!raizRef) return;
+    raizRef.querySelectorAll('.crew-hub').forEach(c => { c.innerHTML = fichasCrew(); });
   }
 
   function abrirVestidor(i) {
@@ -287,111 +286,143 @@
     Fx.corazones(centros[i], 756, 4);
   }
 
+  // ---------------------------------------------------------------- mundo explorable
+  function arbolHub(x, y, s) {
+    return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-70" width="18" height="76" rx="9" fill="#A9794C"/><circle cx="0" cy="-106" r="46" fill="#57B85C"/><circle cx="-32" cy="-80" r="30" fill="#6FCB6A"/><circle cx="32" cy="-80" r="32" fill="#6FCB6A"/><circle cx="-8" cy="-132" r="22" fill="#7FD37B"/></g>`;
+  }
+  function farolHub(x, y) {
+    return `<g transform="translate(${x} ${y})"><rect x="-6" y="-190" width="12" height="190" rx="6" fill="#6C5CA8"/><rect x="-20" y="-8" width="40" height="12" rx="6" fill="#5B4B96"/><path d="M-24 -238 H24 L16 -276 H-16 Z" fill="#6C5CA8"/><rect x="-15" y="-238" width="30" height="38" rx="8" fill="#FFF3C4"/><path d="M-15 -224 H15 M-15 -210 H15" stroke="#8A7BC8" stroke-width="4"/></g>`;
+  }
+  function mundoHTML() {
+    const fuente = `<g transform="translate(2860 700)">
+      <ellipse cx="0" cy="14" rx="150" ry="28" fill="#1E1830" opacity=".10"/>
+      <ellipse cx="0" cy="2" rx="146" ry="30" fill="#BFC6D8"/><ellipse cx="0" cy="-4" rx="140" ry="28" fill="#FFF7E8"/>
+      <ellipse cx="0" cy="-8" rx="112" ry="20" fill="#5AB8F0"/><ellipse cx="0" cy="-8" rx="112" ry="20" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
+      <rect x="-14" y="-92" width="28" height="84" rx="10" fill="#FFF7E8"/><ellipse cx="0" cy="-96" rx="62" ry="14" fill="#FFF7E8"/><ellipse cx="0" cy="-100" rx="50" ry="9" fill="#5AB8F0"/>
+      <path d="M0 -104 Q-10 -132 0 -150 M-20 -100 Q-34 -122 -22 -136 M20 -100 Q34 -122 22 -136" stroke="#9FE0FF" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="-30" cy="-158" r="6" fill="#CFF1F3"/><circle cx="28" cy="-150" r="5" fill="#CFF1F3"/></g>`;
+    const banco = `<g transform="translate(2650 876)"><ellipse cx="0" cy="6" rx="76" ry="9" fill="#1E1830" opacity=".1"/><rect x="-70" y="-46" width="140" height="18" rx="9" fill="#C9965C"/><rect x="-70" y="-74" width="140" height="16" rx="8" fill="#E7B07A"/><rect x="-60" y="-76" width="12" height="72" rx="6" fill="#B98A55"/><rect x="48" y="-76" width="12" height="72" rx="6" fill="#B98A55"/></g>`;
+    return `
+      <path d="M0 640 Q250 560 520 612 T1040 602 T1560 608 T2080 596 T2600 608 T3200 640 L3200 710 L0 710 Z" fill="#B4E699"/>
+      <path d="M0 668 Q320 606 640 654 T1280 650 T1920 654 T2560 650 T3200 668 L3200 720 L0 720 Z" fill="#8CD47F"/>
+      ${arbolHub(930, 690, 1.0)}${arbolHub(1700, 686, 0.95)}${arbolHub(2480, 690, 1.05)}${arbolHub(3080, 690, 1.1)}
+      ${farolHub(1080, 768)}${farolHub(1900, 768)}${farolHub(3100, 768)}
+      ${fuente}${banco}
+      <g class="edificio" data-escena="casa" role="button" tabindex="0" aria-label="Entrar a Mi Casa" transform="translate(480 0)"><g class="edificio-in">${casa()}</g></g>
+      <g class="edificio" data-escena="salon" role="button" tabindex="0" aria-label="Entrar al Salón Mágico" transform="translate(1350 0)"><g class="edificio-in">${salon()}</g></g>
+      <g class="edificio" data-escena="heladeria" role="button" tabindex="0" aria-label="Entrar a la Heladería" transform="translate(2180 0)"><g class="edificio-in">${heladeria()}</g></g>
+      <rect x="0" y="690" width="3200" height="210" fill="#FFD9AE"/>
+      <path d="M0 748 Q400 726 800 744 T1600 738 T2400 742 T3200 748 L3200 900 L0 900 Z" fill="#FFE9CC"/>
+      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M900 790 h80 M1520 820 h50 M1010 878 h60 M1800 830 h70 M2000 880 h60 M2600 806 h90 M2860 870 h70 M980 860 h50"/></g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+        ${A.corazon(1010, 826, 21, 'none', 1, 'stroke="#FF9FBC" stroke-width="6"')}
+        ${A.estrella(1100, 800, 22, 'none', 'stroke="#FFD45C" stroke-width="6"')}
+        <g fill="none" stroke-width="7"><path d="M1036 886 A44 44 0 0 1 1124 886" stroke="#FF8FB8"/><path d="M1048 886 A32 32 0 0 1 1112 886" stroke="#FFD45C"/><path d="M1060 886 A20 20 0 0 1 1100 886" stroke="#7FD3C4"/></g>
+        ${A.corazon(1960, 824, 18, 'none', 1, 'stroke="#B9A2F2" stroke-width="6"')}
+        ${A.estrella(2440, 846, 22, 'none', 'stroke="#7FD3C4" stroke-width="6"')}
+      </g>
+      <g class="crew-hub">${fichasCrew()}</g>
+      <g data-gato-hub="1" role="button" tabindex="0" aria-label="Acariciar al gatito">${A.gatito(1640, 864, 0.95)}</g>
+      <g transform="translate(2400 866)"><circle cx="0" cy="0" r="34" fill="#57B85C"/><circle cx="52" cy="8" r="26" fill="#6FCB6A"/><circle cx="-40" cy="10" r="22" fill="#6FCB6A"/><circle cx="-8" cy="-18" r="10" fill="#FF8FB8"/><circle cx="-8" cy="-18" r="4" fill="#FFE08A"/><circle cx="24" cy="-6" r="9" fill="#FFC83D"/></g>
+      <g transform="translate(2620 300)"><path d="M0 0 L86 36 L44 66 Z" fill="#FF6B57"/><path d="M22 22 L64 44" stroke="#E8503F" stroke-width="5"/><path d="M0 0 Q-40 40 -90 80 Q-40 76 0 52 M86 36 Q96 80 70 120" stroke="#2E2545" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
+  }
+  function aplicarCam() {
+    if (!raizRef) return;
+    const base = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO;
+    raizRef.querySelectorAll('.mundo-copia').forEach((g, k) => { g.setAttribute('transform', `translate(${((k - 1) * L_MUNDO - base).toFixed(1)} 0)`); });
+    const dots = raizRef.querySelectorAll('.punto-mapa');
+    const act = Math.floor(base / (L_MUNDO / 3) + 0.0001) % 3;
+    dots.forEach((d, i) => { d.setAttribute('fill', i === act ? '#FF6B57' : '#D9C4A3'); d.setAttribute('r', i === act ? 8 : 6); });
+  }
+  function moverCam(dir) {
+    const desde = camX, hasta = desde + dir * 640;
+    S.whoosh(); const t0 = performance.now();
+    const paso = (t) => { const k = Math.min(1, (t - t0) / 430), e = 1 - Math.pow(1 - k, 3); camX = desde + (hasta - desde) * e; aplicarCam(); if (k < 1) requestAnimationFrame(paso); else { camX = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO; aplicarCam(); } };
+    requestAnimationFrame(paso);
+  }
+  function bucleCam() {
+    if (bordeCam && raizRef && !overlay && !arrastreCam) { camX += bordeCam * 9; aplicarCam(); }
+    rafCam = requestAnimationFrame(bucleCam);
+  }
+  function alMover(e) {
+    const p = CC.punto(e);
+    let b = 0;
+    if (!overlay && e.pointerType !== 'touch' && p.y > 128 && p.y < 890) { if (p.x < 70) b = -1; else if (p.x > 1530) b = 1; }
+    bordeCam = b;
+    if (!arrastreCam || overlay) return;
+    if (!arrastreCam.movido && Math.abs(p.x - arrastreCam.sx0) > 8) arrastreCam.movido = true;
+    if (arrastreCam.movido) { camX = arrastreCam.cam0 - (p.x - arrastreCam.sx0); aplicarCam(); }
+  }
+  function alSoltar() {
+    if (!arrastreCam) return;
+    camX = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO; arrastreCam = null; aplicarCam();
+  }
+
   // ---------------------------------------------------------------- montaje
   CC.registrar('barrio', {
-    montar(raiz) {
-      raizRef = raiz;
-      const crewHTML = CC.estado.crew.map((cfg, i) => {
-        const cx = [178, 366, 554, 742][i];
-        return `<g class="crew-miembro" data-editar="${i}" role="button" tabindex="0" aria-label="Cambiar el look de ${cfg.nombre}" transform="translate(${cx} 0)">
-          <ellipse cx="0" cy="890" rx="66" ry="12" fill="#1E1830" opacity=".13"/>
-          ${A.personaje(cfg, { x: -120 * 0.47, y: 693, escala: 0.47, pose: 'parado', sombra: false, clase: 'respira', attrs: `style="--retraso:${i * -0.45}s"` })}
-          <g class="badge-lapiz" transform="translate(50 704)">
-            <g class="btn-cuerpo">
-              <circle cy="4" r="21" fill="#D69C14"/>
-              <circle r="21" fill="#FFC83D" stroke="#FFFDF8" stroke-width="4"/>
-              ${A.iconoSVG('lapiz', -12, -12, 24, C.tinta)}
-            </g>
-          </g>
-        </g>`;
-      }).join('');
-
+    montar(raiz, params) {
+      raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null;
+      const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
       <g class="escena-barrio">
         <rect width="1600" height="900" fill="#8FD7F2"/>
         <rect y="560" width="1600" height="140" fill="#A9E2F5" opacity=".5"/>
         <g class="anim-girar-lento" style="transform-origin: 1240px 168px">
-          ${Array.from({ length: 12 }, (_, k) => { const a = k * 30 * Math.PI / 180; return `<rect x="${1234}" y="${58}" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`; }).join('')}
+          ${Array.from({ length: 12 }, (_, k) => `<rect x="1234" y="58" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`).join('')}
         </g>
-        <circle cx="1240" cy="168" r="78" fill="#FFD65C"/>
-        <circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/>
+        <circle cx="1240" cy="168" r="78" fill="#FFD65C"/><circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/>
         <g class="anim-flotar"><g transform="translate(104 306)">${A.nube(0, 0, 0.56, '#FFFFFF', 0.9)}</g></g>
-        <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(580 240)">${A.nube(0, 0, 0.58)}</g></g>
+        <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(610 150)">${A.nube(0, 0, 0.58)}</g></g>
         <g class="anim-flotar" style="animation-delay:-3.4s"><g transform="translate(1062 262)">${A.nube(0, 0, 0.52, '#FFFFFF', 0.85)}</g></g>
-        <g stroke="#2E2545" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55">
-          <path d="M902 136 q9 -10 18 0 q9 -10 18 0"/><path d="M958 170 q7 -8 14 0 q7 -8 14 0"/>
-        </g>
-        <path d="M0 640 Q200 560 430 612 T880 602 T1330 608 T1600 590 L1600 710 L0 710 Z" fill="#B4E699"/>
-        <path d="M0 668 Q280 606 560 654 T1120 650 T1600 660 L1600 720 L0 720 Z" fill="#8CD47F"/>
-        <g>
-          <rect x="556" y="596" width="16" height="70" rx="8" fill="#A9794C"/>
-          <circle cx="564" cy="574" r="42" fill="#57B85C"/><circle cx="536" cy="596" r="28" fill="#6FCB6A"/><circle cx="594" cy="594" r="30" fill="#6FCB6A"/>
-          <rect x="1062" y="590" width="16" height="76" rx="8" fill="#A9794C"/>
-          <circle cx="1070" cy="566" r="44" fill="#57B85C"/><circle cx="1040" cy="588" r="28" fill="#6FCB6A"/><circle cx="1100" cy="588" r="30" fill="#6FCB6A"/>
-        </g>
-        <g class="edificio" data-escena="casa" role="button" tabindex="0" aria-label="Entrar a Mi Casa" transform="translate(300 0)"><g class="edificio-in">${casa()}</g></g>
-        <g class="edificio" data-escena="salon" role="button" tabindex="0" aria-label="Entrar al Salón Mágico" transform="translate(800 0)"><g class="edificio-in">${salon()}</g></g>
-        <g class="edificio" data-escena="heladeria" role="button" tabindex="0" aria-label="Entrar a la Heladería" transform="translate(1300 0)"><g class="edificio-in">${heladeria()}</g></g>
-
-        <rect x="0" y="690" width="1600" height="210" fill="#FFD9AE"/>
-        <path d="M0 748 Q400 726 800 744 T1600 738 L1600 900 L0 900 Z" fill="#FFE9CC"/>
-        <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8">
-          <path d="M60 812 h90 M90 868 h70 M900 790 h80 M1520 820 h50 M1010 878 h60"/>
-        </g>
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
-          ${A.corazon(1010, 806, 21, 'none', 1, 'stroke="#FF9FBC" stroke-width="6"')}
-          ${A.estrella(1104, 780, 22, 'none', 'stroke="#FFD45C" stroke-width="6"')}
-          <g fill="none" stroke-width="7">
-            <path d="M1086 886 A44 44 0 0 1 1174 886" stroke="#FF8FB8"/>
-            <path d="M1098 886 A32 32 0 0 1 1162 886" stroke="#FFD45C"/>
-            <path d="M1110 886 A20 20 0 0 1 1150 886" stroke="#7FD3C4"/>
-          </g>
-        </g>
-        <g id="crew-hub">${crewHTML}</g>
-        ${A.gatito(1310, 860, 0.95)}
-        <g>
-          <circle cx="1460" cy="862" r="34" fill="#57B85C"/><circle cx="1512" cy="872" r="26" fill="#6FCB6A"/><circle cx="1420" cy="876" r="22" fill="#6FCB6A"/>
-          <circle cx="1452" cy="842" r="10" fill="#FF8FB8"/><circle cx="1452" cy="842" r="4" fill="#FFE08A"/>
-          <circle cx="1484" cy="856" r="9" fill="#FFC83D"/><circle cx="1484" cy="856" r="3.5" fill="#FFF7E8"/>
-          <circle cx="1424" cy="862" r="8" fill="#8A6BE0"/><circle cx="1424" cy="862" r="3" fill="#FFF7E8"/>
-        </g>
-
+        <g id="capa-mundo">${copias}</g>
         <g transform="translate(62 146)">
           <text x="5" y="8" font-size="100" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="16" stroke-linejoin="round" paint-order="stroke">Casita Chispa</text>
           <text x="0" y="0" font-size="100" font-weight="700" stroke="#FFF7E8" stroke-width="18" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Casita</tspan><tspan dx="16" fill="#FFC83D">Chispa</tspan></text>
         </g>
         <g transform="translate(66 174)">
-          <rect x="0" y="6" width="552" height="54" rx="27" fill="#D9C4A3"/>
-          <rect x="0" y="0" width="552" height="54" rx="27" fill="#FFF7E8"/>
+          <rect x="0" y="6" width="552" height="54" rx="27" fill="#D9C4A3"/><rect x="0" y="0" width="552" height="54" rx="27" fill="#FFF7E8"/>
           ${A.iconoSVG('lapiz', 22, 13, 28, C.tinta)}
           <text x="62" y="37" font-size="26" font-weight="500" fill="${C.tinta}">Toca un personaje para cambiar su look</text>
         </g>
+        <g transform="translate(800 860)">
+          <rect x="-250" y="-22" width="500" height="44" rx="22" fill="#FFF7E8" opacity=".94"/>
+          ${A.iconoSVG('flecha', -224, -12, 26, C.tinta)}
+          <text x="0" y="8" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}">Deslizá el barrio para recorrerlo</text>
+          <g transform="rotate(180 211 1)">${A.iconoSVG('flecha', 198, -12, 26, C.tinta)}</g>
+        </g>
+        <g transform="translate(800 830)"><circle class="punto-mapa" cx="-26" cy="0" r="6" fill="#FF6B57"/><circle class="punto-mapa" cx="0" cy="0" r="6" fill="#D9C4A3"/><circle class="punto-mapa" cx="26" cy="0" r="6" fill="#D9C4A3"/></g>
         ${CC.htmlGrano(0.5)}
+        ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
+        ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}
         ${CC.htmlControles({})}
       </g>`;
+      aplicarCam();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (overlay) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        const acc = CC.cerca(e, '[data-accion="cam"]');
+        if (acc) { moverCam(Number(acc.getAttribute('data-val')) || 1); return; }
         const ed = CC.cerca(e, '[data-escena]');
-        if (ed) {
-          const p = CC.punto(e);
-          S.tap();
-          CC.ir(ed.getAttribute('data-escena'), { x: p.x, y: p.y });
-          return;
-        }
+        if (ed) { const pp = CC.punto(e); S.tap(); CC.ir(ed.getAttribute('data-escena'), { x: pp.x, y: pp.y }); return; }
         const per = CC.cerca(e, '[data-editar]');
-        if (per) {
-          S.tap();
-          abrirVestidor(Number(per.getAttribute('data-editar')));
-          return;
-        }
-        const gato = CC.cerca(e, '.gato-zona');
-        if (gato) { S.maullido(); Fx.corazones(1310, 760, 4); }
+        if (per) { S.tap(); abrirVestidor(Number(per.getAttribute('data-editar'))); return; }
+        const gato = CC.cerca(e, '[data-gato-hub]');
+        if (gato) { S.maullido(); const pp = CC.punto(e); Fx.corazones(pp.x, pp.y - 40, 4); return; }
+        const pp = CC.punto(e);
+        arrastreCam = { sx0: pp.x, cam0: camX, movido: false };
       });
-      // tocando al gatito (sin mover el foco)
+      CC.util.escuchar(raiz, 'wheel', (e) => { e.preventDefault(); bordeCam = 0; camX += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.2; aplicarCam(); }, { passive: false });
+      CC.util.escuchar(window, 'pointermove', alMover);
+      CC.util.escuchar(window, 'pointerup', alSoltar);
+      CC.util.escuchar(window, 'pointercancel', alSoltar);
+      CC.util.escuchar(document.documentElement, 'mouseleave', () => { bordeCam = 0; });
+      rafCam = requestAnimationFrame(bucleCam);
       S.musica('barrio');
     },
     desmontar() {
+      if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
+      arrastreCam = null; bordeCam = 0; camX = 0;
       if (overlay) { overlay.remove(); overlay = null; }
       editorRef = null; idxEdit = -1; raizRef = null;
       if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }

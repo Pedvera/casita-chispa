@@ -547,7 +547,7 @@
     document.addEventListener('keydown', alTeclear);
     // desbloqueo de audio + primer gesto
     const quitarCargando = () => { const c = $('cargando'); if (c) c.classList.add('oculta'); };
-    montarEscena('barrio', { inicial: true });
+    montarEscena(CC.escenas.inicio ? 'inicio' : 'barrio', { inicial: true });
     quitarCargando();
     // Reinicio de personajes para adultos: Mayúsculas + R, dos veces seguidas
     let ultimoReset = 0;
