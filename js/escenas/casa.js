@@ -510,6 +510,38 @@
     }));
   }
 
+  function alimentarDeItem(c, it) {
+    const p = piso();
+    p.items = p.items.filter(x => x !== it); selUid = null; guardar(); pintarItems(); pintarAccionesSel();
+    const esVaso = it.t === 'refresco';
+    c.comiendo = true; c.salta = false; c.caraTemp = esVaso ? 'enamorado' : 'lengua';
+    const turno = (c.comidaTurno = (c.comidaTurno || 0) + 1);
+    pintarPersonajes();
+    const dibujo = `<g transform="translate(0 30)">${M.ARTE[it.t]({})}</g>`;
+    const colocar = (esc) => {
+      const el = wrapperDe(c.idx); if (!el) return;
+      const hueco = el.querySelector('.pj-comida'); if (!hueco) return;
+      hueco.innerHTML = `<g class="cookie-bocado" style="transform-box:fill-box;transform-origin:center;transform:rotate(${esVaso ? 10 : -8}deg) scale(${esc})">${dibujo}</g>`;
+      const b = hueco.querySelector('.cookie-bocado');
+      CC.util.anim(b, [{ transform: `translateY(-24px) scale(${(esc * 0.5).toFixed(2)})`, opacity: 0 }, { transform: `translateY(0px) rotate(${esVaso ? 10 : -8}deg) scale(${esc})`, opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    };
+    colocar(1);
+    if (esVaso) { S.sorbo(); S.burbujas(); } else { S.crunch(); S.nom(); }
+    const pasos = esVaso ? [[700, 0.95, 'sorbo'], [1400, 0.88, 'sorbo'], [2000, 0, 'fin']] : [[520, 0.95, 'crunch'], [1020, 0.88, 'crunch'], [1520, 0, 'fin']];
+    pasos.forEach(([t, esc, tipo]) => esperar(t, () => {
+      const pos = posRuntime[c.idx];
+      if (c.comidaTurno !== turno || !piso().personajes.includes(c) || !pos) return;
+      if (tipo === 'crunch') { S.crunch(); colocar(esc); fx.estrellitas(pos.x + 76 * pos.esc, pos.y - 124 * pos.esc, 5, ['#DFA96C', '#FFC83D', '#57B85C', '#FFF7E8']); }
+      else if (tipo === 'sorbo') { S.sorbo(); colocar(esc); fx.estrellitas(pos.x + 76 * pos.esc, pos.y - 130 * pos.esc, 4, ['#FFB6D2', '#FFF7E8', '#FF8FB8']); }
+      else {
+        c.comiendo = false; c.caraTemp = 'risa'; pintarPersonajes();
+        S.nom(); S.yupi(); fx.corazones(pos.x, pos.y - 290, 5);
+        fx.burbuja(pos.x + 40, pos.y - 300, esVaso ? '¡Glu glu!' : '¡Ñam!', { fs: 30, dur: 1300 });
+        esperar(1200, () => { if (c.comidaTurno === turno && piso().personajes.includes(c) && !c.comiendo) { c.caraTemp = null; pintarPersonajes(); } });
+      }
+    }));
+  }
+
   // ---------------------------------------------------------------- personajes
   function iniciarPj(e, pjEl) {
     if (modo !== 'jugar') return;
@@ -632,6 +664,12 @@
     const it = porUid(uid), def = it && ITEMS[it.t];
     if (!it || !def) return;
     const pos = puntoMundo(e);
+    const instalado = def.capa === 'pared' || ['ascensor', 'puerta', 'tele', 'nevera', 'cocina', 'casitaPerro', 'rascador', 'columpio', 'mesaJardin', 'parrilla', 'estante'].indexOf(it.t) >= 0;
+    if (modo === 'jugar' && instalado) {
+      if (def.accion) accionCasa(def.accion, it);
+      else { S.pop(0.95); fx.estrellitas(it.x, it.y - def.alto * (it.esc || 1) * 0.5, 4); }
+      return;
+    }
     if (modo === 'diseno' && selUid !== uid) { selUid = uid; pintarItems(); pintarAccionesSel(); S.clic(); }
     const el2 = itemEl(uid);
     if (el2) el2.classList.add('arrastrando');
@@ -653,6 +691,11 @@
       if (a.play) S.pop(1.05);
       pintarItems(); pintarAccionesSel();
       return;
+    }
+    if (a.play && (it.t === 'hamburguesa' || it.t === 'refresco')) {
+      const p = piso(); let mejor = null, md = 1e9;
+      p.personajes.forEach(c => { const rp = posRuntime[c.idx]; if (!rp || c.comiendo) return; const d = Math.hypot(pos.x - rp.x, (pos.y - (rp.y - 235 * rp.esc)) * 1.15); if (d < md) { md = d; mejor = c; } });
+      if (mejor && md < 210) { alimentarDeItem(mejor, it); return; }
     }
     guardar(); S.boing(); if (!a.play) S.clic();
     pintarItems(); pintarPersonajes(); pintarAccionesSel(); pintarLuces();

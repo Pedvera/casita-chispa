@@ -519,6 +519,19 @@
       <path d="M-30 -352 L30 -352 L20 -396 L-20 -396 Z" fill="#6C5CA8"/><rect x="-4" y="-404" width="8" height="14" rx="4" fill="#FFC83D"/>
       <rect class="faro-luz" x="-20" y="-350" width="40" height="48" rx="10" fill="#C9C2E0"/>
       <path d="M-20 -334 H20 M-20 -318 H20 M0 -350 V-302" stroke="#5B4B96" stroke-width="5" opacity=".7"/><rect x="-26" y="-304" width="52" height="12" rx="6" fill="#6C5CA8"/>`,
+    hamburguesa: () => `${sombra(40, 8, 2)}
+      <ellipse cx="0" cy="-8" rx="46" ry="12" fill="#FFF7E8"/><ellipse cx="0" cy="-10" rx="38" ry="8" fill="#F3E3C8"/>
+      <path d="M-36 -30 Q-38 -64 0 -66 Q38 -64 36 -30 Z" fill="#E7B07A"/>
+      <rect x="-40" y="-34" width="80" height="11" rx="5.5" fill="#57B85C"/><rect x="-38" y="-44" width="76" height="9" rx="4.5" fill="#FFC83D"/>
+      <rect x="-38" y="-25" width="76" height="15" rx="7" fill="#8A5433"/>
+      <path d="M-36 -22 Q-38 -4 0 -2 Q38 -4 36 -22 Z" fill="#E7B07A"/>
+      <circle cx="-14" cy="-44" r="2.4" fill="#FFF7E8"/><circle cx="8" cy="-48" r="2.4" fill="#FFF7E8"/><circle cx="22" cy="-40" r="2.2" fill="#FFF7E8"/>`,
+    refresco: () => `${sombra(30, 7, 2)}
+      <path d="M-26 -8 L-32 -96 H32 L26 -8 Q24 0 16 0 H-16 Q-24 0 -26 -8 Z" fill="#FF8FB8"/>
+      <path d="M-30 -74 H30 L28 -48 H-28 Z" fill="#FFF7E8"/>
+      <ellipse cx="0" cy="-96" rx="32" ry="9" fill="#FFB6D2"/><ellipse cx="0" cy="-94" rx="25" ry="6" fill="#C94F7C"/>
+      <path d="M6 -96 L20 -150" stroke="#FF6B57" stroke-width="8" stroke-linecap="round"/><path d="M22 -152 L30 -138" stroke="#FF6B57" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="-12" cy="-30" r="4" fill="#fff" opacity=".4"/><circle cx="8" cy="-56" r="5" fill="#fff" opacity=".3"/>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -583,6 +596,8 @@
     D('reposera', 'Reposera', 'patio', 230, 170, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: 0 } }),
     D('columpio', 'Columpio', 'patio', 240, 340, 'piso', { accion: 'columpio' }),
     D('farol', 'Farol de jardín', 'patio', 90, 412, 'piso', { accion: 'farol' }),
+    D('hamburguesa', 'Hamburguesa', 'fiesta', 92, 88, 'piso'),
+    D('refresco', 'Refresco', 'fiesta', 74, 164, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -632,6 +647,8 @@
       { uid: 'd10', t: 'gatito', x: 1230, y: 884, esc: 0.92, flip: 1 },
       { uid: 'd11', t: 'puerta', x: 1596, y: 706, esc: 1, flip: 1 },
       { uid: 'd12', t: 'ascensor', x: 2880, y: 612, esc: 1, flip: 1 },
+      { uid: 'd13', t: 'hamburguesa', x: 1006, y: 762, esc: 0.95, flip: 1 },
+      { uid: 'd14', t: 'refresco', x: 1086, y: 764, esc: 0.85, flip: 1 },
     ];
     const patio = patioDefecto();
     patio.items.forEach(i => { i.on = !!i.on; });
