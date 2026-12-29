@@ -826,6 +826,52 @@
       <g><circle cx="-58" cy="-94" r="19" fill="#FF6B57"/><circle cx="-22" cy="-96" r="19" fill="#FF9F43"/><circle cx="16" cy="-92" r="20" fill="#FFC83D"/><circle cx="54" cy="-96" r="18" fill="#74C365"/><circle cx="34" cy="-108" r="16" fill="#FF6B57"/><circle cx="-40" cy="-112" r="16" fill="#FFC83D"/></g>
       <path d="M-66 -110 q6 -8 14 -4 M8 -106 q6 -8 14 -4" stroke="#57A44A" stroke-width="5" fill="none" stroke-linecap="round"/>
       <rect x="-56" y="-34" width="112" height="20" rx="8" fill="#FFF7E8"/><text x="0" y="-18" text-anchor="middle" font-size="15" font-weight="700" fill="#2EC4B6">FRUTAS</text>`,
+    // ===== ALMACÉN =====
+    estanteriaAlmacen: () => `${sombra(126, 14, 4)}
+      <rect x="-120" y="-240" width="240" height="240" rx="14" fill="#A9794C"/><rect x="-120" y="-246" width="240" height="240" rx="14" fill="#C9965C"/>
+      <rect x="-106" y="-234" width="212" height="70" rx="6" fill="#8E6A3F"/><rect x="-106" y="-152" width="212" height="72" rx="6" fill="#8E6A3F"/><rect x="-106" y="-68" width="212" height="68" rx="6" fill="#8E6A3F"/>
+      <g><rect x="-94" y="-212" width="56" height="48" rx="8" fill="#E7B07A"/><path d="M-94 -196 h56" stroke="#C9965C" stroke-width="6"/><rect x="-78" y="-206" width="24" height="10" rx="4" fill="#FFF1D9"/><rect x="-28" y="-204" width="64" height="40" rx="8" fill="#F3C694"/><path d="M-28 -188 h64" stroke="#D9A96B" stroke-width="6"/><rect x="46" y="-218" width="52" height="54" rx="8" fill="#E7B07A"/><path d="M72 -218 V-164 M46 -192 h52" stroke="#C9965C" stroke-width="6"/></g>
+      <g><rect x="-94" y="-134" width="70" height="54" rx="8" fill="#F3C694"/><path d="M-59 -134 V-80" stroke="#D9A96B" stroke-width="6"/><rect x="-14" y="-128" width="52" height="48" rx="8" fill="#E7B07A"/><path d="M-14 -112 h52" stroke="#C9965C" stroke-width="6"/><circle cx="-30" cy="-104" r="9" fill="#FFF7E8"/><rect x="48" y="-130" width="50" height="50" rx="8" fill="#F3C694"/><path d="M48 -112 h50 M73 -130 v50" stroke="#D9A96B" stroke-width="6"/></g>
+      <g><rect x="-94" y="-54" width="48" height="44" rx="8" fill="#E7B07A"/><path d="M-94 -40 h48" stroke="#C9965C" stroke-width="6"/><rect x="-36" y="-58" width="66" height="48" rx="8" fill="#F3C694"/><path d="M-3 -58 V-10 M-36 -36 h66" stroke="#C9965C" stroke-width="6"/><rect x="40" y="-50" width="42" height="40" rx="8" fill="#E7B07A"/><path d="M61 -50 V-10" stroke="#C9965C" stroke-width="6"/><rect x="88" y="-56" width="14" height="46" rx="5" fill="#FFC83D"/></g>`,
+    cajasPila: () => `${sombra(96, 12, 4)}
+      <g><rect x="-88" y="-70" width="86" height="70" rx="10" fill="#C9965C"/><rect x="-88" y="-76" width="86" height="68" rx="10" fill="#E7B07A"/><path d="M-45 -76 V-8" stroke="#C9965C" stroke-width="7"/><rect x="-58" y="-62" width="26" height="12" rx="4" fill="#FFF1D9" transform="rotate(-6 -45 -56)"/></g>
+      <g><rect x="4" y="-64" width="84" height="64" rx="10" fill="#C9965C"/><rect x="4" y="-70" width="84" height="64" rx="10" fill="#F3C694"/><path d="M4 -46 H88" stroke="#D9A96B" stroke-width="6"/><circle cx="46" cy="-26" r="9" fill="#FFF7E8"/></g>
+      <g><rect x="-46" y="-146" width="90" height="72" rx="10" fill="#C9965C"/><rect x="-46" y="-152" width="90" height="72" rx="10" fill="#E7B07A"/><path d="M-1 -152 V-80" stroke="#C9965C" stroke-width="7"/><path d="M-30 -134 l10 -8 M-14 -134 l10 -8" stroke="#C9965C" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="rotate(-4 -60 -150)"><rect x="-92" y="-180" width="56" height="46" rx="8" fill="#F3C694"/><path d="M-64 -180 V-134" stroke="#D9A96B" stroke-width="6"/></g>`,
+    bolsasHarina: () => `${sombra(78, 10, 3)}
+      <g><path d="M-78 -8 Q-88 -60 -72 -104 Q-62 -128 -42 -120 Q-22 -128 -12 -104 Q4 -60 -6 -8 Z" fill="#F1E3C8"/><path d="M-72 -104 Q-42 -92 -12 -104" stroke="#D9C4A3" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-70" y="-78" width="62" height="32" rx="8" fill="#FFF7E8"/><text x="-39" y="-56" text-anchor="middle" font-size="14" font-weight="700" fill="#B98A55">HARINA</text></g>
+      <g><path d="M10 -6 Q0 -56 16 -96 Q26 -118 44 -110 Q62 -118 72 -96 Q88 -56 78 -6 Z" fill="#F6E9D2"/><path d="M16 -96 Q44 -84 72 -96" stroke="#D9C4A3" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="22" y="-72" width="58" height="30" rx="8" fill="#FFF7E8"/><text x="51" y="-51" text-anchor="middle" font-size="14" font-weight="700" fill="#B98A55">AZÚCAR</text></g>
+      <path d="M-70 -112 Q-60 -126 -46 -118 Q-32 -126 -20 -114" stroke="#C9965C" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    balanza: () => `${sombra(70, 10, 4)}
+      <rect x="-52" y="-44" width="104" height="44" rx="12" fill="#B98A55"/><rect x="-52" y="-52" width="104" height="44" rx="12" fill="#D9A96B"/>
+      <rect x="-30" y="-44" width="60" height="22" rx="8" fill="#FFF7E8"/><path d="M-18 -33 h36" stroke="#B98A55" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-7" y="-150" width="14" height="102" rx="6" fill="#8E6A3F"/>
+      <rect x="-84" y="-152" width="168" height="14" rx="7" fill="#8E6A3F"/><rect x="-84" y="-156" width="168" height="12" rx="6" fill="#C9965C"/>
+      <circle cx="0" cy="-152" r="12" fill="#FFC83D" stroke="#E0A31C" stroke-width="4"/><path d="M0 -152 V-140" stroke="#9A6A00" stroke-width="4" stroke-linecap="round"/>
+      <g stroke="#8E6A3F" stroke-width="4" stroke-linecap="round"><path d="M-72 -144 L-90 -96 M-72 -144 L-54 -96"/><path d="M72 -144 L54 -96 M72 -144 L90 -96"/></g>
+      <path d="M-48 -96 Q-72 -76 -96 -96 Z" fill="#FFC83D" stroke="#E0A31C" stroke-width="4"/><path d="M48 -96 Q72 -76 96 -96 Z" fill="#FFC83D" stroke="#E0A31C" stroke-width="4"/>
+      <g><circle cx="-72" cy="-104" r="14" fill="#FF6B57"/><circle cx="-60" cy="-106" r="12" fill="#FF9F43"/></g>
+      <g><rect x="58" y="-116" width="28" height="20" rx="5" fill="#E7B07A"/><path d="M72 -116 V-96" stroke="#C9965C" stroke-width="4"/></g>`,
+    mostradorAlmacen: () => `${sombra(106, 13, 4)}
+      <rect x="-100" y="-116" width="200" height="116" rx="18" fill="#B98A55"/><rect x="-100" y="-124" width="200" height="112" rx="18" fill="#D9A96B"/>
+      <rect x="-84" y="-104" width="70" height="74" rx="12" fill="#F3D3A6"/><rect x="4" y="-104" width="70" height="74" rx="12" fill="#F3D3A6"/>
+      <circle cx="-49" cy="-67" r="6" fill="#B98A55"/><circle cx="39" cy="-67" r="6" fill="#B98A55"/>
+      <rect x="-112" y="-142" width="224" height="24" rx="12" fill="#8E6A3F"/><rect x="-112" y="-148" width="224" height="24" rx="12" fill="#E7B07A"/>
+      <g><rect x="-90" y="-196" width="52" height="48" rx="9" fill="#F1E3C8"/><path d="M-64 -196 V-148" stroke="#D9C4A3" stroke-width="6"/><rect x="-84" y="-178" width="42" height="18" rx="5" fill="#FFF7E8"/><text x="-63" y="-164" text-anchor="middle" font-size="12" font-weight="700" fill="#B98A55">ARROZ</text></g>
+      <g><rect x="-30" y="-186" width="52" height="38" rx="8" fill="#C9965C"/><rect x="-30" y="-192" width="52" height="38" rx="8" fill="#E7B07A"/><circle cx="-4" cy="-170" r="9" fill="#FFF7E8"/></g>
+      <g><rect x="38" y="-184" width="40" height="36" rx="7" fill="#FFC83D"/><rect x="44" y="-192" width="28" height="12" rx="5" fill="#E0A31C"/><text x="58" y="-158" text-anchor="middle" font-size="16" font-weight="700" fill="#9A6A00">$</text></g>
+      <g><circle cx="92" cy="-168" r="20" fill="#FF8FB8" stroke="#FFF7E8" stroke-width="4"/><circle cx="92" cy="-168" r="8" fill="#FFF7E8"/></g>`,
+    cartelAlmacen: () => `<rect x="-92" y="-124" width="184" height="124" rx="20" fill="#8E6A3F"/><rect x="-92" y="-132" width="184" height="122" rx="20" fill="#C9965C"/>
+      <rect x="-78" y="-120" width="156" height="98" rx="14" fill="#FFF7E8"/>
+      <text x="0" y="-86" text-anchor="middle" font-size="25" font-weight="700" fill="#B97A36">ALMACÉN</text>
+      <g><path d="M-34 -44 h68 l-6 22 h-56 Z" fill="#E7B07A" stroke="#B98A55" stroke-width="4" stroke-linejoin="round"/><path d="M-22 -44 q0 -18 22 -18 q22 0 22 18" fill="none" stroke="#B98A55" stroke-width="5"/><path d="M-16 -44 l-4 22 M2 -44 v22 M20 -44 l4 22" stroke="#B98A55" stroke-width="4"/></g>`,
+    cajonVerduras: () => `${sombra(94, 12, 4)}
+      <g><circle cx="-62" cy="-96" r="20" fill="#74C365"/><circle cx="-40" cy="-92" r="18" fill="#57A44A"/><circle cx="-52" cy="-112" r="16" fill="#8FD47F"/>
+         <rect x="-20" y="-118" width="20" height="46" rx="9" fill="#FF9F43" transform="rotate(18 -10 -95)"/><path d="M-6 -116 l10 -12 M0 -112 l12 -8" stroke="#57A44A" stroke-width="5" stroke-linecap="round"/>
+         <rect x="18" y="-114" width="20" height="42" rx="9" fill="#FFB84D" transform="rotate(-14 28 -93)"/><path d="M32 -114 l-8 -12 M24 -110 l-12 -8" stroke="#57A44A" stroke-width="5" stroke-linecap="round"/>
+         <circle cx="62" cy="-92" r="22" fill="#FF6B57"/><circle cx="62" cy="-110" r="14" fill="#FF8B7B"/><circle cx="62" cy="-112" r="5" fill="#57A44A"/></g>
+      <path d="M-92 -76 L92 -76 L80 0 L-80 0 Z" fill="#D9A96B"/><path d="M-86 -56 H86 M-83 -32 H83 M-76 -14 H76" stroke="#B98A55" stroke-width="5" opacity=".7"/>
+      <rect x="-58" y="-36" width="116" height="24" rx="8" fill="#FFF7E8"/><text x="0" y="-19" text-anchor="middle" font-size="15" font-weight="700" fill="#B97A36">VERDURAS</text>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -945,6 +991,14 @@
     D('canastaMini', 'Canasta de compras', 'minimercado', 110, 146, 'piso'),
     D('cartelOferta', 'Cartel de ofertas', 'minimercado', 180, 140, 'pared'),
     D('fruteroMini', 'Cajón de frutas', 'minimercado', 190, 135, 'piso'),
+    // almacén
+    D('estanteriaAlmacen', 'Estantería de cajas', 'almacen', 260, 250, 'piso'),
+    D('cajasPila', 'Pila de cajas', 'almacen', 200, 184, 'piso'),
+    D('bolsasHarina', 'Bolsas de harina y azúcar', 'almacen', 172, 132, 'piso'),
+    D('balanza', 'Balanza', 'almacen', 200, 180, 'piso'),
+    D('mostradorAlmacen', 'Mostrador del almacén', 'almacen', 234, 200, 'piso'),
+    D('cartelAlmacen', 'Cartel del almacén', 'almacen', 190, 136, 'pared'),
+    D('cajonVerduras', 'Cajón de verduras', 'almacen', 190, 140, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -963,6 +1017,7 @@
     { id: 'banco', nombre: 'Banco' },
     { id: 'gasolinera', nombre: 'Gasolinera' },
     { id: 'minimercado', nombre: 'Minimercado' },
+    { id: 'almacen', nombre: 'Almacén' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -1114,7 +1169,20 @@
       { uid: 'm9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 2, x: 1340, y: 872, sentado: null }, { idx: 0, x: 560, y: 872, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function almacenDefecto() {
+    return { tipo: 'interior', fondo: 0, items: [
+      { uid: 'a1', t: 'alfombra', x: 800, y: 816, esc: 1, flip: 1 },
+      { uid: 'a2', t: 'cartelAlmacen', x: 800, y: 366, esc: 1, flip: 1 },
+      { uid: 'a3', t: 'estanteriaAlmacen', x: 420, y: 756, esc: 1, flip: 1 },
+      { uid: 'a4', t: 'mostradorAlmacen', x: 800, y: 764, esc: 1, flip: 1 },
+      { uid: 'a5', t: 'cajasPila', x: 1150, y: 792, esc: 1, flip: 1 },
+      { uid: 'a6', t: 'balanza', x: 1400, y: 764, esc: 1, flip: 1 },
+      { uid: 'a7', t: 'bolsasHarina', x: 960, y: 878, esc: 1, flip: 1 },
+      { uid: 'a8', t: 'cajonVerduras', x: 1250, y: 882, esc: 1, flip: 1 },
+      { uid: 'a9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 3, x: 850, y: 858, sentado: null }, { idx: 1, x: 630, y: 860, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, almacen: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [almacenDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();

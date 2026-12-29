@@ -179,6 +179,21 @@
       techo: (a, b) => `<g transform="translate(${a * 0.3} ${b * 0.3})"><path d="M14 30 V16 a15 15 0 0 1 30 0 V30 Z" fill="none" stroke="#FF6B57" stroke-width="6" stroke-linejoin="round"/><path d="M4 28 h50 l-5 34 h-40 Z" fill="#FFF7E8" stroke="#FF6B57" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="44" r="7" fill="#FFC83D"/></g>`,
     });
   }
+  function isoAlmacen() {
+    return edif({
+      bx: 6920, by: 780, A: 160, B: 148, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF9F43', icono: 'almacen', nombre: 'Almacén', escena: 'casa', edificio: 'almacen', aria: 'Entrar al Almacén',
+      izq: (a, h) => `${toldas(10, -h + 27, a - 18, 24, 6, '#FF9F43', '#FFF7E8')}
+        <rect x="18" y="-94" width="54" height="42" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -92 V-54 M20 -74 H70" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="96" y="-100" width="46" height="100" rx="15" fill="#B97A36"/><rect x="104" y="-86" width="30" height="38" rx="8" fill="#F3D3A6"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>
+        <rect x="14" y="-44" width="40" height="38" rx="8" fill="#E7B07A" stroke="#C9965C" stroke-width="4"/><path d="M34 -44 V-6 M14 -25 H54" stroke="#C9965C" stroke-width="4"/>`,
+      der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF9F43', '#FFF7E8')}
+        <rect x="20" y="-102" width="50" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="-102" width="48" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M20 -68 H70 M82 -68 H130" stroke="#FFF7E8" stroke-width="5"/>
+        <circle cx="34" cy="-86" r="10" fill="#FF6B57"/><rect x="50" y="-96" width="10" height="26" rx="3" fill="#57A44A"/><circle cx="96" cy="-86" r="10" fill="#FFC83D"/><rect x="112" y="-94" width="10" height="24" rx="3" fill="#E7B07A"/>
+        <g><rect x="30" y="-40" width="44" height="34" rx="8" fill="#E7B07A" stroke="#FFF7E8" stroke-width="4"/><path d="M52 -40 V-6 M30 -23 H74" stroke="#C9965C" stroke-width="4"/></g>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.28} ${b * 0.26})"><rect x="4" y="24" width="56" height="46" rx="8" fill="#FFF7E8" stroke="#FF9F43" stroke-width="6"/><path d="M32 24 V70 M4 47 H60" stroke="#FF9F43" stroke-width="6"/></g>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -213,7 +228,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
