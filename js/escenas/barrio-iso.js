@@ -165,6 +165,20 @@
       techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="34" fill="#FFF7E8" stroke="#FF6B57" stroke-width="7"/><path d="M${a * 0.5} ${b * 0.5 - 20} C${a * 0.5 + 9} ${b * 0.5 - 7} ${a * 0.5 + 17} ${b * 0.5 + 3} ${a * 0.5 + 17} ${b * 0.5 + 11} A17 17 0 0 1 ${a * 0.5 - 17} ${b * 0.5 + 11} C${a * 0.5 - 17} ${b * 0.5 + 3} ${a * 0.5 - 9} ${b * 0.5 - 7} ${a * 0.5} ${b * 0.5 - 20} Z" fill="#FFC83D"/>`,
     });
   }
+  function isoMinimercado() {
+    return edif({
+      bx: 6340, by: 780, A: 160, B: 148, H: 164, cL: '#EAF7EE', cR: '#D3EAD9', cT: '#2EC4B6', icono: 'bolsa', nombre: 'Minimercado', escena: 'casa', edificio: 'minimercado', aria: 'Entrar al Minimercado',
+      izq: (a, h) => `${toldas(10, -h + 27, a - 18, 24, 6, '#2EC4B6', '#FFF7E8')}
+        <rect x="18" y="-94" width="54" height="42" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -92 V-54 M20 -74 H70" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF9F43"/><rect x="104" y="-84" width="30" height="36" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
+      der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#2EC4B6', '#FFF7E8')}
+        <rect x="20" y="-102" width="52" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="84" y="-102" width="46" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M20 -68 H72 M84 -68 H130" stroke="#FFF7E8" stroke-width="5"/>
+        <circle cx="34" cy="-86" r="9" fill="#FF6B57"/><circle cx="50" cy="-84" r="8" fill="#FFC83D"/><rect x="96" y="-96" width="10" height="24" rx="3" fill="#74C365"/><rect x="110" y="-92" width="10" height="20" rx="3" fill="#8A6BE0"/>
+        <rect x="24" y="-38" width="100" height="12" rx="6" fill="#FFC83D"/><circle cx="42" cy="-26" r="11" fill="#FF9F43"/><circle cx="68" cy="-26" r="11" fill="#74C365"/><circle cx="94" cy="-26" r="11" fill="#FF6B57"/>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.3} ${b * 0.3})"><path d="M14 30 V16 a15 15 0 0 1 30 0 V30 Z" fill="none" stroke="#FF6B57" stroke-width="6" stroke-linejoin="round"/><path d="M4 28 h50 l-5 34 h-40 Z" fill="#FFF7E8" stroke="#FF6B57" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="44" r="7" fill="#FFC83D"/></g>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -199,7 +213,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>

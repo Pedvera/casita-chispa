@@ -775,6 +775,57 @@
       <g><ellipse cx="0" cy="-52" rx="58" ry="21" fill="#3B3350"/><ellipse cx="0" cy="-60" rx="58" ry="21" fill="#6E768C"/><ellipse cx="0" cy="-60" rx="25" ry="8.5" fill="#2E2545"/></g>
       <g><ellipse cx="0" cy="-86" rx="56" ry="20" fill="#3B3350"/><ellipse cx="0" cy="-94" rx="56" ry="20" fill="#8B93A8"/><ellipse cx="0" cy="-94" rx="24" ry="8" fill="#2E2545"/></g>
       <g transform="translate(48 -8)"><ellipse cx="0" cy="-6" rx="26" ry="10" fill="#2E2545"/><ellipse cx="0" cy="-12" rx="26" ry="10" fill="#5B6478"/><ellipse cx="0" cy="-12" rx="10" ry="4" fill="#2E2545"/></g>`,
+    // ===== MINIMERCADO =====
+    gondolaMini: () => `${sombra(100, 12, 4)}
+      <rect x="-96" y="-176" width="192" height="176" rx="16" fill="#CFE9D8"/><rect x="-96" y="-182" width="192" height="176" rx="16" fill="#F4FBF0"/>
+      <rect x="-96" y="-182" width="192" height="38" rx="16" fill="#2EC4B6"/><text x="0" y="-156" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFDF8">MINI PRECIOS</text>
+      <g><rect x="-82" y="-134" width="36" height="36" rx="8" fill="#FF9F43"/><rect x="-40" y="-140" width="30" height="42" rx="8" fill="#5AB8F0"/><rect x="-4" y="-130" width="40" height="32" rx="8" fill="#FFC83D"/><rect x="42" y="-138" width="38" height="40" rx="8" fill="#74C365"/></g>
+      <rect x="-86" y="-96" width="172" height="9" rx="4.5" fill="#2EC4B6"/>
+      <g><circle cx="-62" cy="-68" r="16" fill="#FF6B57"/><rect x="-38" y="-84" width="36" height="32" rx="8" fill="#8A6BE0"/><rect x="4" y="-80" width="30" height="28" rx="8" fill="#FF8FB8"/><rect x="40" y="-86" width="38" height="34" rx="8" fill="#FFC83D"/></g>
+      <rect x="-86" y="-40" width="172" height="9" rx="4.5" fill="#2EC4B6"/>
+      <g><rect x="-76" y="-26" width="46" height="18" rx="6" fill="#FFC83D"/><circle cx="-8" cy="-16" r="11" fill="#FF6B57"/><rect x="14" y="-28" width="34" height="22" rx="6" fill="#5AB8F0"/><circle cx="66" cy="-16" r="11" fill="#74C365"/></g>`,
+    exhibidorPan: () => `${sombra(94, 12, 4)}
+      <rect x="-88" y="-168" width="176" height="168" rx="16" fill="#B98A55"/><rect x="-88" y="-174" width="176" height="168" rx="16" fill="#D9A96B"/>
+      <rect x="-88" y="-174" width="176" height="36" rx="16" fill="#FF9F43"/><text x="0" y="-149" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFDF8">PAN FRESCO</text>
+      <rect x="-78" y="-92" width="156" height="10" rx="5" fill="#9E7443"/>
+      <g><ellipse cx="-46" cy="-112" rx="26" ry="19" fill="#E7A65A"/><path d="M-60 -118 l8 -6 M-46 -118 l8 -6 M-32 -118 l8 -6" stroke="#B97A36" stroke-width="4" stroke-linecap="round"/><ellipse cx="10" cy="-110" rx="24" ry="21" fill="#F0B968"/><circle cx="4" cy="-114" r="3" fill="#C98F55"/><circle cx="16" cy="-108" r="3" fill="#C98F55"/><ellipse cx="56" cy="-112" rx="22" ry="17" fill="#E7A65A"/><path d="M44 -118 l8 -6 M58 -118 l8 -6" stroke="#B97A36" stroke-width="4" stroke-linecap="round"/></g>
+      <g><ellipse cx="-52" cy="-22" rx="22" ry="20" fill="#F0B968"/><path d="M-62 -28 q10 -8 20 0 M-62 -16 q10 -8 20 0" stroke="#C98F55" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-4" cy="-20" rx="24" ry="17" fill="#E7A65A"/><ellipse cx="44" cy="-22" rx="22" ry="20" fill="#F0B968"/><circle cx="38" cy="-28" r="3" fill="#C98F55"/><circle cx="50" cy="-20" r="3" fill="#C98F55"/></g>`,
+    heladeraMini: () => `${sombra(84, 12, 4)}
+      <rect x="-84" y="-266" width="168" height="266" rx="20" fill="#BFD8EC"/><rect x="-84" y="-272" width="168" height="264" rx="20" fill="#FFFFFF"/>
+      <rect x="-68" y="-252" width="136" height="222" rx="14" fill="#D9EEFB"/><rect x="-68" y="-150" width="136" height="8" fill="#F1FAFF"/><rect x="-68" y="-66" width="136" height="8" fill="#F1FAFF"/>
+      <g>
+        <rect x="-54" y="-236" width="34" height="66" rx="6" fill="#5AB8F0"/><path d="M-54 -232 L-37 -246 L-20 -232 Z" fill="#3694CF"/><rect x="-46" y="-208" width="18" height="20" rx="4" fill="#FFF7E8"/>
+        <rect x="-10" y="-228" width="34" height="58" rx="6" fill="#FF8FB8"/><path d="M-10 -224 L7 -238 L24 -224 Z" fill="#E36C98"/><rect x="-2" y="-202" width="18" height="18" rx="4" fill="#FFF7E8"/>
+        <rect x="34" y="-232" width="26" height="62" rx="8" fill="#FFC83D"/><rect x="36" y="-244" width="22" height="14" rx="5" fill="#5AB8F0"/><circle cx="47" cy="-204" r="8" fill="#FFF7E8"/>
+        <rect x="-54" y="-138" width="38" height="52" rx="9" fill="#FF9F43"/><rect x="-50" y="-144" width="30" height="12" rx="5" fill="#E07C22"/><circle cx="-35" cy="-112" r="11" fill="#FFF7E8"/><circle cx="-35" cy="-112" r="5" fill="#FF8FB8"/>
+        <rect x="-10" y="-136" width="38" height="50" rx="9" fill="#74C365"/><rect x="-6" y="-142" width="30" height="12" rx="5" fill="#57A44A"/><circle cx="9" cy="-111" r="11" fill="#FFF7E8"/><circle cx="9" cy="-111" r="5" fill="#8A6BE0"/>
+        <rect x="34" y="-132" width="26" height="46" rx="7" fill="#FF8FB8"/><circle cx="47" cy="-110" r="8" fill="#FFF7E8"/>
+        <rect x="-52" y="-52" width="56" height="40" rx="10" fill="#FFE08A"/><rect x="-46" y="-58" width="44" height="12" rx="5" fill="#FFC83D"/><text x="-24" y="-26" text-anchor="middle" font-size="17" font-weight="700" fill="#9A6A00">QUESO</text>
+        <rect x="12" y="-50" width="50" height="38" rx="10" fill="#CFF1F3"/><rect x="18" y="-56" width="38" height="12" rx="5" fill="#8FD7F2"/><text x="37" y="-25" text-anchor="middle" font-size="15" font-weight="700" fill="#2F8FD0">LECHE</text>
+      </g>
+      <rect x="48" y="-212" width="9" height="86" rx="4.5" fill="#9AA0B5"/><path d="M-58 -246 L-22 -246" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>`,
+    cajaMini: () => `${sombra(96, 12, 4)}
+      <rect x="-92" y="-98" width="184" height="98" rx="18" fill="#178F84"/><rect x="-92" y="-106" width="184" height="94" rx="18" fill="#2EC4B6"/>
+      <rect x="-80" y="-114" width="160" height="16" rx="8" fill="#FFF7E8"/>
+      <g><rect x="-48" y="-164" width="76" height="52" rx="10" fill="#3694CF"/><rect x="-48" y="-168" width="76" height="50" rx="10" fill="#5AB8F0"/><rect x="-38" y="-158" width="40" height="20" rx="5" fill="#CFF1F3"/><circle cx="-30" cy="-130" r="4" fill="#FFF7E8"/><circle cx="-14" cy="-130" r="4" fill="#FFF7E8"/><circle cx="2" cy="-130" r="4" fill="#FFF7E8"/><circle cx="18" cy="-130" r="4" fill="#FFC83D"/></g>
+      <rect x="44" y="-150" width="38" height="42" rx="8" fill="#FFC83D"/><path d="M52 -138 h22 M52 -126 h14" stroke="#C9965C" stroke-width="5" stroke-linecap="round"/>
+      <g><rect x="-74" y="-78" width="34" height="30" rx="7" fill="#FFF7E8"/><path d="M-74 -66 h34 M-74 -56 h34" stroke="#FF8FB8" stroke-width="4"/><path d="M-66 -78 q6 -10 12 0" stroke="#FF8FB8" stroke-width="4" fill="none"/></g>
+      <circle cx="22" cy="-62" r="15" fill="#FFC83D"/><text x="22" y="-55" text-anchor="middle" font-size="19" font-weight="700" fill="#9A6A00">$</text>`,
+    canastaMini: () => `${sombra(46, 8, 3)}
+      <circle cx="-14" cy="-72" r="18" fill="#FF6B57"/><circle cx="16" cy="-76" r="16" fill="#74C365"/><path d="M-22 -80 q6 -6 12 -2" stroke="#FFB0A4" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-40 -74 Q-36 -128 0 -128 Q36 -128 40 -74" stroke="#178F84" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M-52 -74 H52 L42 0 H-42 Z" fill="#2EC4B6"/><path d="M-52 -74 H52 L42 0 H-42 Z" fill="none" stroke="#178F84" stroke-width="5"/>
+      <path d="M-30 -74 L-24 0 M-6 -74 L-4 0 M18 -74 L16 0 M40 -74 L34 0 M-48 -50 H48 M-44 -24 H44" stroke="#7FE0D6" stroke-width="5" opacity=".85"/>
+      <rect x="-16" y="-90" width="32" height="18" rx="6" fill="#FFC83D"/>`,
+    cartelOferta: () => `<rect x="-88" y="-126" width="176" height="126" rx="20" fill="#178F84"/><rect x="-88" y="-134" width="176" height="124" rx="20" fill="#2EC4B6"/>
+      <rect x="-74" y="-122" width="148" height="100" rx="14" fill="#FFF7E8"/>
+      <text x="0" y="-88" text-anchor="middle" font-size="27" font-weight="700" fill="#FF6B57">¡OFERTA!</text>
+      <g><circle cx="-40" cy="-48" r="20" fill="#FFC83D" stroke="#E0A31C" stroke-width="5"/><text x="-40" y="-41" text-anchor="middle" font-size="20" font-weight="700" fill="#9A6A00">2x1</text><text x="30" y="-41" text-anchor="middle" font-size="23" font-weight="700" fill="#2EC4B6">-50%</text></g>`,
+    fruteroMini: () => `${sombra(94, 12, 4)}
+      <path d="M-90 -70 L90 -70 L80 0 L-80 0 Z" fill="#D9A96B"/><rect x="-96" y="-80" width="192" height="22" rx="10" fill="#B98A55"/>
+      <g><circle cx="-58" cy="-94" r="19" fill="#FF6B57"/><circle cx="-22" cy="-96" r="19" fill="#FF9F43"/><circle cx="16" cy="-92" r="20" fill="#FFC83D"/><circle cx="54" cy="-96" r="18" fill="#74C365"/><circle cx="34" cy="-108" r="16" fill="#FF6B57"/><circle cx="-40" cy="-112" r="16" fill="#FFC83D"/></g>
+      <path d="M-66 -110 q6 -8 14 -4 M8 -106 q6 -8 14 -4" stroke="#57A44A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="-56" y="-34" width="112" height="20" rx="8" fill="#FFF7E8"/><text x="0" y="-18" text-anchor="middle" font-size="15" font-weight="700" fill="#2EC4B6">FRUTAS</text>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -886,6 +937,14 @@
     D('cajaGas', 'Caja de la gasolinera', 'gasolinera', 190, 176, 'piso'),
     D('cartelNafta', 'Cartel de nafta', 'gasolinera', 170, 148, 'pared'),
     D('cubiertas', 'Pila de cubiertas', 'gasolinera', 150, 130, 'piso'),
+    // minimercado
+    D('gondolaMini', 'Góndola chica', 'minimercado', 200, 190, 'piso'),
+    D('exhibidorPan', 'Exhibidor de pan', 'minimercado', 190, 180, 'piso'),
+    D('heladeraMini', 'Heladera de lácteos', 'minimercado', 174, 280, 'piso'),
+    D('cajaMini', 'Caja del minimercado', 'minimercado', 190, 176, 'piso'),
+    D('canastaMini', 'Canasta de compras', 'minimercado', 110, 146, 'piso'),
+    D('cartelOferta', 'Cartel de ofertas', 'minimercado', 180, 140, 'pared'),
+    D('fruteroMini', 'Cajón de frutas', 'minimercado', 190, 135, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -903,6 +962,7 @@
     { id: 'policia', nombre: 'Comisaría' },
     { id: 'banco', nombre: 'Banco' },
     { id: 'gasolinera', nombre: 'Gasolinera' },
+    { id: 'minimercado', nombre: 'Minimercado' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -1041,7 +1101,20 @@
       { uid: 'g8', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 1, x: 1300, y: 866, sentado: null }, { idx: 0, x: 600, y: 860, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function minimercadoDefecto() {
+    return { tipo: 'interior', fondo: 1, items: [
+      { uid: 'm1', t: 'alfombra', x: 800, y: 812, esc: 1, flip: 1 },
+      { uid: 'm2', t: 'cartelOferta', x: 800, y: 366, esc: 1, flip: 1 },
+      { uid: 'm3', t: 'gondolaMini', x: 470, y: 756, esc: 1, flip: 1 },
+      { uid: 'm4', t: 'fruteroMini', x: 760, y: 760, esc: 1, flip: 1 },
+      { uid: 'm5', t: 'heladeraMini', x: 1030, y: 742, esc: 1, flip: 1 },
+      { uid: 'm6', t: 'exhibidorPan', x: 1250, y: 748, esc: 1, flip: 1 },
+      { uid: 'm7', t: 'cajaMini', x: 1440, y: 770, esc: 1, flip: 1 },
+      { uid: 'm8', t: 'canastaMini', x: 660, y: 878, esc: 1, flip: 1 },
+      { uid: 'm9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 2, x: 1340, y: 872, sentado: null }, { idx: 0, x: 560, y: 872, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();
