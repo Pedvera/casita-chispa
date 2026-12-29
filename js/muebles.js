@@ -739,6 +739,42 @@
       <ellipse cx="-8" cy="-44" rx="46" ry="12" fill="#D69C14"/><ellipse cx="-8" cy="-52" rx="46" ry="12" fill="#FFE08A"/>
       <ellipse cx="-8" cy="-52" rx="24" ry="6" fill="none" stroke="#E0A31C" stroke-width="4"/>
       <g><ellipse cx="44" cy="-10" rx="22" ry="7" fill="#D69C14"/><ellipse cx="44" cy="-17" rx="22" ry="7" fill="#FFC83D"/><ellipse cx="44" cy="-17" rx="11" ry="3" fill="none" stroke="#E0A31C" stroke-width="3"/></g>`,
+    // ===== GASOLINERA =====
+    surtidor: () => `${sombra(70, 10, 4)}
+      <rect x="-58" y="-280" width="116" height="280" rx="20" fill="#E8503F"/><rect x="-58" y="-286" width="116" height="278" rx="20" fill="#FF6B57"/>
+      <rect x="-44" y="-272" width="88" height="40" rx="9" fill="#FFC83D"/><text x="0" y="-243" text-anchor="middle" font-size="23" font-weight="700" fill="#7A3B1A">NAFTA</text>
+      <rect x="-44" y="-222" width="88" height="58" rx="10" fill="#FFF7E8"/><rect x="-36" y="-214" width="72" height="42" rx="6" fill="#CFF1F3"/>
+      <path d="M-26 -200 h30 M-26 -188 h20" stroke="#3694CF" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-24" cy="-136" r="10" fill="#FFC83D"/><circle cx="0" cy="-136" r="10" fill="#FFF7E8"/><circle cx="24" cy="-136" r="10" fill="#FFC83D"/>
+      <rect x="-44" y="-112" width="88" height="20" rx="8" fill="#FFF7E8"/><path d="M-20 -102 h40" stroke="#FF6B57" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-46" y="-34" width="92" height="20" rx="8" fill="#C8432F"/>
+      <path d="M58 -170 Q112 -170 112 -120 L112 -70 Q112 -40 92 -40" stroke="#3B3350" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <g transform="translate(92 -40)"><rect x="-13" y="-14" width="26" height="34" rx="7" fill="#FFC83D"/><rect x="-6" y="-28" width="12" height="18" rx="4" fill="#3B3350"/><path d="M-4 18 L4 40" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/></g>`,
+    bidones: () => `${sombra(62, 9, 3)}
+      <g><rect x="-62" y="-96" width="52" height="96" rx="12" fill="#2F6FB5"/><rect x="-62" y="-104" width="52" height="96" rx="12" fill="#3B8AD9"/><rect x="-50" y="-124" width="28" height="24" rx="7" fill="#2F6FB5"/><rect x="-56" y="-84" width="40" height="12" rx="6" fill="#7FC0F2"/><path d="M-44 -50 h16 M-44 -38 h16" stroke="#CFF1F3" stroke-width="5" stroke-linecap="round"/></g>
+      <g><rect x="6" y="-76" width="54" height="76" rx="12" fill="#C8432F"/><rect x="6" y="-84" width="54" height="76" rx="12" fill="#FF6B57"/><rect x="18" y="-102" width="28" height="22" rx="7" fill="#C8432F"/><rect x="12" y="-64" width="42" height="12" rx="6" fill="#FFB0A4"/><path d="M24 -34 h18" stroke="#FFE0DB" stroke-width="5" stroke-linecap="round"/></g>`,
+    estanteAceite: () => `${sombra(112, 13, 4)}
+      <rect x="-104" y="-204" width="208" height="204" rx="14" fill="#9AA0B5"/><rect x="-104" y="-210" width="208" height="204" rx="14" fill="#C9CEDC"/>
+      <rect x="-92" y="-196" width="184" height="50" rx="8" fill="#5B6478"/><rect x="-92" y="-130" width="184" height="50" rx="8" fill="#5B6478"/><rect x="-92" y="-64" width="184" height="52" rx="8" fill="#5B6478"/>
+      <g><rect x="-82" y="-188" width="26" height="42" rx="7" fill="#FFC83D"/><rect x="-76" y="-196" width="14" height="12" rx="4" fill="#E0A31C"/><rect x="-46" y="-184" width="26" height="38" rx="7" fill="#FF9F43"/><rect x="-40" y="-192" width="14" height="12" rx="4" fill="#E07C22"/><rect x="-10" y="-188" width="26" height="42" rx="7" fill="#FF6B57"/><rect x="-4" y="-196" width="14" height="12" rx="4" fill="#C8432F"/><rect x="26" y="-182" width="26" height="36" rx="7" fill="#74C365"/><rect x="32" y="-190" width="14" height="12" rx="4" fill="#57A44A"/><rect x="60" y="-186" width="26" height="40" rx="7" fill="#5AB8F0"/><rect x="66" y="-194" width="14" height="12" rx="4" fill="#3694CF"/></g>
+      <g><rect x="-82" y="-122" width="30" height="42" rx="8" fill="#FF9F43"/><rect x="-76" y="-130" width="18" height="12" rx="4" fill="#E07C22"/><rect x="-44" y="-118" width="30" height="38" rx="8" fill="#FFC83D"/><rect x="-38" y="-126" width="18" height="12" rx="4" fill="#E0A31C"/><rect x="-6" y="-122" width="30" height="42" rx="8" fill="#74C365"/><rect x="30" y="-116" width="30" height="36" rx="8" fill="#FF6B57"/><rect x="36" y="-124" width="18" height="12" rx="4" fill="#C8432F"/><rect x="64" y="-120" width="24" height="40" rx="8" fill="#8A6BE0"/></g>
+      <g><rect x="-82" y="-56" width="34" height="44" rx="9" fill="#5AB8F0"/><rect x="-44" y="-52" width="34" height="40" rx="9" fill="#FFC83D"/><rect x="-6" y="-58" width="34" height="46" rx="9" fill="#FF6B57"/><rect x="32" y="-50" width="34" height="38" rx="9" fill="#74C365"/><rect x="70" y="-56" width="20" height="44" rx="8" fill="#FF9F43"/></g>`,
+    cajaGas: () => `${sombra(96, 12, 4)}
+      <rect x="-92" y="-98" width="184" height="98" rx="18" fill="#C8432F"/><rect x="-92" y="-106" width="184" height="94" rx="18" fill="#FF6B57"/>
+      <rect x="-80" y="-114" width="160" height="16" rx="8" fill="#FFE0DB"/>
+      <g><rect x="-48" y="-164" width="76" height="52" rx="10" fill="#2F6FB5"/><rect x="-48" y="-168" width="76" height="50" rx="10" fill="#3B8AD9"/><rect x="-38" y="-158" width="40" height="20" rx="5" fill="#CFF1F3"/><circle cx="-30" cy="-130" r="4" fill="#FFF7E8"/><circle cx="-14" cy="-130" r="4" fill="#FFF7E8"/><circle cx="2" cy="-130" r="4" fill="#FFF7E8"/><circle cx="18" cy="-130" r="4" fill="#FFC83D"/></g>
+      <rect x="44" y="-150" width="38" height="42" rx="8" fill="#FFC83D"/><path d="M52 -138 h22 M52 -126 h14" stroke="#C9965C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-60" cy="-60" r="14" fill="#FFC83D"/><path d="M-66 -60 h12 M-60 -66 v12" stroke="#C8432F" stroke-width="4" stroke-linecap="round"/>`,
+    cartelNafta: () => `<rect x="-80" y="-130" width="160" height="130" rx="20" fill="#C8432F"/><rect x="-80" y="-138" width="160" height="128" rx="20" fill="#FF6B57"/>
+      <rect x="-68" y="-126" width="136" height="70" rx="14" fill="#FFF7E8"/>
+      <path d="M0 -118 C14 -98 28 -82 28 -66 A28 28 0 0 1 -28 -66 C-28 -82 -14 -98 0 -118 Z" fill="#FFC83D" stroke="#E0A31C" stroke-width="5"/>
+      <path d="M-12 -64 Q-10 -78 0 -84" stroke="#FFF7E8" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <text x="0" y="-22" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFDF8">NAFTA</text>`,
+    cubiertas: () => `${sombra(64, 9, 3)}
+      <g><ellipse cx="0" cy="-18" rx="60" ry="22" fill="#3B3350"/><ellipse cx="0" cy="-26" rx="60" ry="22" fill="#5B6478"/><ellipse cx="0" cy="-26" rx="26" ry="9" fill="#2E2545"/></g>
+      <g><ellipse cx="0" cy="-52" rx="58" ry="21" fill="#3B3350"/><ellipse cx="0" cy="-60" rx="58" ry="21" fill="#6E768C"/><ellipse cx="0" cy="-60" rx="25" ry="8.5" fill="#2E2545"/></g>
+      <g><ellipse cx="0" cy="-86" rx="56" ry="20" fill="#3B3350"/><ellipse cx="0" cy="-94" rx="56" ry="20" fill="#8B93A8"/><ellipse cx="0" cy="-94" rx="24" ry="8" fill="#2E2545"/></g>
+      <g transform="translate(48 -8)"><ellipse cx="0" cy="-6" rx="26" ry="10" fill="#2E2545"/><ellipse cx="0" cy="-12" rx="26" ry="10" fill="#5B6478"/><ellipse cx="0" cy="-12" rx="10" ry="4" fill="#2E2545"/></g>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -843,6 +879,13 @@
     D('sillasBanco', 'Sillas de espera', 'banco', 200, 166, 'piso', { asiento: { n: 2, sep: 90, dx: 0, dy: -14 } }),
     D('cartelDinero', 'Cuadro de moneda', 'banco', 140, 140, 'pared'),
     D('monedas', 'Pila de monedas', 'banco', 130, 110, 'piso'),
+    // gasolinera
+    D('surtidor', 'Surtidor de nafta', 'gasolinera', 150, 310, 'piso'),
+    D('bidones', 'Bidones', 'gasolinera', 140, 135, 'piso'),
+    D('estanteAceite', 'Estante de aceites', 'gasolinera', 230, 225, 'piso'),
+    D('cajaGas', 'Caja de la gasolinera', 'gasolinera', 190, 176, 'piso'),
+    D('cartelNafta', 'Cartel de nafta', 'gasolinera', 170, 148, 'pared'),
+    D('cubiertas', 'Pila de cubiertas', 'gasolinera', 150, 130, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -859,6 +902,7 @@
     { id: 'biblioteca', nombre: 'Biblioteca' },
     { id: 'policia', nombre: 'Comisaría' },
     { id: 'banco', nombre: 'Banco' },
+    { id: 'gasolinera', nombre: 'Gasolinera' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -985,7 +1029,19 @@
       { uid: 'bk9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 3, x: 440, y: 792, sentado: { uid: 'bk3', slot: 0 } }, { idx: 1, x: 640, y: 856, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function gasolineraDefecto() {
+    return { tipo: 'interior', fondo: 0, items: [
+      { uid: 'g1', t: 'alfombra', x: 800, y: 812, esc: 1, flip: 1 },
+      { uid: 'g2', t: 'cartelNafta', x: 800, y: 368, esc: 1, flip: 1 },
+      { uid: 'g3', t: 'surtidor', x: 420, y: 772, esc: 1, flip: 1 },
+      { uid: 'g4', t: 'estanteAceite', x: 760, y: 756, esc: 1, flip: 1 },
+      { uid: 'g5', t: 'cajaGas', x: 1170, y: 760, esc: 1, flip: 1 },
+      { uid: 'g6', t: 'bidones', x: 1000, y: 872, esc: 1, flip: 1 },
+      { uid: 'g7', t: 'cubiertas', x: 1420, y: 804, esc: 1, flip: 1 },
+      { uid: 'g8', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 1, x: 1300, y: 866, sentado: null }, { idx: 0, x: 600, y: 860, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();

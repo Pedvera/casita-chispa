@@ -152,6 +152,19 @@
         <rect x="${a * 0.66}" y="${b * 0.3}" width="34" height="46" rx="8" fill="#FFF7E8"/><path d="M${a * 0.66 + 17} ${b * 0.3 + 8} V${b * 0.3 + 38} M${a * 0.66 + 6} ${b * 0.3 + 20} H${a * 0.66 + 28}" stroke="#3E8E7E" stroke-width="5" stroke-linecap="round"/>`,
     });
   }
+  function isoGasolinera() {
+    return edif({
+      bx: 5770, by: 778, A: 165, B: 150, H: 150, cL: '#FFF1E2', cR: '#F3DCC5', cT: '#FF6B57', icono: 'surtidor', nombre: 'Gasolinera', escena: 'casa', edificio: 'gasolinera', aria: 'Entrar a la Gasolinera',
+      izq: (a, h) => `${toldas(12, -h + 26, a - 22, 24, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="18" y="-96" width="54" height="44" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -94 V-54 M20 -72 H70" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF6B57"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
+      der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B57', '#FFF7E8')}
+        <rect x="22" y="-100" width="56" height="74" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="86" y="-100" width="46" height="74" rx="12" fill="#FF6B57"/><circle cx="110" cy="-62" r="5" fill="#FFC83D"/>
+        <path d="M34 -88 h30 M34 -76 h20" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>
+        <rect x="24" y="-20" width="110" height="12" rx="6" fill="#FFC83D"/>`,
+      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="34" fill="#FFF7E8" stroke="#FF6B57" stroke-width="7"/><path d="M${a * 0.5} ${b * 0.5 - 20} C${a * 0.5 + 9} ${b * 0.5 - 7} ${a * 0.5 + 17} ${b * 0.5 + 3} ${a * 0.5 + 17} ${b * 0.5 + 11} A17 17 0 0 1 ${a * 0.5 - 17} ${b * 0.5 + 11} C${a * 0.5 - 17} ${b * 0.5 + 3} ${a * 0.5 - 9} ${b * 0.5 - 7} ${a * 0.5} ${b * 0.5 - 20} Z" fill="#FFC83D"/>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -186,7 +199,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
