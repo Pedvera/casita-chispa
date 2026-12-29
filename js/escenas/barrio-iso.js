@@ -208,6 +208,21 @@
       techo: (a, b) => `<g transform="translate(${a * 0.34} ${b * 0.34})"><rect x="-36" y="-22" width="72" height="44" rx="14" fill="#FFF7E8"/><text x="0" y="10" text-anchor="middle" font-size="26" font-weight="700" fill="#8A6BE0">CC</text></g><circle cx="${a * 0.68}" cy="${b * 0.62}" r="18" fill="#FFC83D"/><path d="M${a * 0.68} ${b * 0.62 - 9} V${b * 0.62 + 11} M${a * 0.68 - 10} ${b * 0.62 + 1} H${a * 0.68 + 10}" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>`,
     });
   }
+  function isoTienda() {
+    return edif({
+      bx: 8100, by: 780, A: 158, B: 146, H: 166, cL: '#FFE8F0', cR: '#F7D2E0', cT: '#FF6B9E', icono: 'camiseta', nombre: 'Tienda de ropa', escena: 'casa', edificio: 'tienda', aria: 'Entrar a la Tienda de ropa',
+      izq: (a, h) => `${toldas(10, -h + 26, a - 18, 24, 6, '#FF6B9E', '#FFF7E8')}
+        <rect x="16" y="-98" width="56" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M44 -92 L34 -82 L26 -88 M44 -92 L54 -82 L62 -88 M44 -92 V-60 M34 -70 H54 M31 -60 H57" stroke="#FF8FB8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="96" y="-98" width="46" height="98" rx="15" fill="#8A6BE0"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#D9CCF7"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
+      der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B9E', '#FFF7E8')}
+        <rect x="18" y="-106" width="112" height="68" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M18 -32 H130" stroke="#FFF7E8" stroke-width="5"/>
+        <g><path d="M38 -100 L46 -108 L54 -100 L58 -100 L58 -62 L34 -62 L34 -100 Z" fill="#FF8FB8"/><path d="M74 -98 L82 -106 L90 -98 L94 -98 L94 -64 L70 -64 L70 -98 Z" fill="#FFC83D"/><path d="M108 -96 L116 -104 L124 -96 L128 -96 L128 -66 L104 -66 L104 -96 Z" fill="#5AB8F0"/></g>
+        <rect x="22" y="-20" width="106" height="12" rx="6" fill="#8A6BE0"/>`,
+      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="30" fill="#FFF7E8" stroke="#FF6B9E" stroke-width="7"/><g transform="translate(${a * 0.5} ${b * 0.5})"><path d="M-16 -10 L-8 -18 L0 -11 L8 -18 L16 -10 L14 -2 L10 -4 L10 14 H-10 V-4 L-14 -2 Z" fill="#FF8FB8" stroke="#FF6B9E" stroke-width="4" stroke-linejoin="round"/></g>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -242,7 +257,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}${isoCentro()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}${isoCentro()}${isoTienda()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
