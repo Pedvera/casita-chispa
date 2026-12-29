@@ -11,7 +11,7 @@ Guía rápida. La documentación completa (con capturas, notas técnicas y cómo
 
 - **Link:** https://pedvera.github.io/casita-chispa/ (se juega en horizontal).
 - **Como app:** en Chrome, menú → “Instalar app” o “Agregar a pantalla de inicio”. Después de la primera vez funciona sin conexión.
-- **APK Android:** descargalo desde https://github.com/Pedvera/casita-chispa/releases/latest
+- **APK Android:** el proyecto Android y su workflow están listos en el repo. Si GitHub Actions está bloqueado por facturación, destrabalo en GitHub → Settings → Billing and plans y ejecutá **Actions → APK Android → Run workflow**; el APK queda en https://github.com/Pedvera/casita-chispa/releases/latest
 
 ## Atajos y botones
 

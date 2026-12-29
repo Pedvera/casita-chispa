@@ -5,7 +5,7 @@ Un mundo de juegos para niños y niñas de 3 a 8 años, inspirado en el estilo d
 Todo el arte es original, dibujado con SVG y animado con código. No se usó ningún recurso, sprite ni personaje de Toca Boca.
 
 - **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Casita Chispa.bat` (Windows + Edge/Chrome).
-- **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión; también hay un **APK para Android** en [Releases](https://github.com/Pedvera/casita-chispa/releases/latest).
+- **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión. La app Android y su workflow de compilación están en el repo (ver “APK Android” más abajo).
 
 ![El Barrio](capturas/01-barrio.png)
 
@@ -31,7 +31,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 1. Abrí **https://pedvera.github.io/casita-chispa/** en Chrome (Android) o Safari (iPhone).
 2. Para tenerlo como app: menú de Chrome → **“Instalar app” / “Agregar a pantalla de inicio”**; en iPhone: Compartir → **“Agregar a inicio”**.
 3. La primera vez necesita internet; después queda guardado en el celular y se abre sin conexión, a pantalla completa y en horizontal.
-4. **APK Android:** descargá `CasitaChispa.apk` desde [Releases](https://github.com/Pedvera/casita-chispa/releases/latest), abrilo en el celular y aceptá instalar de “origen desconocido”. El APK ya trae el juego adentro: no usa internet ni pide permisos.
+4. **APK Android:** el proyecto Android (WebView offline, sin permisos de internet) está en `android/` y `.github/workflows/apk.yml` lo compila y lo publica en [Releases](https://github.com/Pedvera/casita-chispa/releases) con el tag `apk-v1.1`. Para que se compile, GitHub Actions tiene que poder ejecutarse en la cuenta (si aparece “account is locked due to a billing issue”, se destraba en GitHub → Settings → Billing and plans). Luego: pestaña **Actions → APK Android → Run workflow**. El archivo queda en `https://github.com/Pedvera/casita-chispa/releases/latest/download/CasitaChispa.apk`; se descarga en el celular, se abre y se acepta instalar de “origen desconocido”. Mientras tanto, la opción 2 (instalar la PWA desde Chrome) ya deja el juego como app con ícono y sin conexión.
 
 ### El Barrio (pantalla principal)
 
