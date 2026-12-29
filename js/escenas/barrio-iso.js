@@ -29,7 +29,8 @@
   }
 
   function placa(px, py, texto) {
-    return `<g transform="translate(${px.toFixed(0)} ${py.toFixed(0)})"><rect x="-84" y="-24" width="168" height="48" rx="24" fill="#D9C4A3" transform="translate(0 5)"/><rect x="-84" y="-24" width="168" height="48" rx="24" fill="#FFF7E8"/><text x="0" y="9" text-anchor="middle" font-size="27" font-weight="600" fill="${C.tinta}">${texto}</text></g>`;
+    const w = Math.max(168, Math.round(texto.length * 15.5 + 44)), hw = w / 2, fs = texto.length > 12 ? 24 : 27;
+    return `<g transform="translate(${px.toFixed(0)} ${py.toFixed(0)})"><rect x="${-hw}" y="-24" width="${w}" height="48" rx="24" fill="#D9C4A3" transform="translate(0 5)"/><rect x="${-hw}" y="-24" width="${w}" height="48" rx="24" fill="#FFF7E8"/><text x="0" y="${fs > 25 ? 9 : 8}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${C.tinta}">${texto}</text></g>`;
   }
 
   function edif(o) {
@@ -138,8 +139,21 @@
         ${toldas(18, -30, 110, 18, 5, '#4A78C8', '#FFF7E8')}`,
     });
   }
-  function fuenteIso() {
-    const x = 4880, y = 796;
+  function isoBanco() {
+    return edif({
+      bx: 5200, by: 776, A: 160, B: 146, H: 176, cL: '#EAF4EC', cR: '#D3E4D6', cT: '#3E8E7E', icono: 'billete', nombre: 'Banco', escena: 'casa', edificio: 'banco', aria: 'Entrar al Banco',
+      izq: (a, h) => `<rect x="16" y="${-h + 42}" width="36" height="42" rx="9" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="108" y="${-h + 42}" width="36" height="42" rx="9" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <rect x="58" y="-104" width="56" height="104" rx="12" fill="#2E8B7E"/><rect x="68" y="-92" width="36" height="92" rx="8" fill="#7FD3C6"/><path d="M68 -60 H104" stroke="#FFF7E8" stroke-width="5"/>
+        <circle cx="86" cy="-120" r="13" fill="#FFC83D" stroke="#FFF7E8" stroke-width="4"/><text x="86" y="-113" text-anchor="middle" font-size="19" font-weight="700" fill="#9A6A00">$</text>`,
+      der: (b, h) => `<rect x="20" y="${-h + 46}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="80" y="${-h + 46}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M43 ${-h + 48} V${-h + 92} M22 ${-h + 70} H64 M103 ${-h + 48} V${-h + 92} M82 ${-h + 70} H124" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="20" y="-72" width="108" height="12" rx="6" fill="#FFC83D"/><rect x="36" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="64" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="92" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/>`,
+      techo: (a, b) => `<circle cx="${a * 0.36}" cy="${b * 0.58}" r="27" fill="#FFF7E8" stroke="#FFC83D" stroke-width="7"/><text x="${a * 0.36}" y="${b * 0.58 + 11}" text-anchor="middle" font-size="32" font-weight="700" fill="#3E8E7E">$</text>
+        <rect x="${a * 0.66}" y="${b * 0.3}" width="34" height="46" rx="8" fill="#FFF7E8"/><path d="M${a * 0.66 + 17} ${b * 0.3 + 8} V${b * 0.3 + 38} M${a * 0.66 + 6} ${b * 0.3 + 20} H${a * 0.66 + 28}" stroke="#3E8E7E" stroke-width="5" stroke-linecap="round"/>`,
+    });
+  }
+  function fuenteIso(x, y) {
+    if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
       <ellipse cx="0" cy="-8" rx="124" ry="40" fill="#C9D0E0"/><ellipse cx="0" cy="-14" rx="116" ry="36" fill="#FFF7E8"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="#5AB8F0"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
       <rect x="-12" y="-84" width="24" height="66" rx="9" fill="#FFF7E8"/><ellipse cx="0" cy="-86" rx="52" ry="16" fill="#FFF7E8"/><ellipse cx="0" cy="-88" rx="42" ry="10" fill="#5AB8F0"/>
@@ -148,27 +162,32 @@
   }
 
   function html() {
-    const L = 5120;
+    const L = 9600;
+    // ondas periódicas cada 1600 px (L es múltiplo de 1600 → el mundo cierra al dar la vuelta)
+    const olas = (y) => { let o = ''; for (let k = 2; k <= L / 800; k++) o += ` T${k * 800} ${y}`; return o; };
+    const olasFin = (y) => { let o = ''; for (let k = L / 800 - 2; k >= 1; k--) o += ` T${k * 800} ${y}`; return o; };
     // baldosas rombales (patrón periódico cada 128 px → sin costura al dar la vuelta)
     let losas = '';
     for (let r = 0; r < 7; r++) {
       const cy = 652 + r * 36;
-      for (let c = -1; c < 43; c++) {
+      for (let c = -1; c < L / 128 + 1; c++) {
         const cx = c * 128 + (r % 2 ? 64 : 0);
         const relleno = (r + c) % 3 === 0 ? 'fill="#93DA88" opacity=".45"' : 'fill="none"';
         losas += `<path d="M${cx} ${cy - 20} L${cx + 64} ${cy} L${cx} ${cy + 20} L${cx - 64} ${cy} Z" ${relleno} stroke="#7ACC6E" stroke-width="4" opacity=".5"/>`;
       }
     }
     return `
-      <path d="M0 604 Q400 566 800 604 T1600 604 T2400 604 T3200 604 T4000 604 T4800 604 L${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
-      <path d="M0 646 Q400 612 800 646 T1600 646 T2400 646 T3200 646 T4000 646 T4800 646 L${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
+      <path d="M0 604 Q400 566 800 604${olas(604)} L${L} 604 L${L} 900 L0 900 Z" fill="#A8E39A"/>
+      <path d="M0 646 Q400 612 800 646${olas(646)} L${L} 646 L${L} 900 L0 900 Z" fill="#8CD47F"/>
       ${losas}
-      <path d="M0 760 Q400 742 800 760 T1600 760 T2400 760 T3200 760 T4000 760 T4800 760 L${L} 760 L${L} 822 Q${L - 400} 804 ${L - 800} 822 T${L - 1600} 822 T${L - 2400} 822 T${L - 3200} 822 T${L - 4000} 822 L0 822 Z" fill="#FFE9CC"/>
-      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60 M3600 786 h80 M3980 780 h50 M4300 784 h60 M4760 786 h60"/></g>
+      <path d="M0 760 Q400 742 800 760${olas(760)} L${L} 760 L${L} 822 Q${L - 400} 804 ${L - 800} 822${olasFin(822)} L0 822 Z" fill="#FFE9CC"/>
+      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 790 h70 M560 782 h60 M1780 788 h80 M2500 784 h70 M3000 782 h60 M3600 786 h80 M3980 780 h50 M4300 784 h60 M4760 786 h60 M5150 788 h70 M5720 782 h60 M6290 786 h80 M6880 784 h60 M7460 788 h70 M8040 782 h70 M8610 786 h60 M9100 788 h60"/></g>
       ${arbolIso(690, 766, 1.05, '#57B85C')}${arbolIso(1264, 752, 0.95, '#4BAE52')}${arbolIso(1850, 768, 1.05, '#57B85C')}${arbolIso(2440, 760, 0.95, '#4BAE52')}${arbolIso(3010, 800, 1.0, '#57B85C')}${arbolIso(3680, 796, 1.05, '#4BAE52')}${arbolIso(4380, 802, 1.0, '#57B85C')}
+      ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}
-      ${fuenteIso()}
+      ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}
+      ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
       <g data-gato-hub="1" role="button" tabindex="0" aria-label="Acariciar al gatito">${A.gatito(1340, 872, 0.92)}</g>`;

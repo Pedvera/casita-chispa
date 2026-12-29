@@ -195,7 +195,7 @@
   // ---------------------------------------------------------------- escena
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
-  const L_MUNDO = 5120;
+  const L_MUNDO = 9600;
   let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {

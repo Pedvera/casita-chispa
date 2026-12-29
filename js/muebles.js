@@ -690,6 +690,55 @@
       <g><rect x="-26" y="-152" width="52" height="18" rx="7" fill="#3B3350"/><circle cx="-12" cy="-160" r="14" fill="#FF6B57"/><circle cx="12" cy="-160" r="14" fill="#5AB8F0"/><circle cx="-12" cy="-160" r="6" fill="#FFB0A4"/><circle cx="12" cy="-160" r="6" fill="#CFF1F3"/></g>
       ${A.estrella(62, -66, 12, '#FFC83D')}
       <circle cx="-62" cy="-14" r="20" fill="#3B3350"/><circle cx="-62" cy="-14" r="9" fill="#C9CEDC"/><circle cx="62" cy="-14" r="20" fill="#3B3350"/><circle cx="62" cy="-14" r="9" fill="#C9CEDC"/>`,
+    // ===== BANCO =====
+    mostradorBanco: () => `${sombra(104, 13, 4)}
+      <rect x="-98" y="-116" width="196" height="116" rx="18" fill="#2E8B7E"/><rect x="-98" y="-124" width="196" height="112" rx="18" fill="#3FA796"/>
+      <rect x="-82" y="-102" width="68" height="72" rx="12" fill="#7FD3C6"/><rect x="2" y="-102" width="68" height="72" rx="12" fill="#7FD3C6"/>
+      <circle cx="-48" cy="-66" r="6" fill="#2E8B7E"/><circle cx="36" cy="-66" r="6" fill="#2E8B7E"/>
+      <rect x="-110" y="-142" width="220" height="24" rx="12" fill="#D9C4A3"/><rect x="-110" y="-148" width="220" height="24" rx="12" fill="#FFF1D9"/>
+      <g><rect x="-86" y="-190" width="64" height="44" rx="10" fill="#3B3350"/><rect x="-78" y="-182" width="48" height="28" rx="5" fill="#CFF1F3"/><path d="M-70 -170 h26 M-70 -160 h18" stroke="#3FA796" stroke-width="4" stroke-linecap="round"/></g>
+      <g><circle cx="58" cy="-170" r="20" fill="#FFC83D" stroke="#FFF7E8" stroke-width="5"/><text x="58" y="-162" text-anchor="middle" font-size="23" font-weight="700" fill="#9A6A00">$</text></g>
+      <g><rect x="-12" y="-160" width="44" height="12" rx="6" fill="#FFC83D"/><circle cx="10" cy="-164" r="9" fill="#FFF7E8" stroke="#E0A31C" stroke-width="4"/></g>`,
+    cajero: () => `${sombra(66, 10, 4)}
+      <rect x="-62" y="-280" width="124" height="280" rx="20" fill="#2E8B7E"/><rect x="-62" y="-286" width="124" height="276" rx="20" fill="#3FA796"/>
+      <rect x="-46" y="-268" width="92" height="54" rx="10" fill="#FFF7E8"/><rect x="-38" y="-260" width="76" height="38" rx="6" fill="#CFF1F3"/>
+      <path d="M-28 -246 h34 M-28 -234 h22" stroke="#2E8B7E" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#FFF1D9"><rect x="-44" y="-196" width="22" height="16" rx="5"/><rect x="-11" y="-196" width="22" height="16" rx="5"/><rect x="22" y="-196" width="22" height="16" rx="5"/><rect x="-44" y="-170" width="22" height="16" rx="5"/><rect x="-11" y="-170" width="22" height="16" rx="5"/><rect x="22" y="-170" width="22" height="16" rx="5"/></g>
+      <rect x="-40" y="-132" width="80" height="10" rx="5" fill="#1F5F57"/><rect x="-16" y="-156" width="32" height="28" rx="5" fill="#FFC83D"/><path d="M-8 -142 h16" stroke="#9A6A00" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-30" y="-100" width="60" height="12" rx="6" fill="#1F5F57"/><rect x="-40" y="-54" width="80" height="12" rx="6" fill="#FFC83D"/>
+      <circle cx="0" cy="-22" r="5" fill="#1F5F57"/>`,
+    boveda: () => `${sombra(110, 13, 4)}
+      <rect x="-104" y="-232" width="208" height="232" rx="14" fill="#8B93A8"/><rect x="-104" y="-238" width="208" height="232" rx="14" fill="#AEB5C7"/>
+      <circle cx="0" cy="-124" r="86" fill="#6E768C"/><circle cx="0" cy="-124" r="76" fill="#C9CEDC"/><circle cx="0" cy="-124" r="58" fill="#9AA2B6"/>
+      <circle cx="0" cy="-124" r="46" fill="#DCE0EA"/><circle cx="0" cy="-124" r="14" fill="#6E768C"/>
+      <g stroke="#6E768C" stroke-width="10" stroke-linecap="round"><path d="M-30 -124 H30 M0 -154 V-94 M-21 -145 L21 -103 M21 -145 L-21 -103"/></g>
+      <circle cx="0" cy="-30" r="9" fill="#5AB8F0"/><circle cx="-64" cy="-192" r="7" fill="#E3ECF2"/><circle cx="64" cy="-192" r="7" fill="#E3ECF2"/>
+      <rect x="-96" y="-8" width="192" height="14" rx="7" fill="#6E768C"/>`,
+    escritorioBanco: () => `${sombra(100, 12, 4)}
+      <rect x="-90" y="-106" width="180" height="106" rx="16" fill="#B98A55"/><rect x="-90" y="-114" width="180" height="104" rx="16" fill="#D9A96B"/>
+      <rect x="-76" y="-96" width="66" height="52" rx="10" fill="#F3D3A6"/><rect x="4" y="-96" width="66" height="52" rx="10" fill="#F3D3A6"/>
+      <circle cx="-43" cy="-70" r="5" fill="#B98A55"/><circle cx="37" cy="-70" r="5" fill="#B98A55"/>
+      <rect x="-102" y="-128" width="204" height="22" rx="11" fill="#8E6A3F"/><rect x="-102" y="-134" width="204" height="22" rx="11" fill="#C9965C"/>
+      <g><rect x="-72" y="-176" width="8" height="44" rx="4" fill="#9AA0B5"/><path d="M-92 -172 L-68 -202 L-44 -172 Z" fill="#FFC83D"/><circle cx="-68" cy="-168" r="9" fill="#FFF1D9"/></g>
+      <g><rect x="4" y="-152" width="62" height="20" rx="5" fill="#FFFDF8" transform="rotate(-6 35 -142)"/><path d="M14 -142 h34 M14 -134 h24" stroke="#B9B2CC" stroke-width="3.5" stroke-linecap="round"/></g>
+      <g><rect x="36" y="-124" width="34" height="12" rx="6" fill="#FFC83D"/><ellipse cx="53" cy="-136" rx="14" ry="7" fill="#FFE08A"/></g>`,
+    sillasBanco: () => `${sombra(98, 11, 4)}
+      <rect x="-90" y="-56" width="180" height="18" rx="8" fill="#2E8B7E"/>
+      <rect x="-96" y="-156" width="88" height="92" rx="24" fill="#3FA796"/><rect x="8" y="-156" width="88" height="92" rx="24" fill="#3FA796"/>
+      <rect x="-86" y="-144" width="68" height="56" rx="18" fill="#7FD3C6"/><rect x="18" y="-144" width="68" height="56" rx="18" fill="#7FD3C6"/>
+      <rect x="-88" y="-70" width="80" height="22" rx="10" fill="#2E8B7E"/><rect x="8" y="-70" width="80" height="22" rx="10" fill="#2E8B7E"/>
+      <rect x="-78" y="-50" width="10" height="52" rx="5" fill="#9AA0B5"/><rect x="68" y="-50" width="10" height="52" rx="5" fill="#9AA0B5"/><rect x="-5" y="-50" width="10" height="52" rx="5" fill="#9AA0B5"/>
+      <circle cx="0" cy="-98" r="10" fill="#FFC83D"/><path d="M-4 -98 h8 M0 -102 v8" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round"/>`,
+    cartelDinero: () => `<rect x="-66" y="-118" width="132" height="118" rx="18" fill="#8E6A3F"/><rect x="-66" y="-126" width="132" height="118" rx="18" fill="#D9A96B"/>
+      <rect x="-52" y="-112" width="104" height="90" rx="12" fill="#FFF7E8"/>
+      <circle cx="0" cy="-67" r="34" fill="#FFC83D" stroke="#E0A31C" stroke-width="6"/><circle cx="0" cy="-67" r="24" fill="none" stroke="#E0A31C" stroke-width="4"/>
+      <text x="0" y="-54" text-anchor="middle" font-size="38" font-weight="700" fill="#9A6A00">$</text>`,
+    monedas: () => `${sombra(56, 8, 3)}
+      <ellipse cx="-8" cy="-8" rx="46" ry="12" fill="#D69C14"/><ellipse cx="-8" cy="-16" rx="46" ry="12" fill="#FFC83D"/>
+      <ellipse cx="-8" cy="-26" rx="46" ry="12" fill="#D69C14"/><ellipse cx="-8" cy="-34" rx="46" ry="12" fill="#FFD45C"/>
+      <ellipse cx="-8" cy="-44" rx="46" ry="12" fill="#D69C14"/><ellipse cx="-8" cy="-52" rx="46" ry="12" fill="#FFE08A"/>
+      <ellipse cx="-8" cy="-52" rx="24" ry="6" fill="none" stroke="#E0A31C" stroke-width="4"/>
+      <g><ellipse cx="44" cy="-10" rx="22" ry="7" fill="#D69C14"/><ellipse cx="44" cy="-17" rx="22" ry="7" fill="#FFC83D"/><ellipse cx="44" cy="-17" rx="11" ry="3" fill="none" stroke="#E0A31C" stroke-width="3"/></g>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -786,6 +835,14 @@
     D('celda', 'Celda', 'policia', 212, 154, 'pared'),
     D('escritorioPoli', 'Escritorio policial', 'policia', 200, 196, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -4 } }),
     D('patrulla', 'Patrulla', 'policia', 220, 176, 'piso'),
+    // banco
+    D('mostradorBanco', 'Mostrador del banco', 'banco', 230, 200, 'piso'),
+    D('cajero', 'Cajero automático', 'banco', 140, 290, 'piso', { accion: null }),
+    D('boveda', 'Bóveda', 'banco', 220, 250, 'piso'),
+    D('escritorioBanco', 'Escritorio del banco', 'banco', 210, 210, 'piso', { asiento: { n: 1, sep: 0, dx: 0, dy: -4 } }),
+    D('sillasBanco', 'Sillas de espera', 'banco', 200, 166, 'piso', { asiento: { n: 2, sep: 90, dx: 0, dy: -14 } }),
+    D('cartelDinero', 'Cuadro de moneda', 'banco', 140, 140, 'pared'),
+    D('monedas', 'Pila de monedas', 'banco', 130, 110, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -801,6 +858,7 @@
     { id: 'super', nombre: 'Súper' },
     { id: 'biblioteca', nombre: 'Biblioteca' },
     { id: 'policia', nombre: 'Comisaría' },
+    { id: 'banco', nombre: 'Banco' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -914,7 +972,20 @@
       { uid: 'p7', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 1, x: 600, y: 752, sentado: { uid: 'p4', slot: 0 } }, { idx: 3, x: 830, y: 864, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function bancoDefecto() {
+    return { tipo: 'interior', fondo: 1, items: [
+      { uid: 'bk1', t: 'alfombra', x: 800, y: 812, esc: 1, flip: 1 },
+      { uid: 'bk2', t: 'cartelDinero', x: 800, y: 366, esc: 1, flip: 1 },
+      { uid: 'bk3', t: 'escritorioBanco', x: 440, y: 792, esc: 1, flip: 1 },
+      { uid: 'bk4', t: 'mostradorBanco', x: 820, y: 756, esc: 1, flip: 1 },
+      { uid: 'bk5', t: 'cajero', x: 1150, y: 724, esc: 1, flip: 1 },
+      { uid: 'bk6', t: 'boveda', x: 1410, y: 792, esc: 1, flip: 1 },
+      { uid: 'bk7', t: 'sillasBanco', x: 1080, y: 866, esc: 1, flip: 1 },
+      { uid: 'bk8', t: 'monedas', x: 250, y: 870, esc: 1, flip: 1 },
+      { uid: 'bk9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 3, x: 440, y: 792, sentado: { uid: 'bk3', slot: 0 } }, { idx: 1, x: 640, y: 856, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();

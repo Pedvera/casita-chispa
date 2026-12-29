@@ -289,7 +289,7 @@
       s += `<g class="pestana ${act ? 'activa' : ''}" data-accion="pack" data-val="${pk.id}" role="tab" aria-selected="${act}" tabindex="0" aria-label="Paquete ${pk.nombre}" transform="translate(${x} 660)">
         <g class="btn-cuerpo">
           <rect x="0" y="6" width="132" height="50" rx="25" fill="${act ? '#D69C14' : '#E0CBA7'}"/><rect x="0" y="0" width="132" height="50" rx="25" fill="${act ? '#FFC83D' : '#FFF1D9'}"/>
-          <text x="66" y="34" text-anchor="middle" font-size="23" font-weight="600" fill="${C.tinta}">${pk.nombre}</text>
+          <text x="66" y="34" text-anchor="middle" font-size="${pk.nombre.length > 10 ? 19 : 23}" font-weight="600" fill="${C.tinta}">${pk.nombre}</text>
         </g></g>`;
     });
     if (!patio) {
