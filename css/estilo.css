@@ -78,6 +78,9 @@ body {
 .linea-cuento { cursor: pointer; }
 .linea-cuento text { transition: fill .2s ease; }
 .linea-cuento.activa text { fill: #FF6B57; }
+.region-color { cursor: pointer; }
+.pop-zona { animation: popZona .28s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes popZona { 0% { transform: scale(.9); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
 .cuento-card { cursor: pointer; transition: filter .2s ease; }
 .cuento-card:hover { filter: drop-shadow(0 8px 14px rgba(46, 37, 69, .25)); }
 

@@ -83,7 +83,7 @@
   // ---------------------------------------------------------------- estado de la escena
   let raizRef = null, modo = 'biblioteca', idxCuento = 0, pagina = 0, hablando = false;
 
-  const lector = () => CC.estado.lector || (CC.estado.lector = { nombre: '', leidos: [], mayus: false, medallas: [] });
+  const lector = () => CC.estado.lector || (CC.estado.lector = { nombre: '', leidos: [], mayus: false, medallas: [], pintadas: {} });
   const medallas = () => lector().medallas || (lector().medallas = []);
   const enMayus = () => !!lector().mayus;
   const nombre = () => (lector().nombre || '').trim() || 'campeona';
@@ -140,7 +140,8 @@
       ${botonMayus(80)}
       <g transform="translate(610 764)"><rect x="-118" y="-28" width="236" height="56" rx="28" fill="#E0CBA7"/><rect x="-118" y="-34" width="236" height="56" rx="28" fill="#FFF7E8"/>
         ${A.estrella(-80, -6, 17, '#FFC83D')}<text x="18" y="4" text-anchor="middle" font-size="28" font-weight="600" fill="${C.tinta}">${estrellas()} ${estrellas() === 1 ? 'estrella' : 'estrellas'}</text></g>
-      <g data-accion="juegos" role="button" tabindex="0" aria-label="Minijuegos de lectura" transform="translate(896 730)"><g class="btn-cuerpo"><rect x="-142" y="-22" width="284" height="60" rx="30" fill="#6648BF"/><rect x="-142" y="-28" width="284" height="58" rx="29" fill="#8A6BE0" stroke="#FFFDF8" stroke-width="5"/><circle cx="-100" cy="1" r="19" fill="#FFF7E8"/><text x="-100" y="9" text-anchor="middle" font-size="23" font-weight="700" fill="#6648BF">A</text><text x="0" y="-1" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFDF8">Minijuegos</text></g></g>`;
+      <g data-accion="juegos" role="button" tabindex="0" aria-label="Minijuegos de lectura" transform="translate(896 730)"><g class="btn-cuerpo"><rect x="-142" y="-22" width="284" height="60" rx="30" fill="#6648BF"/><rect x="-142" y="-28" width="284" height="58" rx="29" fill="#8A6BE0" stroke="#FFFDF8" stroke-width="5"/><circle cx="-100" cy="1" r="19" fill="#FFF7E8"/><text x="-100" y="9" text-anchor="middle" font-size="23" font-weight="700" fill="#6648BF">A</text><text x="0" y="-1" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFDF8">Minijuegos</text></g></g>
+      <g data-accion="colorear" role="button" tabindex="0" aria-label="Rincón de colorear" transform="translate(1212 730)"><g class="btn-cuerpo"><rect x="-132" y="-22" width="264" height="60" rx="30" fill="#E36C98"/><rect x="-132" y="-28" width="264" height="58" rx="29" fill="#FF8FB8" stroke="#FFFDF8" stroke-width="5"/><circle cx="-92" cy="1" r="19" fill="#FFF7E8"/>${A.iconoSVG('paleta', -106, -13, 28, '#E36C98')}<text x="8" y="-1" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFDF8">Colorear</text></g></g>`;
     CUENTOS.forEach((cu, i) => {
       const cx = [255, 618, 982, 1345][i], leido = (L.leidos || []).indexOf(cu.id) >= 0;
       s += `<g class="cuento-card" data-accion="abrir" data-val="${i}" role="button" tabindex="0" aria-label="Leer ${cu.titulo}" transform="translate(${cx} 186)">
@@ -345,6 +346,7 @@
         else if (a === 'inicio') { detenerVoz(); S.tap(); CC.ir('inicio', { x: 1040, y: 716 }); }
         else if (a === 'atras-inicio') { S.tap(); CC.ir('inicio', { x: 78, y: 78 }); }
         else if (a === 'juegos') { detenerVoz(); S.chispa(); CC.ir('minijuegos', { x: 896, y: 730, color: '#EAF6FF' }); }
+        else if (a === 'colorear') { detenerVoz(); S.chispa(); CC.ir('colorear', { x: 1212, y: 730, color: '#FFF3F8' }); }
         else if (a === 'nombre') {
           let n = '';
           try { n = window.prompt('¿Cómo te llamás?', lector().nombre || '') || ''; } catch (err) {}
