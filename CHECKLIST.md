@@ -6,7 +6,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - [x] Voz en español (nombre del color al elegirlo, título al abrir, premio al completar), tono distinto por color, botón Voz sí/no guardado en `lector.voz`, 4 dibujos nuevos (mariposa, cohete, pez, castillo) con páginas, y +1 estrella al completar un dibujo (commit `46d31f2`, SW v2.5).
 
 ## Edificios que faltan (en orden; cada uno se sube solo)
-- [ ] Banco
+- [x] Banco (commit de mundo 9600 + fachada + 7 muebles + interior)
 - [ ] Gasolinera
 - [ ] Minimercado
 - [ ] Almacén
