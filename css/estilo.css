@@ -1,0 +1,268 @@
+/* Casita Chispa — estilos, animaciones y escenario */
+:root {
+  --tinta: #2E2545;
+  --crema: #FFF7E8;
+  --coral: #FF6B57;
+  --amarillo: #FFC83D;
+  --turquesa: #2EC4B6;
+  --rosa: #FF8FB8;
+  --fondo: #241B38;
+  --fuente: 'Fredoka', 'Arial Rounded MT Bold', 'Comic Sans MS', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--fuente);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#escenario {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  font-family: var(--fuente);
+  cursor: default;
+  outline: none;
+}
+
+#escenario text {
+  font-family: var(--fuente);
+  pointer-events: none;
+  user-select: none;
+}
+
+#capa, #tope, #transicion { pointer-events: none; }
+
+[role="button"], [role="tab"], .edificio, .crew-miembro {
+  cursor: pointer;
+  outline: none;
+}
+
+/* ------------------------------------------------ carga */
+#cargando {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #FFF4E0;
+  color: var(--tinta);
+  transition: opacity .45s ease, visibility .45s;
+}
+#cargando.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+.cargando-logo { font-size: clamp(40px, 8vw, 96px); font-weight: 700; color: var(--coral); letter-spacing: -.01em; }
+.cargando-logo span { color: var(--amarillo); }
+.cargando-sub { font-size: clamp(16px, 2vw, 24px); font-weight: 500; opacity: .75; }
+
+/* ------------------------------------------------ botones */
+.btn-cuerpo {
+  transition: transform .18s cubic-bezier(.34, 1.56, .64, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+
+[role="button"]:hover > .btn-cuerpo,
+[role="tab"]:hover > .btn-cuerpo,
+.crew-miembro:hover .badge-lapiz .btn-cuerpo {
+  transform: translateY(-4px) scale(1.035);
+}
+
+[role="button"]:active > .btn-cuerpo,
+[role="tab"]:active > .btn-cuerpo {
+  transform: translateY(3px) scale(.96);
+  transition-duration: .08s;
+}
+
+[role="button"]:focus-visible > .btn-cuerpo > circle:first-of-type,
+[role="button"]:focus-visible > .btn-cuerpo > rect:first-of-type,
+[role="tab"]:focus-visible > .btn-cuerpo > rect:first-of-type {
+  stroke: var(--tinta);
+  stroke-width: 6px;
+}
+
+.edificio .edificio-in {
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.edificio:hover .edificio-in { transform: translateY(-9px) scale(1.022); }
+.edificio:active .edificio-in { transform: translateY(2px) scale(.99); transition-duration: .08s; }
+.edificio:focus-visible .edificio-in { filter: drop-shadow(0 0 14px #FFFDF8) drop-shadow(0 0 5px var(--tinta)); }
+
+/* ------------------------------------------------ personajes */
+.personaje .cuerpo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.personaje.respira .cuerpo {
+  animation: respirar 2.2s ease-in-out infinite alternate;
+  animation-delay: var(--retraso, 0s);
+}
+.personaje.pop .cuerpo {
+  animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.personaje.salta .cuerpo {
+  animation: saltito .55s cubic-bezier(.3, .7, .4, 1);
+}
+.personaje.soplado .pelo-frente,
+.personaje.soplado .pelo-atras {
+  animation: peloVuela .2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+}
+.personaje.soplado .pelo-atras { animation-name: peloVuelaAtras; }
+
+@keyframes respirar {
+  from { transform: scaleY(1) translateY(0); }
+  to { transform: scaleY(1.014) translateY(-2px); }
+}
+@keyframes popIn {
+  0% { transform: scale(.86); opacity: .2; }
+  60% { transform: scale(1.035); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes saltito {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  18% { transform: translateY(0) scaleY(.9) scaleX(1.04); }
+  52% { transform: translateY(-28px) scaleY(1.05) scaleX(.97); }
+  86% { transform: translateY(0) scaleY(.93) scaleX(1.03); }
+}
+@keyframes peloVuela {
+  from { transform: rotate(-2.5deg) scale(1.005); }
+  to { transform: rotate(2.5deg) scale(1.045) translateY(-3px); }
+}
+@keyframes peloVuelaAtras {
+  from { transform: rotate(1.5deg); }
+  to { transform: rotate(-1.5deg) scale(1.02); }
+}
+.personaje.lamiendo .cabeza {
+  animation: lamer .5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+@keyframes lamer {
+  from { transform: rotate(-2.5deg) translateY(1px); }
+  to { transform: rotate(2.5deg) translateY(-2px); }
+}
+
+/* ------------------------------------------------ animaciones decorativas */
+.anim-flotar { animation: flotar 2.8s ease-in-out infinite alternate; }
+.anim-flotar-lento { animation: flotar 3.8s ease-in-out infinite alternate; }
+.anim-flotar-suave { animation: flotarSuave 2.4s ease-in-out infinite alternate; }
+.anim-vaiven-suave { animation: vaiven 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.anim-latir { animation: latir 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-girar-lento { animation: girarLento 70s linear infinite; }
+.anim-girar { animation: girar 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.anim-mecer { animation: mecerse 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+.anim-brincar { animation: brincar .9s cubic-bezier(.3, .7, .4, 1) infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+
+@keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes flotarSuave { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes vaiven { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes latir { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@keyframes girarLento { to { transform: rotate(360deg); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes mecerse { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes brincar { 0%, 100% { transform: translateY(0) scaleY(1); } 45% { transform: translateY(-18px) scaleY(1.04); } 60% { transform: translateY(-18px) scaleY(1.04); } 90% { transform: translateY(0) scaleY(.95); } }
+
+.cola-gato { animation: colaGato 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 100%; }
+@keyframes colaGato { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+
+.ojos-gato { animation: parpadeo 4.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+
+/* ------------------------------------------------ efectos */
+.burbuja text { pointer-events: none; }
+
+/* ------------------------------------------------ mi casa */
+.escena-casa #filtro-noche { transition: opacity .5s ease; }
+.escena-casa.casa-noche #filtro-noche { opacity: .34; }
+.escena-casa #vista-noche { display: none; }
+.escena-casa.casa-noche #vista-noche { display: inline; }
+.escena-casa.casa-noche #vista-dia { display: none; }
+.escena-casa .personaje .cabeza, .escena-casa .personaje .brazos { transition: filter .4s ease; }
+.escena-casa.casa-noche .pj-casa, .escena-casa.casa-noche #gato-casa { filter: brightness(.86); transition: filter .5s ease; }
+
+#lampara-luz { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.escena-casa.lampara-on #lampara-luz { opacity: .4; }
+.escena-casa.casa-noche.lampara-on #lampara-luz { opacity: .9; }
+.casa-lampara .sombra-lampara { fill: #FFC83D; transition: fill .3s ease; }
+.casa-lampara .bombilla { fill: #FFE9A8; transition: fill .3s ease; }
+.escena-casa.lampara-on .casa-lampara .sombra-lampara { fill: #FFE08A; }
+.escena-casa.lampara-on .casa-lampara .bombilla { fill: #FFFFFF; }
+
+.casa-radio .luz-radio { fill: #7A6A8C; transition: fill .2s; }
+.escena-casa.radio-on .casa-radio .luz-radio { fill: #74C365; }
+.escena-casa.radio-on .casa-radio .onda { animation: latir .42s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.escena-casa.radio-on .casa-radio { animation: vaiven .52s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+
+#flores-planta { opacity: 0; transform: scale(.25); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .25s ease; }
+.escena-casa.florece #flores-planta { opacity: 1; transform: scale(1); }
+
+.escena-casa [data-accion], .escena-casa .gato-zona, .escena-casa [data-galleta] { cursor: pointer; }
+[role="button"].pj-casa { cursor: grab; }
+.pj-casa.arrastrando { cursor: grabbing; }
+.pj-casa.arrastrando .personaje .cuerpo { animation: none !important; }
+.pj-casa.baila .personaje .cuerpo { animation: bailar .52s ease-in-out infinite alternate !important; }
+@keyframes bailar {
+  from { transform: rotate(-3.5deg) translateY(0); }
+  to { transform: rotate(3.5deg) translateY(-8px); }
+}
+.escena-casa [data-galleta] { cursor: grab; }
+.escena-casa .clic-ventana:hover, .escena-casa .clic-tv:hover, .escena-casa .casa-radio:hover, .escena-casa .casa-lampara:hover, .escena-casa [data-accion="planta"]:hover { filter: drop-shadow(0 0 10px rgba(255, 253, 248, .9)); }
+
+/* tele */
+.tv-pelota { animation: tvPelota 1.05s ease-in-out infinite alternate; transform-box: fill-box; }
+@keyframes tvPelota { from { transform: translateX(-80px); } to { transform: translateX(64px); } }
+.tv-cohete-movil { animation: tvCohete 1.7s ease-in-out infinite alternate; transform-box: fill-box; }
+@keyframes tvCohete { from { transform: translateY(12px) rotate(-4deg); } to { transform: translateY(-12px) rotate(4deg); } }
+.tv-llama { animation: tvLlama .22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+@keyframes tvLlama { from { transform: scaleY(.7); } to { transform: scaleY(1.18); } }
+.tv-b1, .tv-b2, .tv-b3 { animation: tvBaile .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.tv-b2 { animation-delay: -.17s; }
+.tv-b3 { animation-delay: -.33s; }
+@keyframes tvBaile { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-16px) rotate(6deg); } }
+.tv-notas { animation: tvNotas 1.8s linear infinite; }
+@keyframes tvNotas { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.escena-casa.casa-noche .tv-gato, .escena-casa.casa-noche .tv-cohete, .escena-casa.casa-noche .tv-baile { filter: brightness(1.12); }
+
+/* ------------------------------------------------ salón: secador */
+.escena-salon.modo-secador .zona-juego { cursor: none; }
+#viento { opacity: 0; transition: opacity .15s ease; }
+.modo-soplado #viento { opacity: 1; }
+#viento path { animation: vientoSopla .48s linear infinite; }
+#viento path:nth-child(n+4) { animation-name: vientoSoplaDer; }
+@keyframes vientoSopla { from { transform: translateX(0); opacity: .95; } to { transform: translateX(-16px); opacity: .2; } }
+@keyframes vientoSoplaDer { from { transform: translateX(0); opacity: .95; } to { transform: translateX(16px); opacity: .2; } }
+
+/* ------------------------------------------------ vestidor */
+.vestidor { pointer-events: all; }
+.vestidor .boton-ui, .vestidor .opcion, .vestidor .pestana { pointer-events: all; }
+
+/* ------------------------------------------------ accesibilidad: movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .anim-flotar, .anim-flotar-lento, .anim-flotar-suave, .anim-vaiven-suave, .anim-latir,
+  .anim-girar-lento, .anim-girar, .anim-mecer, .anim-brincar, .cola-gato, .ojos-gato,
+  .personaje.respira .cuerpo, .personaje.pop .cuerpo, .personaje.salta .cuerpo, .personaje.soplado .pelo-frente {
+    animation: none !important;
+  }
+  .btn-cuerpo, .edificio .edificio-in { transition: none !important; }
+}
