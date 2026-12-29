@@ -50,13 +50,22 @@
         ${A.nube(1480, 740, 0.8, '#FFFFFF', 0.85)}
         <ellipse cx="800" cy="672" rx="640" ry="60" fill="#E9D2A8" opacity=".45"/>
         ${chars}
-        <g class="boton-ui" data-accion="entrar" role="button" tabindex="0" aria-label="¡Jugar! Entrar al barrio" transform="translate(610 724)">
+        <g class="boton-ui" data-accion="entrar" role="button" tabindex="0" aria-label="¡Jugar! Entrar al barrio" transform="translate(400 724)">
           <g class="btn-cuerpo">
-            <rect x="0" y="10" width="380" height="94" rx="47" fill="#57A44A"/>
-            <rect x="0" y="0" width="380" height="94" rx="47" fill="#74C365" stroke="#FFFDF8" stroke-width="6"/>
-            <circle cx="76" cy="47" r="32" fill="#FFF7E8"/>
-            <g transform="translate(76 47)">${A.iconoSVG('play', -16, -16, 32, '#57A44A')}</g>
-            <text x="238" y="62" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFDF8">¡Jugar!</text>
+            <rect x="0" y="10" width="374" height="94" rx="47" fill="#57A44A"/>
+            <rect x="0" y="0" width="374" height="94" rx="47" fill="#74C365" stroke="#FFFDF8" stroke-width="6"/>
+            <circle cx="72" cy="47" r="32" fill="#FFF7E8"/>
+            <g transform="translate(72 47)">${A.iconoSVG('play', -16, -16, 32, '#57A44A')}</g>
+            <text x="228" y="62" text-anchor="middle" font-size="46" font-weight="700" fill="#FFFDF8">¡Jugar!</text>
+          </g>
+        </g>
+        <g class="boton-ui" data-accion="cuentos" role="button" tabindex="0" aria-label="Cuentos: leer y escuchar historias" transform="translate(832 724)">
+          <g class="btn-cuerpo">
+            <rect x="0" y="10" width="374" height="94" rx="47" fill="#2F8FD0"/>
+            <rect x="0" y="0" width="374" height="94" rx="47" fill="#5AB8F0" stroke="#FFFDF8" stroke-width="6"/>
+            <circle cx="72" cy="47" r="32" fill="#FFF7E8"/>
+            <g transform="translate(72 47)">${A.iconoSVG('libro', -17, -17, 34, '#2F8FD0')}</g>
+            <text x="226" y="62" text-anchor="middle" font-size="44" font-weight="700" fill="#FFFDF8">Cuentos</text>
           </g>
         </g>
         <text x="800" y="878" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}" opacity=".62">Se juega sin conexión · sin puntajes · a tu manera</text>
@@ -67,7 +76,8 @@
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
         const b = CC.cerca(e, '[data-accion="entrar"]');
-        if (b) { S.yupi(); S.exito(); CC.ir('barrio', { x: 800, y: 790, color: '#FFF4E0' }); }
+        if (b) { S.yupi(); S.exito(); CC.ir('barrio', { x: 590, y: 790, color: '#FFF4E0' }); return; }
+        if (CC.cerca(e, '[data-accion="cuentos"]')) { S.chispa(); CC.ir('cuentos', { x: 1020, y: 770, color: '#FFF3DC' }); }
       });
       S.musica('barrio');
     },

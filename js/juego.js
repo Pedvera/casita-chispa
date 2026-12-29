@@ -16,7 +16,7 @@
   }
   CC.casaPorDefecto = casaPorDefecto;
   function cargarEstado() {
-    const base = { version: 1, sonido: true, crew: crewPorDefecto(), casa: casaPorDefecto(), mundo: { noche: false, clima: 0 }, edificios: (CC.Muebles && CC.Muebles.edificiosPorDefecto) ? CC.Muebles.edificiosPorDefecto() : {} };
+    const base = { version: 1, sonido: true, crew: crewPorDefecto(), lector: { nombre: '', leidos: [] }, casa: casaPorDefecto(), mundo: { noche: false, clima: 0 }, edificios: (CC.Muebles && CC.Muebles.edificiosPorDefecto) ? CC.Muebles.edificiosPorDefecto() : {} };
     try {
       const crudo = localStorage.getItem(CLAVE);
       if (!crudo) return base;
@@ -42,7 +42,9 @@
       const mundo = { noche: !!gm.noche, clima: [0, 1, 2].indexOf(gm.clima) >= 0 ? gm.clima : 0 };
       const edificios = {};
       Object.keys(base.edificios).forEach(k => { let e = null; try { e = CC.Muebles.normalizarCasa(g.edificios && g.edificios[k], true); } catch (err) {} edificios[k] = e || JSON.parse(JSON.stringify(base.edificios[k])); });
-      return { version: 1, sonido: g.sonido !== false, crew, casa, mundo, edificios };
+      const gl = g.lector || {};
+      const lector = { nombre: typeof gl.nombre === 'string' ? gl.nombre.slice(0, 16) : '', leidos: Array.isArray(gl.leidos) ? gl.leidos.filter(x => typeof x === 'string').slice(0, 60) : [] };
+      return { version: 1, sonido: g.sonido !== false, crew, lector, casa, mundo, edificios };
     } catch (e) { return base; }
   }
   CC.estado = cargarEstado();

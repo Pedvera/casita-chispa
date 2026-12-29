@@ -74,6 +74,13 @@ body {
 .cargando-logo span { color: var(--amarillo); }
 .cargando-sub { font-size: clamp(16px, 2vw, 24px); font-weight: 500; opacity: .75; }
 
+/* ------------------------------------------------ cuentos */
+.linea-cuento { cursor: pointer; }
+.linea-cuento text { transition: fill .2s ease; }
+.linea-cuento.activa text { fill: #FF6B57; }
+.cuento-card { cursor: pointer; transition: filter .2s ease; }
+.cuento-card:hover { filter: drop-shadow(0 8px 14px rgba(46, 37, 69, .25)); }
+
 /* ------------------------------------------------ aviso para girar el celular */
 #rotar {
   display: none;
