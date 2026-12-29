@@ -83,10 +83,11 @@
   // ---------------------------------------------------------------- estado de la escena
   let raizRef = null, modo = 'biblioteca', idxCuento = 0, pagina = 0, hablando = false;
 
-  const lector = () => CC.estado.lector || (CC.estado.lector = { nombre: '', leidos: [], mayus: false });
+  const lector = () => CC.estado.lector || (CC.estado.lector = { nombre: '', leidos: [], mayus: false, medallas: [] });
+  const medallas = () => lector().medallas || (lector().medallas = []);
   const enMayus = () => !!lector().mayus;
   const nombre = () => (lector().nombre || '').trim() || 'campeona';
-  const estrellas = () => (lector().leidos || []).length;
+  const estrellas = () => (lector().leidos || []).length + medallas().length;
   const mostrar = ln => enMayus() ? ln.toUpperCase() : ln;
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -137,8 +138,9 @@
         ${A.iconoSVG('lapiz', -102, -18, 26, C.tinta)}<text x="16" y="5" text-anchor="middle" font-size="26" font-weight="600" fill="${C.tinta}">${(L.nombre || 'Poné tu nombre').slice(0, 15)}</text>
       </g>
       ${botonMayus(80)}
-      <g transform="translate(800 772)"><rect x="-118" y="-28" width="236" height="56" rx="28" fill="#E0CBA7"/><rect x="-118" y="-34" width="236" height="56" rx="28" fill="#FFF7E8"/>
-        ${A.estrella(-80, -6, 17, '#FFC83D')}<text x="18" y="4" text-anchor="middle" font-size="28" font-weight="600" fill="${C.tinta}">${estrellas()} ${estrellas() === 1 ? 'estrella' : 'estrellas'}</text></g>`;
+      <g transform="translate(610 764)"><rect x="-118" y="-28" width="236" height="56" rx="28" fill="#E0CBA7"/><rect x="-118" y="-34" width="236" height="56" rx="28" fill="#FFF7E8"/>
+        ${A.estrella(-80, -6, 17, '#FFC83D')}<text x="18" y="4" text-anchor="middle" font-size="28" font-weight="600" fill="${C.tinta}">${estrellas()} ${estrellas() === 1 ? 'estrella' : 'estrellas'}</text></g>
+      <g data-accion="juegos" role="button" tabindex="0" aria-label="Minijuegos de lectura" transform="translate(896 730)"><g class="btn-cuerpo"><rect x="-142" y="-22" width="284" height="60" rx="30" fill="#6648BF"/><rect x="-142" y="-28" width="284" height="58" rx="29" fill="#8A6BE0" stroke="#FFFDF8" stroke-width="5"/><circle cx="-100" cy="1" r="19" fill="#FFF7E8"/><text x="-100" y="9" text-anchor="middle" font-size="23" font-weight="700" fill="#6648BF">A</text><text x="0" y="-1" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFDF8">Minijuegos</text></g></g>`;
     CUENTOS.forEach((cu, i) => {
       const cx = [255, 618, 982, 1345][i], leido = (L.leidos || []).indexOf(cu.id) >= 0;
       s += `<g class="cuento-card" data-accion="abrir" data-val="${i}" role="button" tabindex="0" aria-label="Leer ${cu.titulo}" transform="translate(${cx} 186)">
@@ -342,6 +344,7 @@
         else if (a === 'biblioteca') { detenerVoz(); modo = 'biblioteca'; S.tap(); pintar(); }
         else if (a === 'inicio') { detenerVoz(); S.tap(); CC.ir('inicio', { x: 1040, y: 716 }); }
         else if (a === 'atras-inicio') { S.tap(); CC.ir('inicio', { x: 78, y: 78 }); }
+        else if (a === 'juegos') { detenerVoz(); S.chispa(); CC.ir('minijuegos', { x: 896, y: 730, color: '#EAF6FF' }); }
         else if (a === 'nombre') {
           let n = '';
           try { n = window.prompt('¿Cómo te llamás?', lector().nombre || '') || ''; } catch (err) {}
