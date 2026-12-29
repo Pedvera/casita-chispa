@@ -195,7 +195,7 @@
   // ---------------------------------------------------------------- escena
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
-  const L_MUNDO = 4000;
+  const L_MUNDO = 3200;
   let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {
@@ -428,7 +428,7 @@
       raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null; entrando = false;
       const mm = CC.estado.mundo || { noche: false, clima: 0 };
       CC.fondo(mm.noche ? '#24356A' : '#8FD7F2');
-      const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${mundoHTML()}</g>`).join('');
+      const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${CC.BarrioIso ? CC.BarrioIso.html() : mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
       <g class="escena-barrio${mm.noche ? ' barrio-noche' : ''}${mm.clima === 1 ? ' clima-lluvia' : mm.clima === 2 ? ' clima-nieve' : ''}">
         <rect width="1600" height="900" fill="#8FD7F2"/>
@@ -471,6 +471,7 @@
         ${CC.htmlControles({})}
       </g>`;
       aplicarCam();
+      dibujarCrew();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (overlay || entrando) return;

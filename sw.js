@@ -1,10 +1,10 @@
 /* Casita Chispa — service worker: guarda el juego en el celular para jugar sin conexión */
-const CACHE = 'casita-chispa-v1.7';
+const CACHE = 'casita-chispa-v1.8';
 const ARCHIVOS = [
   './', './index.html', './manifest.webmanifest',
   './css/estilo.css', './css/fredoka.css',
   './js/arte.js', './js/muebles.js', './js/sonido.js', './js/juego.js',
-  './js/escenas/inicio.js', './js/escenas/barrio.js', './js/escenas/salon.js', './js/escenas/heladeria.js', './js/escenas/casa.js',
+  './js/escenas/inicio.js', './js/escenas/barrio-iso.js', './js/escenas/barrio.js', './js/escenas/salon.js', './js/escenas/heladeria.js', './js/escenas/casa.js',
   './iconos/icono-192.png', './iconos/icono-512.png', './iconos/icono-maskable-512.png', './iconos/apple-touch-icon.png',
 ];
 

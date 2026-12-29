@@ -14,7 +14,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Vestidor](capturas/02-vestidor.png) | ![Salón Mágico](capturas/04-salon-listo.png) |
 | ![Heladería](capturas/06-heladeria-probar.png) | ![Mi Casa](capturas/07-casa.png) |
 | ![Constructor de la casa](capturas/10-casa-diseno.png) | ![Piso de Navidad](capturas/11-casa-navidad.png) |
-| ![Pantalla de inicio](capturas/12-inicio.png) | ![Barrio explorable](capturas/13-barrio-mundo.png) |
+| ![Pantalla de inicio](capturas/12-inicio.png) | ![Mundo isométrico](capturas/16-mundo-isometrico.png) |
 | ![Patio con lluvia](capturas/14-patio-lluvia.png) | ![Escuela editable](capturas/15-escuela.png) |
 
 ---
