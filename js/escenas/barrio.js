@@ -170,10 +170,32 @@
       ${A.planta(206, 690, 0.8, '#2EC4B6')}`;
   }
 
+  function escuela() {
+    return `
+      <ellipse cx="0" cy="692" rx="212" ry="18" fill="#1E1830" opacity=".10"/>
+      <circle cx="0" cy="214" r="66" fill="#FFC83D"/><circle cx="0" cy="214" r="48" fill="#FFF7E8"/>
+      <g fill="#2E2545"><circle cx="0" cy="180" r="4"/><circle cx="32" cy="214" r="4"/><circle cx="0" cy="248" r="4"/><circle cx="-32" cy="214" r="4"/></g>
+      <path d="M0 214 V188 M0 214 L18 226" stroke="#2E2545" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="140" r="9" fill="#E0A31C"/>
+      <rect x="-10" y="276" width="20" height="30" fill="#C9965C"/>
+      <rect x="-182" y="318" width="364" height="372" rx="28" fill="#FFF1D6"/>
+      <rect x="128" y="318" width="54" height="372" rx="24" fill="#F3DDB9" opacity=".55"/>
+      <rect x="-196" y="300" width="392" height="42" rx="21" fill="#E0A31C"/><rect x="-196" y="294" width="392" height="42" rx="21" fill="#FFC83D"/>
+      <text x="0" y="326" text-anchor="middle" font-size="31" font-weight="600" fill="#2E2545">Escuela</text>
+      <path d="M-52 690 V574 Q-52 522 0 522 Q52 522 52 574 V690 Z" fill="#FF6B57"/>
+      <rect x="-27" y="560" width="22" height="94" rx="10" fill="#CFF1F3"/><rect x="5" y="560" width="22" height="94" rx="10" fill="#CFF1F3"/>
+      <circle cx="-10" cy="624" r="4.5" fill="#FFC83D"/><circle cx="10" cy="624" r="4.5" fill="#FFC83D"/>
+      <g><rect x="-158" y="452" width="86" height="104" rx="22" fill="#FFF7E8"/><rect x="-148" y="462" width="66" height="84" rx="16" fill="#8FD7F2"/><path d="M-115 464 V544 M-146 504 H-84" stroke="#FFF7E8" stroke-width="7"/></g>
+      <g><rect x="72" y="452" width="86" height="104" rx="22" fill="#FFF7E8"/><rect x="82" y="462" width="66" height="84" rx="16" fill="#8FD7F2"/><path d="M115 464 V544 M84 504 H146" stroke="#FFF7E8" stroke-width="7"/></g>
+      <g><rect x="-154" y="562" width="78" height="20" rx="10" fill="#FF9F43"/><circle cx="-138" cy="558" r="10" fill="#74C365"/><circle cx="-114" cy="554" r="11" fill="#74C365"/><circle cx="-94" cy="558" r="9" fill="#74C365"/><circle cx="-136" cy="552" r="6" fill="#FF8FB8"/><circle cx="-114" cy="547" r="7" fill="#FFC83D"/><circle cx="-94" cy="552" r="5.5" fill="#FF6B57"/></g>
+      <g><rect x="76" y="562" width="78" height="20" rx="10" fill="#FF9F43"/><circle cx="92" cy="558" r="10" fill="#74C365"/><circle cx="116" cy="554" r="11" fill="#74C365"/><circle cx="136" cy="558" r="9" fill="#74C365"/><circle cx="94" cy="552" r="6" fill="#FFC83D"/><circle cx="116" cy="547" r="7" fill="#FF8FB8"/><circle cx="136" cy="552" r="5.5" fill="#FF6B57"/></g>
+      <rect x="60" y="316" width="8" height="66" fill="#C9965C"/><path d="M68 318 L112 330 L68 344 Z" fill="#FF6B57"/>
+      ${A.planta(-192, 690, 0.8, '#FF8FB8')}${A.planta(192, 690, 0.8, '#2EC4B6')}`;
+  }
+
   // ---------------------------------------------------------------- escena
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
-  const L_MUNDO = 3200;
+  const L_MUNDO = 4000;
   let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {
@@ -294,26 +316,27 @@
     return `<g transform="translate(${x} ${y})"><rect x="-6" y="-190" width="12" height="190" rx="6" fill="#6C5CA8"/><rect x="-20" y="-8" width="40" height="12" rx="6" fill="#5B4B96"/><path d="M-24 -238 H24 L16 -276 H-16 Z" fill="#6C5CA8"/><rect x="-15" y="-238" width="30" height="38" rx="8" fill="#FFF3C4"/><path d="M-15 -224 H15 M-15 -210 H15" stroke="#8A7BC8" stroke-width="4"/></g>`;
   }
   function mundoHTML() {
-    const fuente = `<g transform="translate(2860 700)">
+    const fuente = `<g transform="translate(3640 700)">
       <ellipse cx="0" cy="14" rx="150" ry="28" fill="#1E1830" opacity=".10"/>
       <ellipse cx="0" cy="2" rx="146" ry="30" fill="#BFC6D8"/><ellipse cx="0" cy="-4" rx="140" ry="28" fill="#FFF7E8"/>
       <ellipse cx="0" cy="-8" rx="112" ry="20" fill="#5AB8F0"/><ellipse cx="0" cy="-8" rx="112" ry="20" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
       <rect x="-14" y="-92" width="28" height="84" rx="10" fill="#FFF7E8"/><ellipse cx="0" cy="-96" rx="62" ry="14" fill="#FFF7E8"/><ellipse cx="0" cy="-100" rx="50" ry="9" fill="#5AB8F0"/>
       <path d="M0 -104 Q-10 -132 0 -150 M-20 -100 Q-34 -122 -22 -136 M20 -100 Q34 -122 22 -136" stroke="#9FE0FF" stroke-width="7" fill="none" stroke-linecap="round"/>
       <circle cx="-30" cy="-158" r="6" fill="#CFF1F3"/><circle cx="28" cy="-150" r="5" fill="#CFF1F3"/></g>`;
-    const banco = `<g transform="translate(2650 876)"><ellipse cx="0" cy="6" rx="76" ry="9" fill="#1E1830" opacity=".1"/><rect x="-70" y="-46" width="140" height="18" rx="9" fill="#C9965C"/><rect x="-70" y="-74" width="140" height="16" rx="8" fill="#E7B07A"/><rect x="-60" y="-76" width="12" height="72" rx="6" fill="#B98A55"/><rect x="48" y="-76" width="12" height="72" rx="6" fill="#B98A55"/></g>`;
+    const banco = `<g transform="translate(3350 876)"><ellipse cx="0" cy="6" rx="76" ry="9" fill="#1E1830" opacity=".1"/><rect x="-70" y="-46" width="140" height="18" rx="9" fill="#C9965C"/><rect x="-70" y="-74" width="140" height="16" rx="8" fill="#E7B07A"/><rect x="-60" y="-76" width="12" height="72" rx="6" fill="#B98A55"/><rect x="48" y="-76" width="12" height="72" rx="6" fill="#B98A55"/></g>`;
     return `
-      <path d="M0 640 Q250 560 520 612 T1040 602 T1560 608 T2080 596 T2600 608 T3200 640 L3200 710 L0 710 Z" fill="#B4E699"/>
-      <path d="M0 668 Q320 606 640 654 T1280 650 T1920 654 T2560 650 T3200 668 L3200 720 L0 720 Z" fill="#8CD47F"/>
-      ${arbolHub(930, 690, 1.0)}${arbolHub(1700, 686, 0.95)}${arbolHub(2480, 690, 1.05)}${arbolHub(3080, 690, 1.1)}
-      ${farolHub(1080, 768)}${farolHub(1900, 768)}${farolHub(3100, 768)}
+      <path d="M0 640 Q250 560 520 612 T1040 602 T1560 608 T2080 596 T2700 608 T3400 602 T4000 640 L4000 710 L0 710 Z" fill="#B4E699"/>
+      <path d="M0 668 Q320 606 640 654 T1280 650 T1920 654 T2600 650 T3300 654 T4000 668 L4000 720 L0 720 Z" fill="#8CD47F"/>
+      ${arbolHub(1700, 686, 0.95)}${arbolHub(2460, 690, 1.0)}${arbolHub(3260, 690, 1.05)}${arbolHub(3940, 690, 1.1)}
+      ${farolHub(1080, 768)}${farolHub(1900, 768)}${farolHub(3930, 768)}
       ${fuente}${banco}
       <g class="edificio" data-escena="casa" role="button" tabindex="0" aria-label="Entrar a Mi Casa" transform="translate(480 0)"><g class="edificio-in">${casa()}</g></g>
       <g class="edificio" data-escena="salon" role="button" tabindex="0" aria-label="Entrar al Salón Mágico" transform="translate(1350 0)"><g class="edificio-in">${salon()}</g></g>
       <g class="edificio" data-escena="heladeria" role="button" tabindex="0" aria-label="Entrar a la Heladería" transform="translate(2180 0)"><g class="edificio-in">${heladeria()}</g></g>
-      <rect x="0" y="690" width="3200" height="210" fill="#FFD9AE"/>
-      <path d="M0 748 Q400 726 800 744 T1600 738 T2400 742 T3200 748 L3200 900 L0 900 Z" fill="#FFE9CC"/>
-      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M900 790 h80 M1520 820 h50 M1010 878 h60 M1800 830 h70 M2000 880 h60 M2600 806 h90 M2860 870 h70 M980 860 h50"/></g>
+      <g class="edificio" data-escena="casa" data-edificio="escuela" role="button" tabindex="0" aria-label="Entrar a la Escuela" transform="translate(2960 0)"><g class="edificio-in">${escuela()}</g></g>
+      <rect x="0" y="690" width="4000" height="210" fill="#FFD9AE"/>
+      <path d="M0 748 Q400 726 800 744 T1600 738 T2400 742 T3200 746 T4000 748 L4000 900 L0 900 Z" fill="#FFE9CC"/>
+      <g stroke="#F2CFA1" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M900 790 h80 M1520 820 h50 M1010 878 h60 M1800 830 h70 M2000 880 h60 M2600 806 h90 M3300 870 h70 M980 860 h50 M3100 830 h60"/></g>
       <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
         ${A.corazon(1010, 826, 21, 'none', 1, 'stroke="#FF9FBC" stroke-width="6"')}
         ${A.estrella(1100, 800, 22, 'none', 'stroke="#FFD45C" stroke-width="6"')}
@@ -468,7 +491,7 @@
           ed.classList.add('entrando');
           S.tap(); S.woosh();
           let hecho = false;
-          const entrar = () => { if (hecho) return; hecho = true; CC.ir(ed.getAttribute('data-escena'), { x: pp.x, y: pp.y }); };
+          const entrar = () => { if (hecho) return; hecho = true; const edId = ed.getAttribute('data-edificio'); CC.ir(ed.getAttribute('data-escena'), { x: pp.x, y: pp.y, params: edId ? { edificio: edId } : undefined }); };
           if (inner) {
             inner.style.transformBox = 'fill-box'; inner.style.transformOrigin = '50% 100%';
             const a = CC.util.anim(inner, [{ transform: 'scale(1) translateY(0)' }, { transform: 'scale(1.04) translateY(-6px)', offset: 0.35 }, { transform: 'scale(1.32) translateY(34px)' }], { duration: 470, easing: 'cubic-bezier(.32,.72,.3,1)', fill: 'forwards' });

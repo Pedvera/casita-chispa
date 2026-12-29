@@ -21,10 +21,11 @@
   ];
   const MUSICAS = [{ t: 'fiesta', txt: '¡A bailar!' }, { t: 'rock', txt: '¡Rock!' }, { t: 'circo', txt: '¡Circo!' }, { t: 'cajita', txt: 'Musiquita' }];
 
-  let raizRef = null, modo = 'jugar', selUid = null, arrastre = null, notasInterval = null, packActual = 'muebles';
+  let raizRef = null, modo = 'jugar', selUid = null, arrastre = null, notasInterval = null, packActual = 'muebles', edificioId = 'casa';
   let posRuntime = {}, camX = 0, bordeCam = 0, rafCam = null, ultimoPuntero = null;
 
-  const casa = () => CC.estado.casa;
+  const casa = () => edificioId === 'casa' ? CC.estado.casa : CC.estado.edificios[edificioId];
+  const packsDeEdificio = () => edificioId === 'casa' ? PACKS : PACKS.filter(p => ['escuela', 'muebles', 'fiesta'].indexOf(p.id) >= 0);
   const piso = () => casa().pisos[casa().piso];
   const esPatio = p => p && p.tipo === 'patio';
   const interiores = () => casa().pisos.map((p, i) => ({ p, i })).filter(o => !esPatio(o.p));
@@ -283,7 +284,7 @@
     const p = piso(), patio = esPatio(p);
     let s = `<rect x="36" y="722" width="1528" height="170" rx="50" fill="#E3CEAA"/><rect x="36" y="714" width="1528" height="170" rx="50" fill="#FFF8EA"/>`;
     s += `<rect x="62" y="734" width="1476" height="130" rx="38" fill="none" stroke="#F1E3CC" stroke-width="4"/>`;
-    PACKS.forEach((pk, i) => {
+    packsDeEdificio().forEach((pk, i) => {
       const act = pk.id === packActual, x = 58 + i * 140;
       s += `<g class="pestana ${act ? 'activa' : ''}" data-accion="pack" data-val="${pk.id}" role="tab" aria-selected="${act}" tabindex="0" aria-label="Paquete ${pk.nombre}" transform="translate(${x} 660)">
         <g class="btn-cuerpo">
@@ -852,10 +853,15 @@
 
   // ---------------------------------------------------------------- montaje
   CC.registrar('casa', {
-    montar(raiz) {
+    montar(raiz, params) {
       raizRef = raiz;
       if (!CC.estado.casa) CC.estado.casa = M.casaDefecto();
-      modo = 'jugar'; selUid = null; arrastre = null; notasInterval = null; packActual = 'muebles'; camX = 0; bordeCam = 0; ultimoPuntero = null;
+      edificioId = (params && params.edificio) || 'casa';
+      if (edificioId !== 'casa') {
+        if (!CC.estado.edificios) CC.estado.edificios = {};
+        if (!CC.estado.edificios[edificioId]) CC.estado.edificios[edificioId] = M.edificiosPorDefecto()[edificioId] || M.casaDefecto();
+      }
+      modo = 'jugar'; selUid = null; arrastre = null; notasInterval = null; packActual = edificioId === 'casa' ? 'muebles' : edificioId; camX = 0; bordeCam = 0; ultimoPuntero = null;
       const c = casa();
 
       raiz.innerHTML = `
@@ -916,7 +922,7 @@
     desmontar() {
       if (notasInterval) { clearInterval(notasInterval); notasInterval = null; }
       if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
-      arrastre = null; selUid = null; modo = 'jugar'; raizRef = null; posRuntime = {}; bordeCam = 0; camX = 0; ultimoPuntero = null;
+      arrastre = null; selUid = null; modo = 'jugar'; raizRef = null; posRuntime = {}; bordeCam = 0; camX = 0; ultimoPuntero = null; edificioId = 'casa';
     },
   });
 })();
