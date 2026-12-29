@@ -194,6 +194,20 @@
       techo: (a, b) => `<g transform="translate(${a * 0.28} ${b * 0.26})"><rect x="4" y="24" width="56" height="46" rx="8" fill="#FFF7E8" stroke="#FF9F43" stroke-width="6"/><path d="M32 24 V70 M4 47 H60" stroke="#FF9F43" stroke-width="6"/></g>`,
     });
   }
+  function isoCentro() {
+    return edif({
+      bx: 7520, by: 782, A: 165, B: 150, H: 174, cL: '#F3ECFB', cR: '#E4D8F5', cT: '#8A6BE0', icono: 'centro', nombre: 'Centro Comercial', escena: 'casa', edificio: 'centro', aria: 'Entrar al Centro Comercial',
+      izq: (a, h) => `<rect x="16" y="${-h + 30}" width="60" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="88" y="${-h + 30}" width="60" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M46 ${-h + 32} V${-h + 74} M18 ${-h + 53} H74 M118 ${-h + 32} V${-h + 74} M90 ${-h + 53} H146" stroke="#FFF7E8" stroke-width="4"/>
+        <rect x="56" y="-98" width="54" height="98" rx="14" fill="#FF8FB8"/><rect x="66" y="-86" width="34" height="74" rx="8" fill="#FFE1EA"/><path d="M66 -56 H100" stroke="#FFF7E8" stroke-width="5"/><circle cx="96" cy="-44" r="4.5" fill="#FFC83D"/>`,
+      der: (b, h) => `<rect x="20" y="${-h + 40}" width="120" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
+        <path d="M20 ${-h + 76} H140" stroke="#FFF7E8" stroke-width="5"/>
+        <circle cx="42" cy="${-h + 58}" r="10" fill="#FF8FB8"/><circle cx="68" cy="${-h + 56}" r="10" fill="#FFC83D"/><rect x="90" y="${-h + 50}" width="18" height="24" rx="5" fill="#2EC4B6"/><rect x="112" y="${-h + 54}" width="18" height="20" rx="5" fill="#8A6BE0"/>
+        <g><rect x="26" y="-70" width="44" height="70" rx="14" fill="#6648BF"/><path d="M34 -48 L48 -60 L62 -48" stroke="#FFC83D" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M34 -34 L48 -46 L62 -34" stroke="#FF8FB8" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+        <g><rect x="84" y="-70" width="44" height="70" rx="14" fill="#6648BF"/><path d="M92 -48 L106 -60 L120 -48" stroke="#5AB8F0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 -34 L106 -46 L120 -34" stroke="#74C365" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.34} ${b * 0.34})"><rect x="-36" y="-22" width="72" height="44" rx="14" fill="#FFF7E8"/><text x="0" y="10" text-anchor="middle" font-size="26" font-weight="700" fill="#8A6BE0">CC</text></g><circle cx="${a * 0.68}" cy="${b * 0.62}" r="18" fill="#FFC83D"/><path d="M${a * 0.68} ${b * 0.62 - 9} V${b * 0.62 + 11} M${a * 0.68 - 10} ${b * 0.62 + 1} H${a * 0.68 + 10}" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>`,
+    });
+  }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
     return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
@@ -228,7 +242,7 @@
       ${arbolIso(5500, 772, 1.0, '#57B85C')}${arbolIso(6060, 760, 0.95, '#4BAE52')}${arbolIso(6640, 800, 1.0, '#57B85C')}${arbolIso(7230, 766, 0.95, '#4BAE52')}${arbolIso(7810, 800, 1.0, '#57B85C')}${arbolIso(8400, 764, 1.0, '#4BAE52')}${arbolIso(9000, 802, 0.95, '#57B85C')}
       ${matita(596, 816, '#FF8FB8')}${matita(646, 842, '#FFC83D')}${matita(1160, 824, '#FFC83D')}${matita(1720, 816, '#FF8FB8')}${matita(2330, 830, '#B9A2F2')}${matita(2880, 846, '#FFC83D')}${matita(3460, 836, '#FF8FB8')}${matita(4240, 842, '#FFC83D')}${matita(4780, 840, '#FF8FB8')}${matita(120, 838, '#FF8FB8')}
       ${matita(5136, 846, '#FFC83D')}${matita(5700, 840, '#FF8FB8')}${matita(6260, 846, '#B9A2F2')}${matita(6840, 836, '#FFC83D')}${matita(7440, 846, '#FF8FB8')}${matita(8020, 840, '#FFC83D')}${matita(8620, 846, '#B9A2F2')}${matita(9110, 842, '#FF8FB8')}${matita(9470, 840, '#FFC83D')}
-      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}
+      ${isoCasa()}${isoSalon()}${isoHeladeria()}${isoEscuela()}${isoHospital()}${isoSuper()}${isoBiblioteca()}${isoPolicia()}${isoBanco()}${isoGasolinera()}${isoMinimercado()}${isoAlmacen()}${isoCentro()}
       ${fuenteIso(9260, 796)}
       <g transform="translate(1000 872)"><circle cx="0" cy="0" r="30" fill="#57B85C"/><circle cx="44" cy="8" r="23" fill="#6FCB6A"/><circle cx="-34" cy="10" r="19" fill="#6FCB6A"/><circle cx="-6" cy="-14" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-14" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>

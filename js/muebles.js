@@ -872,6 +872,57 @@
          <circle cx="62" cy="-92" r="22" fill="#FF6B57"/><circle cx="62" cy="-110" r="14" fill="#FF8B7B"/><circle cx="62" cy="-112" r="5" fill="#57A44A"/></g>
       <path d="M-92 -76 L92 -76 L80 0 L-80 0 Z" fill="#D9A96B"/><path d="M-86 -56 H86 M-83 -32 H83 M-76 -14 H76" stroke="#B98A55" stroke-width="5" opacity=".7"/>
       <rect x="-58" y="-36" width="116" height="24" rx="8" fill="#FFF7E8"/><text x="0" y="-19" text-anchor="middle" font-size="15" font-weight="700" fill="#B97A36">VERDURAS</text>`,
+    // ===== CENTRO COMERCIAL =====
+    vitrina: () => `${sombra(104, 13, 4)}
+      <rect x="-98" y="-56" width="196" height="56" rx="12" fill="#6C4FC2"/><rect x="-98" y="-64" width="196" height="56" rx="12" fill="#8A6BE0"/>
+      <rect x="-90" y="-232" width="180" height="172" rx="14" fill="#D9F1FB" stroke="#FFF7E8" stroke-width="6"/>
+      <path d="M-70 -214 L-34 -214 M-76 -74 H76" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <g><path d="M-36 -92 Q-36 -136 -22 -150 Q0 -170 22 -150 Q36 -136 36 -92 Z" fill="#FF8FB8"/><circle cx="0" cy="-142" r="14" fill="#F9C9A2"/><path d="M-16 -142 Q0 -168 16 -142 Q8 -152 -16 -142 Z" fill="#8A4B2A"/><path d="M-36 -92 H36" stroke="#E36C98" stroke-width="6"/></g>
+      <g><circle cx="62" cy="-110" r="22" fill="#FFC83D"/><path d="M40 -110 H84 M62 -132 V-88" stroke="#E0A31C" stroke-width="4"/></g>
+      <rect x="-78" y="-104" width="16" height="26" rx="5" fill="#2EC4B6"/><rect x="-58" y="-110" width="14" height="32" rx="5" fill="#FFC83D"/>
+      <rect x="-90" y="-254" width="180" height="26" rx="12" fill="#6648BF"/><text x="0" y="-235" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFDF8">NOVEDADES</text>`,
+    bancaPlaza: () => `${sombra(112, 12, 4)}
+      <rect x="-104" y="-52" width="208" height="18" rx="8" fill="#6648BF"/>
+      <rect x="-110" y="-150" width="102" height="94" rx="24" fill="#8A6BE0"/><rect x="8" y="-150" width="102" height="94" rx="24" fill="#8A6BE0"/>
+      <rect x="-100" y="-138" width="82" height="58" rx="18" fill="#B9A2F2"/><rect x="18" y="-138" width="82" height="58" rx="18" fill="#B9A2F2"/>
+      <rect x="-104" y="-64" width="100" height="22" rx="10" fill="#6648BF"/><rect x="4" y="-64" width="100" height="22" rx="10" fill="#6648BF"/>
+      <rect x="-94" y="-46" width="12" height="48" rx="5" fill="#9AA0B5"/><rect x="82" y="-46" width="12" height="48" rx="5" fill="#9AA0B5"/><rect x="-6" y="-46" width="12" height="48" rx="5" fill="#9AA0B5"/>
+      <path d="M-82 -106 q20 -14 40 0" stroke="#E2D8FB" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="58" cy="-110" r="12" fill="#FFC83D"/><path d="M58 -116 V-104 M52 -110 H64" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>`,
+    macetaGrande: () => `${sombra(60, 10, 4)}
+      <g><path d="M0 -140 Q-8 -200 -44 -238 M0 -140 Q4 -210 -16 -256 M0 -140 Q14 -196 40 -228 M0 -140 Q26 -180 52 -190" stroke="#57A44A" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g fill="#57B85C"><circle cx="-44" cy="-238" r="26"/><circle cx="-16" cy="-256" r="28"/><circle cx="40" cy="-228" r="26"/><circle cx="52" cy="-190" r="18"/><circle cx="-36" cy="-200" r="20"/><circle cx="18" cy="-210" r="22"/></g>
+      <g fill="#7FD37B"><circle cx="-50" cy="-246" r="10"/><circle cx="-20" cy="-268" r="11"/><circle cx="46" cy="-238" r="10"/><circle cx="16" cy="-220" r="8"/></g>
+      <g fill="#FF8FB8"><circle cx="-30" cy="-214" r="7"/><circle cx="34" cy="-198" r="7"/><circle cx="6" cy="-242" r="6"/></g></g>
+      <path d="M-56 -136 H56 L44 0 H-44 Z" fill="#E36C98"/><rect x="-64" y="-150" width="128" height="24" rx="12" fill="#FF8FB8"/><path d="M-40 -102 H40" stroke="#FFB6D2" stroke-width="7" stroke-linecap="round" opacity=".8"/>`,
+    cartelCentro: () => `<rect x="-122" y="-122" width="244" height="122" rx="22" fill="#6648BF"/><rect x="-122" y="-130" width="244" height="120" rx="22" fill="#8A6BE0"/>
+      <text x="0" y="-96" text-anchor="middle" font-size="23" font-weight="700" fill="#FFFDF8">CENTRO COMERCIAL</text>
+      <g transform="translate(-78 -50)"><rect x="-22" y="-18" width="44" height="36" rx="8" fill="#FFF7E8"/><path d="M-22 -8 H22" stroke="#FF8FB8" stroke-width="6"/><rect x="-12" y="-2" width="10" height="14" rx="3" fill="#FF8FB8"/></g>
+      <g transform="translate(0 -50)"><path d="M0 -22 L22 16 H-22 Z" fill="#FFF7E8"/><rect x="-6" y="2" width="12" height="12" rx="3" fill="#FFC83D"/></g>
+      <g transform="translate(78 -50)"><circle r="20" fill="#FFF7E8"/><path d="M-12 0 Q0 -16 12 0 Q0 12 -12 0 Z" fill="#5AB8F0"/><circle cx="4" cy="-4" r="3" fill="#FFF7E8"/></g>`,
+    kiosco: () => `${sombra(100, 13, 4)}
+      <rect x="-92" y="-160" width="184" height="160" rx="16" fill="#FFE1EA"/><rect x="-92" y="-166" width="184" height="158" rx="16" fill="#FFF1F6"/>
+      <rect x="-84" y="-150" width="168" height="44" rx="10" fill="#CFF1F3"/>
+      <path d="M-52 -150 V-106 M4 -150 V-106 M56 -150 V-106" stroke="#FFF7E8" stroke-width="6"/>
+      <g><rect x="-74" y="-142" width="14" height="30" rx="4" fill="#FF6B57"/><rect x="-56" y="-138" width="14" height="26" rx="4" fill="#FFC83D"/><rect x="-32" y="-144" width="14" height="32" rx="4" fill="#5AB8F0"/><rect x="-14" y="-140" width="14" height="28" rx="4" fill="#74C365"/><rect x="14" y="-146" width="14" height="34" rx="4" fill="#FF8FB8"/><rect x="32" y="-140" width="14" height="28" rx="4" fill="#8A6BE0"/><rect x="60" y="-142" width="14" height="30" rx="4" fill="#FF9F43"/></g>
+      <g><circle cx="-50" cy="-78" r="13" fill="#FF8FB8"/><circle cx="-22" cy="-80" r="12" fill="#FFC83D"/><rect x="4" y="-90" width="24" height="24" rx="6" fill="#2EC4B6"/><circle cx="52" cy="-78" r="13" fill="#FF6B57"/></g>
+      <rect x="-28" y="-58" width="56" height="58" rx="10" fill="#FF8FB8"/><rect x="-16" y="-48" width="32" height="26" rx="6" fill="#CFF1F3"/>
+      <rect x="-104" y="-214" width="208" height="48" rx="16" fill="#FF8FB8"/>
+      <g fill="#E36C98"><rect x="-86" y="-214" width="18" height="48"/><rect x="-50" y="-214" width="18" height="48"/><rect x="-14" y="-214" width="18" height="48"/><rect x="22" y="-214" width="18" height="48"/><rect x="58" y="-214" width="18" height="48"/></g>
+      <rect x="-72" y="-202" width="144" height="36" rx="18" fill="#FFF7E8"/><text x="0" y="-177" text-anchor="middle" font-size="25" font-weight="700" fill="#E36C98">KIOSCO</text>`,
+    puestoJuguetes: () => `${sombra(100, 13, 4)}
+      <rect x="-96" y="-190" width="192" height="190" rx="16" fill="#C9965C"/><rect x="-96" y="-196" width="192" height="190" rx="16" fill="#E7B07A"/>
+      <rect x="-82" y="-184" width="164" height="70" rx="8" fill="#8E6A3F"/><rect x="-82" y="-104" width="164" height="70" rx="8" fill="#8E6A3F"/>
+      <g><rect x="-74" y="-172" width="40" height="50" rx="9" fill="#FF8FB8"/><path d="M-74 -154 h40 M-54 -172 v50" stroke="#E36C98" stroke-width="5"/><circle cx="-10" cy="-142" r="24" fill="#FF6B57"/><path d="M-34 -142 Q-10 -160 14 -142" stroke="#FFF7E8" stroke-width="6" fill="none"/><path d="M-10 -166 V-118" stroke="#FFF7E8" stroke-width="6"/><rect x="26" y="-180" width="38" height="48" rx="10" fill="#D9A066"/><circle cx="28" cy="-176" r="9" fill="#D9A066"/><circle cx="62" cy="-176" r="9" fill="#D9A066"/><circle cx="45" cy="-154" r="14" fill="#FFE9CF"/><circle cx="39" cy="-168" r="3" fill="#2B2233"/><circle cx="51" cy="-168" r="3" fill="#2B2233"/><circle cx="45" cy="-160" r="3.5" fill="#2B2233"/></g>
+      <g><circle cx="-52" cy="-70" r="24" fill="#74C365"/><path d="M-76 -70 h48 M-52 -94 v48 M-70 -86 l36 32 M-34 -86 l-36 32" stroke="#FFF7E8" stroke-width="5"/><rect x="-8" y="-90" width="44" height="46" rx="10" fill="#8A6BE0"/><path d="M14 -90 V-44" stroke="#6648BF" stroke-width="6"/><rect x="48" y="-84" width="38" height="40" rx="9" fill="#FFC83D"/><circle cx="67" cy="-64" r="12" fill="#FFF7E8"/></g>
+      <rect x="-104" y="-212" width="208" height="26" rx="12" fill="#2EC4B6"/><text x="0" y="-193" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFDF8">JUGUETES</text>`,
+    fuenteCentro: () => `${sombra(84, 12, 4)}
+      <ellipse cx="0" cy="-20" rx="80" ry="26" fill="#C9D0E0"/><ellipse cx="0" cy="-28" rx="80" ry="26" fill="#FFF7E8"/>
+      <ellipse cx="0" cy="-30" rx="62" ry="18" fill="#5AB8F0"/><ellipse cx="0" cy="-30" rx="62" ry="18" fill="none" stroke="#7FD3F0" stroke-width="5" opacity=".8"/>
+      <circle cx="-34" cy="-30" r="6" fill="#FFC83D"/><circle cx="30" cy="-27" r="5" fill="#FFC83D"/>
+      <rect x="-10" y="-86" width="20" height="58" rx="8" fill="#FFF7E8"/><ellipse cx="0" cy="-90" rx="46" ry="14" fill="#FFF7E8"/><ellipse cx="0" cy="-92" rx="36" ry="9" fill="#5AB8F0"/>
+      <rect x="-7" y="-136" width="14" height="44" rx="6" fill="#FFF7E8"/><ellipse cx="0" cy="-140" rx="28" ry="9" fill="#FFF7E8"/><ellipse cx="0" cy="-141" rx="21" ry="5" fill="#8FD7F2"/>
+      <path d="M0 -146 Q-8 -170 0 -186 M-14 -144 Q-24 -160 -14 -172 M14 -144 Q24 -160 14 -172" stroke="#9FE0FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-20" cy="-192" r="5" fill="#CFF1F3"/><circle cx="20" cy="-184" r="4" fill="#CFF1F3"/>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -999,6 +1050,14 @@
     D('mostradorAlmacen', 'Mostrador del almacén', 'almacen', 234, 200, 'piso'),
     D('cartelAlmacen', 'Cartel del almacén', 'almacen', 190, 136, 'pared'),
     D('cajonVerduras', 'Cajón de verduras', 'almacen', 190, 140, 'piso'),
+    // centro comercial
+    D('vitrina', 'Vitrina', 'centro', 210, 262, 'piso'),
+    D('bancaPlaza', 'Banca del centro', 'centro', 230, 152, 'piso', { asiento: { n: 2, sep: 96, dx: 0, dy: -12 } }),
+    D('macetaGrande', 'Maceta grande', 'centro', 160, 284, 'piso'),
+    D('cartelCentro', 'Cartel del centro comercial', 'centro', 250, 136, 'pared'),
+    D('kiosco', 'Kiosco', 'centro', 210, 220, 'piso'),
+    D('puestoJuguetes', 'Puesto de juguetes', 'centro', 210, 216, 'piso'),
+    D('fuenteCentro', 'Fuente decorativa', 'centro', 180, 200, 'piso'),
   ];
   const ITEMS = {};
   LISTA.forEach(d => { ITEMS[d.id] = d; });
@@ -1018,6 +1077,7 @@
     { id: 'gasolinera', nombre: 'Gasolinera' },
     { id: 'minimercado', nombre: 'Minimercado' },
     { id: 'almacen', nombre: 'Almacén' },
+    { id: 'centro', nombre: 'Centro' },
   ];
   const ORDEN = {};
   PACKS.forEach(p => { ORDEN[p.id] = LISTA.filter(d => d.pack === p.id).map(d => d.id); });
@@ -1182,7 +1242,19 @@
       { uid: 'a9', t: 'planta', x: 96, y: 734, esc: 1, flip: 1 },
     ], personajes: [{ idx: 3, x: 850, y: 858, sentado: null }, { idx: 1, x: 630, y: 860, sentado: null }] };
   }
-  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, almacen: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [almacenDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
+  function centroDefecto() {
+    return { tipo: 'interior', fondo: 3, items: [
+      { uid: 'c1', t: 'alfombra', x: 800, y: 816, esc: 1, flip: 1 },
+      { uid: 'c2', t: 'bancaPlaza', x: 470, y: 800, esc: 1, flip: 1 },
+      { uid: 'c3', t: 'cartelCentro', x: 800, y: 364, esc: 1, flip: 1 },
+      { uid: 'c4', t: 'macetaGrande', x: 210, y: 800, esc: 1, flip: 1 },
+      { uid: 'c5', t: 'kiosco', x: 770, y: 760, esc: 1, flip: 1 },
+      { uid: 'c6', t: 'vitrina', x: 1030, y: 764, esc: 1, flip: 1 },
+      { uid: 'c7', t: 'puestoJuguetes', x: 1280, y: 764, esc: 1, flip: 1 },
+      { uid: 'c8', t: 'fuenteCentro', x: 1540, y: 812, esc: 1, flip: 1 },
+    ], personajes: [{ idx: 2, x: 470, y: 800, sentado: { uid: 'c2', slot: 0 } }, { idx: 0, x: 900, y: 868, sentado: null }] };
+  }
+  function edificiosPorDefecto() { return { banco: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bancoDefecto()] }, gasolinera: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [gasolineraDefecto()] }, minimercado: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [minimercadoDefecto()] }, almacen: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [almacenDefecto()] }, centro: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [centroDefecto()] }, biblioteca: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [bibliotecaDefecto()] }, policia: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [policiaDefecto()] }, escuela: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [escuelaDefecto()] }, hospital: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [hospitalDefecto()] }, super: { piso: 0, noche: false, sig: 90, clima: 0, pisos: [superDefecto()] } }; }
 
   function normalizarCasa(c, sinPatio) {
     const def = casaDefecto();
