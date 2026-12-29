@@ -10,7 +10,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - [x] Gasolinera (6 muebles, fachada, interior por defecto, probado y subido)
 - [x] Minimercado (7 muebles, fachada, interior por defecto, probado y subido, SW v2.8)
 - [x] Almacén (7 muebles, fachada, interior por defecto, probado y subido, SW v2.9)
-- [ ] Centro Comercial
+- [x] Centro Comercial (7 muebles, fachada, interior por defecto, probado y subido, SW v3.0)
 - [ ] Tienda de ropa
 - [ ] Comida rápida
 - [ ] Prueba final del barrio completo (recorrer, entrar a cada edificio nuevo, diseñar, 0 errores, capturas en `capturas/`, README/LEEME al día)
