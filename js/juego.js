@@ -16,7 +16,7 @@
   }
   CC.casaPorDefecto = casaPorDefecto;
   function cargarEstado() {
-    const base = { version: 1, sonido: true, crew: crewPorDefecto(), casa: casaPorDefecto() };
+    const base = { version: 1, sonido: true, crew: crewPorDefecto(), casa: casaPorDefecto(), mundo: { noche: false, clima: 0 } };
     try {
       const crudo = localStorage.getItem(CLAVE);
       if (!crudo) return base;
@@ -38,7 +38,9 @@
       let casa = base.casa;
       if (CC.Muebles && CC.Muebles.normalizarCasa) casa = CC.Muebles.normalizarCasa(g.casa);
       else if (CC.normalizarCasa) casa = CC.normalizarCasa(g.casa);
-      return { version: 1, sonido: g.sonido !== false, crew, casa };
+      const gm = g.mundo || {};
+      const mundo = { noche: !!gm.noche, clima: [0, 1, 2].indexOf(gm.clima) >= 0 ? gm.clima : 0 };
+      return { version: 1, sonido: g.sonido !== false, crew, casa, mundo };
     } catch (e) { return base; }
   }
   CC.estado = cargarEstado();

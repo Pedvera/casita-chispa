@@ -174,7 +174,7 @@
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
   const L_MUNDO = 3200;
-  let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null;
+  let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {
     const centros = [190, 378, 566, 754];
@@ -358,23 +358,71 @@
     camX = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO; arrastreCam = null; aplicarCam();
   }
 
+  // ---------------------------------------------------------------- cielo: noche y clima
+  const ICONO_CLIMA_B = ['sol', 'lluvia', 'nieve'];
+  const NOMBRE_CLIMA_B = ['¡Sol!', '¡Lluvia!', '¡Nieve!'];
+  const SIGUE_CLIMA_B = ['Poner lluvia', 'Poner nieve', 'Poner sol'];
+  function climaBarrioHTML() {
+    let s = '<g class="lluvia">';
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 67 + 24) % 1780, dl = -(((i * 37) % 100) / 100 * 1.2), dur = 0.7 + ((i * 29) % 40) / 100;
+      s += `<g class="gota" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><line x1="${x}" y1="-60" x2="${x - 16}" y2="-16" stroke="#E3F2FF" stroke-width="5" stroke-linecap="round" opacity=".8"/><line x1="${x + 34}" y1="-160" x2="${x + 18}" y2="-116" stroke="#E3F2FF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>`;
+    }
+    s += '</g><g class="nieve">';
+    for (let i = 0; i < 36; i++) {
+      const x = (i * 73 + 40) % 1740, dl = -(((i * 41) % 100) / 100 * 4), dur = 3.2 + ((i * 17) % 30) / 10, r = 4 + (i % 4) * 2;
+      s += `<g class="copo" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><circle cx="${x}" cy="-30" r="${r}" fill="#FFFFFF" opacity=".92"/></g>`;
+    }
+    return s + '</g>';
+  }
+  function botonesCieloHTML() {
+    const m = CC.estado.mundo || { noche: false, clima: 0 }, cl = m.clima || 0;
+    return CC.botonUI({ x: 1130, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: m.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: m.noche ? 'Cambiar a día' : 'Cambiar a noche' }) +
+      CC.botonUI({ x: 1222, y: 74, r: 36, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA_B[cl], accion: 'clima', etiqueta: SIGUE_CLIMA_B[cl] });
+  }
+  function pintarBotonesCielo() { const c = raizRef && raizRef.querySelector('#botones-cielo'); if (c) c.innerHTML = botonesCieloHTML(); }
+  function aplicarCieloBarrio() {
+    const e = raizRef && raizRef.querySelector('.escena-barrio'); if (!e) return;
+    const m = CC.estado.mundo || { noche: false, clima: 0 };
+    e.classList.toggle('barrio-noche', !!m.noche);
+    e.classList.toggle('clima-lluvia', m.clima === 1);
+    e.classList.toggle('clima-nieve', m.clima === 2);
+  }
+  function toggleNocheB() {
+    const m = CC.estado.mundo; m.noche = !m.noche; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo();
+    if (m.noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
+  }
+  function cambiarClimaB() {
+    const m = CC.estado.mundo; m.clima = ((m.clima || 0) + 1) % 3; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo();
+    if (m.clima === 1) { S.whoosh(); S.burbujas(); } else if (m.clima === 2) { S.campana(); S.chispa(); } else { S.campana(); S.yupi(); }
+    Fx.burbuja(1050, 520, NOMBRE_CLIMA_B[m.clima], { fs: 32, dur: 1300 });
+  }
+
   // ---------------------------------------------------------------- montaje
   CC.registrar('barrio', {
     montar(raiz, params) {
-      raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null;
+      raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null; entrando = false;
+      const mm = CC.estado.mundo || { noche: false, clima: 0 };
       const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
-      <g class="escena-barrio">
+      <g class="escena-barrio${mm.noche ? ' barrio-noche' : ''}${mm.clima === 1 ? ' clima-lluvia' : mm.clima === 2 ? ' clima-nieve' : ''}">
         <rect width="1600" height="900" fill="#8FD7F2"/>
         <rect y="560" width="1600" height="140" fill="#A9E2F5" opacity=".5"/>
         <g class="anim-girar-lento" style="transform-origin: 1240px 168px">
           ${Array.from({ length: 12 }, (_, k) => `<rect x="1234" y="58" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`).join('')}
         </g>
-        <circle cx="1240" cy="168" r="78" fill="#FFD65C"/><circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/>
+        <g class="sol-barrio"><circle cx="1240" cy="168" r="78" fill="#FFD65C"/><circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/></g>
         <g class="anim-flotar"><g transform="translate(104 306)">${A.nube(0, 0, 0.56, '#FFFFFF', 0.9)}</g></g>
         <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(610 150)">${A.nube(0, 0, 0.58)}</g></g>
         <g class="anim-flotar" style="animation-delay:-3.4s"><g transform="translate(1062 262)">${A.nube(0, 0, 0.52, '#FFFFFF', 0.85)}</g></g>
+        <rect id="cielo-noche" width="1600" height="720" fill="#27356A"/>
+        <g id="estrellas-barrio" fill="#FFF3C4">${Array.from({ length: 34 }, (_, k) => `<circle cx="${(k * 173 + 40) % 1560}" cy="${30 + ((k * 97) % 430)}" r="${2 + (k % 3)}"/>`).join('')}</g>
+        <g class="luna-barrio"><circle cx="1240" cy="168" r="62" fill="#FFF3C4"/><circle cx="1214" cy="152" r="54" fill="#27356A"/><circle cx="1300" cy="210" r="10" fill="#FFE08A"/></g>
         <g id="capa-mundo">${copias}</g>
+        <rect class="piso-nieve" x="0" y="688" width="1600" height="212" fill="#FFFFFF"/>
+        <rect class="filtro-lluvia" width="1600" height="900" fill="#2B3A55"/>
+        <rect id="filtro-noche-b" width="1600" height="900" fill="#1B1F4A"/>
+        <g id="clima-barrio">${climaBarrioHTML()}</g>
         <g transform="translate(62 146)">
           <text x="5" y="8" font-size="100" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="16" stroke-linejoin="round" paint-order="stroke">Casita Chispa</text>
           <text x="0" y="0" font-size="100" font-weight="700" stroke="#FFF7E8" stroke-width="18" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Casita</tspan><tspan dx="16" fill="#FFC83D">Chispa</tspan></text>
@@ -394,17 +442,39 @@
         ${CC.htmlGrano(0.5)}
         ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
         ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}
+        <g id="botones-cielo">${botonesCieloHTML()}</g>
         ${CC.htmlControles({})}
       </g>`;
       aplicarCam();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
-        if (overlay) return;
+        if (overlay || entrando) return;
         if (e.button !== undefined && e.button !== 0) return;
-        const acc = CC.cerca(e, '[data-accion="cam"]');
-        if (acc) { moverCam(Number(acc.getAttribute('data-val')) || 1); return; }
+        const acc = CC.cerca(e, '[data-accion]');
+        if (acc) {
+          const a = acc.getAttribute('data-accion');
+          if (a === 'cam') moverCam(Number(acc.getAttribute('data-val')) || 1);
+          else if (a === 'noche') toggleNocheB();
+          else if (a === 'clima') cambiarClimaB();
+          return;
+        }
         const ed = CC.cerca(e, '[data-escena]');
-        if (ed) { const pp = CC.punto(e); S.tap(); CC.ir(ed.getAttribute('data-escena'), { x: pp.x, y: pp.y }); return; }
+        if (ed) {
+          if (entrando) return;
+          entrando = true;
+          const pp = CC.punto(e), inner = ed.querySelector('.edificio-in');
+          ed.classList.add('entrando');
+          S.tap(); S.woosh();
+          let hecho = false;
+          const entrar = () => { if (hecho) return; hecho = true; CC.ir(ed.getAttribute('data-escena'), { x: pp.x, y: pp.y }); };
+          if (inner) {
+            inner.style.transformBox = 'fill-box'; inner.style.transformOrigin = '50% 100%';
+            const a = CC.util.anim(inner, [{ transform: 'scale(1) translateY(0)' }, { transform: 'scale(1.04) translateY(-6px)', offset: 0.35 }, { transform: 'scale(1.32) translateY(34px)' }], { duration: 470, easing: 'cubic-bezier(.32,.72,.3,1)', fill: 'forwards' });
+            if (a) a.onfinish = entrar;
+          }
+          CC.util.esperar(600, entrar);
+          return;
+        }
         const per = CC.cerca(e, '[data-editar]');
         if (per) { S.tap(); abrirVestidor(Number(per.getAttribute('data-editar'))); return; }
         const gato = CC.cerca(e, '[data-gato-hub]');
@@ -422,7 +492,7 @@
     },
     desmontar() {
       if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
-      arrastreCam = null; bordeCam = 0; camX = 0;
+      arrastreCam = null; bordeCam = 0; camX = 0; entrando = false;
       if (overlay) { overlay.remove(); overlay = null; }
       editorRef = null; idxEdit = -1; raizRef = null;
       if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }

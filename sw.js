@@ -1,5 +1,5 @@
 /* Casita Chispa — service worker: guarda el juego en el celular para jugar sin conexión */
-const CACHE = 'casita-chispa-v1.3';
+const CACHE = 'casita-chispa-v1.4';
 const ARCHIVOS = [
   './', './index.html', './manifest.webmanifest',
   './css/estilo.css', './css/fredoka.css',

@@ -16,7 +16,7 @@ Guía rápida. La documentación completa (con capturas, notas técnicas y cómo
 
 ## Cómo moverse
 
-- **Barrio:** arrastrá el fondo, usá la rueda del mouse, las flechas de arriba o acercá el mouse a los bordes. El barrio da la vuelta.
+- **Barrio:** arrastrá el fondo, usá la rueda del mouse, las flechas de arriba o acercá el mouse a los bordes. El barrio da la vuelta y también tiene botones de **día/noche** y **clima** (sol, lluvia, nieve). Al tocar una casita se acerca con zoom antes de entrar.
 - **Mi Casa:** igual, pero además hay **puerta al patio**, **ascensor**, botones de piso, botón de **día/noche** (luna/sol) y botón de **clima** (sol, lluvia, nieve).
 - **Diseñar / Jugar:** en Mi Casa, “Diseñar” abre los 6 paquetes de muebles (Muebles, Navidad, Halloween, Mascotas, Fiesta, Patio) y permite mover, duplicar, voltear, agrandar, achicar y borrar; con **+** se agregan hasta 6 pisos.
 

@@ -291,6 +291,23 @@ body {
 .escena-casa.clima-nieve .vista-nieve { display: inline; }
 .escena-casa.clima-lluvia .vista-dia > circle, .escena-casa.clima-nieve .vista-dia > circle { opacity: .2; }
 .escena-casa.clima-lluvia .patio-dia > circle, .escena-casa.clima-nieve .patio-dia > circle { opacity: .2; }
+/* barrio: día/noche y clima */
+#cielo-noche, #estrellas-barrio, .luna-barrio { opacity: 0; transition: opacity .6s ease; }
+.escena-barrio.barrio-noche #cielo-noche { opacity: .92; }
+.escena-barrio.barrio-noche #estrellas-barrio, .escena-barrio.barrio-noche .luna-barrio { opacity: 1; }
+.anim-girar-lento, .sol-barrio { transition: opacity .5s ease; }
+.escena-barrio.barrio-noche .sol-barrio, .escena-barrio.barrio-noche .anim-girar-lento { opacity: 0; }
+#filtro-noche-b, .filtro-lluvia, .piso-nieve { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.escena-barrio.barrio-noche #filtro-noche-b { opacity: .36; }
+.escena-barrio.clima-lluvia .filtro-lluvia { opacity: .14; }
+.escena-barrio.clima-nieve .piso-nieve { opacity: .55; }
+.escena-barrio.clima-nieve .filtro-lluvia { opacity: .07; }
+#clima-barrio .lluvia, #clima-barrio .nieve { display: none; }
+.escena-barrio.clima-lluvia #clima-barrio .lluvia { display: block; }
+.escena-barrio.clima-nieve #clima-barrio .nieve { display: block; }
+#clima-barrio .gota { animation: gotaCae linear infinite; }
+#clima-barrio .copo { animation: copoCae linear infinite; }
+.edificio.entrando .edificio-in { transition: none; }
 .escena-barrio { cursor: grab; }
 .escena-barrio .edificio, .escena-barrio [role="button"], .escena-barrio .crew-miembro { cursor: pointer; }
 
