@@ -9,7 +9,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - [x] Banco (commit de mundo 9600 + fachada + 7 muebles + interior)
 - [x] Gasolinera (6 muebles, fachada, interior por defecto, probado y subido)
 - [x] Minimercado (7 muebles, fachada, interior por defecto, probado y subido, SW v2.8)
-- [ ] Almacén
+- [x] Almacén (7 muebles, fachada, interior por defecto, probado y subido, SW v2.9)
 - [ ] Centro Comercial
 - [ ] Tienda de ropa
 - [ ] Comida rápida
