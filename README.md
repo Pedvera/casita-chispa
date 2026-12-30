@@ -16,6 +16,9 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Constructor de la casa](capturas/10-casa-diseno.png) | ![Piso de Navidad](capturas/11-casa-navidad.png) |
 | ![Pantalla de inicio](capturas/12-inicio.png) | ![Mundo isométrico](capturas/16-mundo-isometrico.png) |
 | ![Patio con lluvia](capturas/14-patio-lluvia.png) | ![Escuela editable](capturas/15-escuela.png) |
+| ![Cuentos: biblioteca](capturas/19-cuentos-biblioteca.png) | ![Cuentos: lector con voz](capturas/20-cuentos-lector.png) |
+| ![Minijuegos de lectura](capturas/23-minijuegos-silaba.png) | ![Rincón de colorear](capturas/27-colorear-mas-dibujos.png) |
+| ![Barrio: Centro Comercial y Tienda](capturas/43-barrio-centro-tienda.png) | ![Barrio: Comida rápida y fuente](capturas/44-barrio-comida-fuente.png) |
 
 ---
 
@@ -37,12 +40,12 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### Pantalla de inicio
 
-- Al abrir el juego aparece el nombre **Casita Chispa**, los cuatro personajes y el botón **¡Jugar!** para entrar al barrio.
+- Al abrir el juego aparece el nombre **Casita Chispa**, los cuatro personajes y dos botones grandes: **¡Jugar!** (entra al barrio) y **Cuentos** (abre el modo de lectura: cuentos con voz, minijuegos y el rincón de colorear).
 
 ### El Barrio: un mundo para recorrer
 
 - El barrio es **más ancho que la pantalla y da vueltas** (se repite sin fin): deslizalo arrastrando el fondo, con la **rueda del mouse**, con las **flechas** de arriba o acercando el mouse a los bordes. Abajo hay puntitos que indican en qué parte del barrio estás.
-- Edificios para entrar: **Mi Casa**, **Salón Mágico** y **Heladería** y la **Escuela** (editable); además hay una plaza con fuente, banco, faroles, árboles y flores.
+- El barrio ahora es **el doble de largo (9600 px)** y tiene **15 edificios** para entrar: **Mi Casa**, **Salón Mágico**, **Heladería** y **12 edificios editables** (Escuela, Hospital, Supermercado, Biblioteca, Comisaría, **Banco**, **Gasolinera**, **Minimercado**, **Almacén**, **Centro Comercial**, **Tienda de ropa** y **Comida rápida**); además hay árboles, flores, faroles y una plaza con fuente al final.
 - **Día/noche y clima también en el mundo:** arriba están los botones de **luna/sol** y de **clima** (sol → lluvia → nieve). De noche aparece la luna con estrellas y el barrio se ilumina con tonos nocturnos; con lluvia caen gotas y con nieve caen copos y se pone blanco el suelo. Se guarda junto con el resto del juego.
 - **Entrar a un edificio:** al tocar una casita, primero se **acerca con una animación de zoom** y recién ahí se entra.
 - Los cuatro personajes (junto a Mi Casa) abren el **Vestidor** al tocarlos; el gatito también responde.
@@ -64,23 +67,56 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 - Elegí cliente, **envase** (cono, vaso o copa), hasta 4 **bolas** entre 6 sabores y 8 **toppings**; apretá **¡Probar!** y el cliente recibe y prueba su helado. El timbre dorado suena.
 
-### Escuela (editable)
+### Edificios editables del barrio (12)
 
-- Edificio nuevo en el barrio: se entra con zoom + transición y usa el mismo motor que Mi Casa: **Jugar / Diseñar**, cámara, muebles arrastrables y guardado propio.
-- Paquete **Escuela** (7 objetos): pizarrón (con 1+1=2), cartelera, reloj, pupitre (los personajes se sientan), globo terráqueo, pila de libros y mochila. En modo Diseñar se suman los paquetes Muebles, Fiesta y Escuela.
-- Aula pre-armada con dos alumnos y útiles; se puede cambiar el fondo y sumar más muebles.
+- Todos se entran desde el barrio con zoom + transición y usan el mismo motor que Mi Casa: **Jugar / Diseñar**, cámara, muebles arrastrables, fondo a elegir, clima, día/noche y **guardado propio** por edificio. En modo Diseñar se suman los paquetes Muebles, Fiesta y el paquete del edificio.
+- Cada uno viene con su interior pre-armado, su fachada isométrica en el barrio y su propio paquete de muebles (61 objetos en total):
+  - **Escuela** (7): pizarrón, cartelera, reloj, pupitre (con asiento), globo terráqueo, pila de libros y mochila.
+  - **Hospital** (6): cruz, botiquín, camilla (con asiento), sillas de espera, mesita con remedios y osito de peluche.
+  - **Supermercado** (6): góndola, caja registradora, changuito, exhibidor de frutas, heladera de bebidas y canasta.
+  - **Biblioteca** (5): cuadro de libro, librero, mostrador de préstamo, mesa de lectura y puff.
+  - **Comisaría** (4): escudo, celda, escritorio policial y patrulla.
+  - **Banco** (7): mostrador del banco, cajero automático, bóveda, escritorio (con asiento), sillas de espera, cuadro de moneda y pila de monedas.
+  - **Gasolinera** (6): surtidor de nafta, bidones, estante de aceites, caja, cartel de NAFTA y pila de cubiertas.
+  - **Minimercado** (7): góndola chica, exhibidor de pan, heladera de lácteos, caja, canasta de compras, cartel de ofertas y cajón de frutas.
+  - **Almacén** (7): estantería de cajas, pila de cajas, bolsas de harina y azúcar, balanza, mostrador del almacén, cartel y cajón de verduras.
+  - **Centro Comercial** (7): vitrina, banca del centro (2 asientos), maceta grande, cartel del centro comercial, kiosco, puesto de juguetes y fuente decorativa.
+  - **Tienda de ropa** (7): perchero, maniquí, espejo de cuerpo entero, mostrador, zapatero, exhibidor de sombreros y cartel de moda.
+  - **Comida rápida** (7): mostrador de comida, mesa, banqueta (con asiento), cartel del menú, freidora, dispensador de bebidas y bandeja de comida.
+
+### Cuentos de Casita Chispa (modo lectura, 7–9 años)
+
+- Se entra con el botón **Cuentos** de la pantalla de inicio. Es una biblioteca con 4 cuentos, botón para poner **tu nombre**, botón **Aa** para cambiar entre **MAYÚSCULA y minúscula**, y contador de **estrellas**.
+- **4 cuentos**: *El helado perdido* (Sofi y Mateo), *El ascensor misterioso* (Lía y Teo), *Noche de lluvia* (Lía, Teo y un gatito) y *¿Qué hace Lía?* (aventura con decisiones y dos finales).
+- **Lectura en voz alta** en español con la voz del sistema (sin internet): el botón **Leer** lee la página entera y, si tocás una línea, se lee sola y se resalta. En MAYÚSCULA la letra se achica sola para entrar en el panel.
+- Al final de cada cuento hay una **pregunta de comprensión** con 3 opciones. Si se equivoca, solo tiembla la opción y un cartel la invita a probar de nuevo. Al acertar gana su **estrella** (se guarda) y ve **2 palabras nuevas** con su significado.
+- El texto del cuento se puede escuchar cuantas veces quiera; las estrellas no se pierden.
+
+### Minijuegos de lectura
+
+- Se entra desde **Cuentos → Minijuegos**. Hay 4 juegos de 4 rondas cada uno; al completar uno se gana una **medalla** (que también suma estrella):
+  - **Atrapa la sílaba:** suena una sílaba (con voz y botón de altavoz para repetir) y hay que tocar la misma entre 3.
+  - **Palabras que crecen:** aparece el dibujo (gatito, torta, regalos, globos) y se arma la palabra tocando las sílabas en orden.
+  - **Letra perdida:** palabra con un casillero vacío y 3 letras para elegir (GATO, TORTA, LIBRO, CASA, LUNA).
+  - **Ordena la oración:** palabras desordenadas para tocar de izquierda a derecha; al armarla la lee completa.
+
+### Rincón de colorear (con voz y sonidos)
+
+- Se entra desde **Cuentos → Colorear**. Hay **8 dibujos** en 2 páginas: El gatito (gratis), Mi casa (1 estrella), Helado gigante (2), Torta de cumpleaños (3), La mariposa (2), Cohete espacial (2), Pez en el mar (2) y El castillo (2).
+- Se pinta tocando las zonas con el color elegido (12 colores). Cada color tiene su **nombre en voz alta** y su **nota musical**; al abrir un dibujo la voz dice su nombre, y al completarlo dice el premio. El botón **Voz sí / Voz no** prende o apaga la voz (se guarda).
+- Al completar un dibujo se gana **+1 estrella**; las estrellas se ganan leyendo cuentos, completando minijuegos y pintando. El avance de cada dibujo se guarda solo (tarjeta “Seguir pintando” / “¡Completo!” con la miniatura pintada) y **Borrar todo** lo reinicia.
 
 ### Mi Casa: casa ancha con patio, ascensor, clima y constructor
 
 La casa es **más ancha que la pantalla**: se recorre arrastrando el fondo, con la rueda del mouse, con las flechas de arriba, con el mouse en los bordes o (en pantallas táctiles) deslizando. Hay una **puerta al patio** y un **ascensor** al final de la casa (también se puede usar el botón + para crear pisos).
 
 - Botón **Diseñar** (arriba al centro) entra al constructor; **Jugar** vuelve al modo de juego. Todo se guarda automáticamente.
-- **Catálogo** con 6 paquetes y **53 objetos**:
+- **Catálogo** con 6 paquetes y **55 objetos**:
   - **Muebles (17):** sillón, cama, mesa de galletas, mesa ratona, silla, sillón chico, tele con mueble, **ascensor**, **puerta al patio**, heladera, cocina, lámpara, planta con flores, radio, estante, alfombra y ventana.
   - **Navidad (8):** árbol, chimenea, Papá Noel, muñeco de nieve, regalos, trineo, corona navideña y guirnalda de luces.
   - **Halloween (8):** calabaza, fantasma, lápida, escoba mágica, gato negro, telaraña, caldero y monstruo.
   - **Mascotas (8):** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero.
-  - **Fiesta (5):** torta, globos, piñata, banderines y parlante.
+  - **Fiesta (7):** torta, globos, piñata, banderines, parlante, hamburguesa y refresco.
   - **Patio (7):** hamaca, pileta con patito, parrilla, mesa con sombrilla, reposera, columpio y farol de jardín.
 - Tocá un objeto del catálogo y aparece; en modo Diseñar, tocá un mueble para **moverlo** y usar la barra de arriba: **duplicar, dar vuelta, agrandar, achicar y borrar**.
 - **El Patio:** es un lugar al aire libre con cielo, sol, nubes, cerco, césped y flores, con sus propios muebles y personajes. Se entra con el botón verde del sol (a la derecha), con la **puerta al patio** o con la puerta que está en el patio para volver a la casa.
@@ -95,23 +131,25 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 
 - **Instalables fijos:** en modo Jugar ya no se mueven los objetos instalados (ventana, estante, guirnaldas, puerta, ascensor, tele, cocina, heladera, columpio, parrilla, mesa con sombrilla, casita de perro, rascador): al tocarlos hacen su acción; sí se pueden mover los personajes, mascotas y muebles sueltos (sillón, sillas, camas, mesas, lámparas, plantas, radio, alfombras, etc.).
 - **Comida y refresco:** el paquete Fiesta suma **hamburguesa** y **refresco**. En modo Jugar, arrastralos hasta la boca de un personaje: come o bebe, hace su sonido y la comida desaparece. Se pueden volver a agregar desde el catálogo.
-- 
+
 ---
 
 ## Para adultos: notas técnicas
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
-- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio y la casa armada (pisos, muebles y personajes). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v1.5`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
-- **Cámara y mundo**: el barrio (`barrio.js`) es un mundo de 3200 px que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso. El estado de la casa (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`).
+- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche y clima) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz). El APK de Android no declara ningún permiso.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v3.2`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **Cámara y mundo**: el barrio (`barrio-iso.js` + `barrio.js`) es un mundo isométrico de 9600 px (múltiplo de 1600 para que las ondas cierren en la vuelta) que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso y también se usa para los 12 edificios editables (`params.edificio`). El estado de la casa y de cada edificio (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`); los edificios nuevos se agregan solos a los guardados viejos.
+- **Voz**: los cuentos, los minijuegos y el rincón de colorear usan `speechSynthesis` con la voz en español que tenga el dispositivo (si no hay, el juego sigue funcionando sin voz).
 - **Archivos**:
   - `index.html`, `css/estilo.css`, `css/fredoka.css`
-  - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 44 objetos y estado de la casa), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos)
-  - `js/escenas/inicio.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
-  - `sw.js`, `manifest.webmanifest`, `iconos/`, `capturas/`
+  - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 131 objetos en 18 paquetes y estado de la casa y edificios), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos)
+  - `js/escenas/inicio.js`, `cuentos.js`, `minijuegos.js`, `colorear.js`, `barrio-iso.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
+  - `sw.js`, `manifest.webmanifest`, `iconos/` (incluye `casita-chispa.ico` para el acceso directo de Windows), `capturas/`, `CHECKLIST.md` (registro del avance por etapas)
   - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
-- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
-- **Pantallas estiradas o 4:3**: el escenario adapta su `viewBox` al tamaño real de la ventana (agrega margen visible a los costados en celulares anchos o arriba/abajo en pantallas 4:3), así el fondo, la noche, la lluvia y la nieve cubren toda la pantalla sin franjas negras; la cámara de la casa y del barrio calcula sus límites según el ancho visible para no mostrar zonas vacías. Las franjas extra se pintan con el color de fondo de cada escena (`CC.fondo`).\n- **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
+- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); edificios nuevos: paquete en `muebles.js`, interior en `edificiosPorDefecto()` y fachada `iso...()` en `js/escenas/barrio-iso.js`; cuentos en `js/escenas/cuentos.js`; dibujos para colorear en `js/escenas/colorear.js`; frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
+- **Pantallas estiradas o 4:3**: el escenario adapta su `viewBox` al tamaño real de la ventana (agrega margen visible a los costados en celulares anchos o arriba/abajo en pantallas 4:3), así el fondo, la noche, la lluvia y la nieve cubren toda la pantalla sin franjas negras; la cámara de la casa y del barrio calcula sus límites según el ancho visible para no mostrar zonas vacías. Las franjas extra se pintan con el color de fondo de cada escena (`CC.fondo`).
+- **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
 
 ## Sobre el arte y los sprites
 

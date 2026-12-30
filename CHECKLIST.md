@@ -13,7 +13,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - [x] Centro Comercial (7 muebles, fachada, interior por defecto, probado y subido, SW v3.0)
 - [x] Tienda de ropa (7 muebles, fachada, interior por defecto, probado y subido, SW v3.1)
 - [x] Comida rápida (7 muebles, fachada, interior por defecto, probado y subido, SW v3.2)
-- [ ] Prueba final del barrio completo (recorrer, entrar a cada edificio nuevo, diseñar, 0 errores, capturas en `capturas/`, README/LEEME al día)
+- [x] Prueba final del barrio completo: 15 edificios en el barrio (12 editables), 7 nuevos probados de punta a punta (entrar, diseñar, agregar, persistir), guardado viejo migrado OK, SW v3.2 con 21 archivos sin faltantes, 0 errores, capturas 43-44, README y LEEME al día
 
 ## Datos del proyecto
 - Repo local: `E:\proyectos\casita-chispa` (público, `Pedvera/casita-chispa`, push a `main` → GitHub Pages en ~1 min).
@@ -41,4 +41,4 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 Mi Casa 404 · Salón 1000 · Heladería 1556 · Escuela 2150 · Hospital 2700 · Súper 3270 · Biblioteca 4040 · Comisaría 4600 · **Banco 5200 · Gasolinera 5770 · Minimercado 6340 · Almacén 6920 · Centro Comercial 7520 · Tienda 8100 · Comida rápida 8690** · fuente 9260.
 
 ## Registro de bloqueos / notas
-- (vacío)
+- Sin bloqueos. Todas las etapas (5: colorear con voz; edificios: Banco, Gasolinera, Minimercado, Almacén, Centro Comercial, Tienda de ropa, Comida rápida; prueba final) quedaron hechas, probadas y subidas a main. Automatización finalizada.

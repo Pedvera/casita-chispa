@@ -4,8 +4,8 @@ Guía rápida. La documentación completa (con capturas, notas técnicas y cómo
 
 ## En la PC
 
-1. Hacé doble clic en **`Jugar Casita Chispa.bat`** (o en **`index.html`**).
-2. Aparece la pantalla con el nombre **Casita Chispa** y el botón **¡Jugar!**: entrás al barrio.
+1. Hacé doble clic en **`Jugar Casita Chispa.bat`** (o en **`index.html`**), o en el acceso directo **Jugar Casita Chispa** del escritorio.
+2. Aparece la pantalla con el nombre **Casita Chispa** y dos botones: **¡Jugar!** (entrás al barrio) y **Cuentos** (cuentos con voz, minijuegos y rincón de colorear).
 3. No hace falta internet ni instalar nada. Se cierra con **Alt + F4**.
 
 ## En el celular
@@ -16,9 +16,15 @@ Guía rápida. La documentación completa (con capturas, notas técnicas y cómo
 
 ## Cómo moverse
 
-- **Barrio:** arrastrá el fondo, usá la rueda del mouse, las flechas de arriba o acercá el mouse a los bordes. El barrio da la vuelta y también tiene botones de **día/noche** y **clima** (sol, lluvia, nieve). Al tocar una casita se acerca con zoom antes de entrar.
-- **Mi Casa:** igual, pero además hay **puerta al patio**, **ascensor**, botones de piso, botón de **día/noche** (luna/sol) y botón de **clima** (sol, lluvia, nieve).
-- **Diseñar / Jugar:** en Mi Casa, “Diseñar” abre los 6 paquetes de muebles (Muebles, Navidad, Halloween, Mascotas, Fiesta, Patio) y permite mover, duplicar, voltear, agrandar, achicar y borrar; con **+** se agregan hasta 6 pisos.
+- **Barrio:** arrastrá el fondo, usá la rueda del mouse, las flechas de arriba o acercá el mouse a los bordes. El barrio da la vuelta y también tiene botones de **día/noche** y **clima** (sol, lluvia, nieve). Al tocar una casita se acerca con zoom antes de entrar. Hay **15 edificios**: Mi Casa, Salón Mágico, Heladería y 12 editables (Escuela, Hospital, Supermercado, Biblioteca, Comisaría, Banco, Gasolinera, Minimercado, Almacén, Centro Comercial, Tienda de ropa y Comida rápida).
+- **Mi Casa y los 12 edificios editables:** además de Mi Casa, cada edificio tiene su interior para jugar y diseñar: **puerta al patio** y **ascensor** en Mi Casa, botones de piso, **día/noche** y **clima**.
+- **Diseñar / Jugar:** “Diseñar” abre los paquetes de muebles (en Mi Casa: Muebles, Navidad, Halloween, Mascotas, Fiesta y Patio; en cada edificio: Muebles, Fiesta y el paquete propio del edificio) y permite mover, duplicar, voltear, agrandar, achicar y borrar; con **+** se agregan hasta 6 pisos.
+
+## Cuentos, minijuegos y colorear
+
+- **Cuentos:** tocá **Cuentos** en la pantalla de inicio. Poné tu nombre, leé o escuchá los 4 cuentos (botón **Leer** o tocando una línea), cambiá entre **MAYÚSCULA y minúscula** con **Aa**, respondé la pregunta y ganá estrellas y palabras nuevas. *¿Qué hace Lía?* es una aventura con decisiones.
+- **Minijuegos:** desde Cuentos → **Minijuegos**: Atrapa la sílaba, Palabras que crecen, Letra perdida y Ordena la oración. Cada uno completo da una medalla (y una estrella más).
+- **Colorear:** desde Cuentos → **Colorear**: 8 dibujos para pintar con 12 colores; la voz dice el nombre de cada color (se prende/apaga con **Voz sí / Voz no**) y cada dibujo completo da +1 estrella.
 
 ## Atajos y botones
 
