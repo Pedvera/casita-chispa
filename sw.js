@@ -1,5 +1,5 @@
 /* Casita Chispa — service worker: guarda el juego en el celular para jugar sin conexión */
-const CACHE = 'violeta-world-v4.0';
+const CACHE = 'violeta-world-v4.1';
 const ARCHIVOS = [
   './', './index.html', './manifest.webmanifest',
   './css/estilo.css', './css/fredoka.css',

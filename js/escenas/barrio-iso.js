@@ -246,6 +246,47 @@
       <circle cx="-26" cy="-148" r="6" fill="#CFF1F3"/><circle cx="26" cy="-138" r="5" fill="#CFF1F3"/></g>`;
   }
 
+  // ---------------------------------------------------------------- fondo lejano (skyline de ciudad + colinas), con parallax
+  function torreFondo(x, w, h, col, colV, techo) {
+    const y0 = 640 - h;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h + 24}" rx="7" fill="${col}"/>`;
+    if (techo === 'pico') s += `<path d="M${x - 5} ${y0 + 2} L${x + w / 2} ${y0 - 28} L${x + w + 5} ${y0 + 2} Z" fill="${colV}"/><rect x="${x + w / 2 - 2}" y="${y0 - 44}" width="4" height="20" rx="2" fill="${colV}"/>`;
+    else if (techo === 'escalon') s += `<rect x="${x + w * 0.22}" y="${y0 - 20}" width="${w * 0.56}" height="26" rx="6" fill="${col}"/><rect x="${x + w * 0.36}" y="${y0 - 36}" width="${w * 0.28}" height="20" rx="5" fill="${col}"/>`;
+    else s += `<rect x="${x - 5}" y="${y0 - 9}" width="${w + 10}" height="14" rx="6" fill="${colV}"/>`;
+    const paso = 17, vw = 8, vh = 12, cols = Math.max(1, Math.floor((w - 10) / paso));
+    const offX = x + (w - (cols * paso - (paso - vw))) / 2;
+    for (let fy = y0 + 16; fy < 622; fy += 23) {
+      for (let c = 0; c < cols; c++) s += `<rect x="${(offX + c * paso).toFixed(1)}" y="${fy.toFixed(0)}" width="${vw}" height="${vh}" rx="2.5" fill="${colV}" opacity=".8"/>`;
+    }
+    return s;
+  }
+  function skyline() {
+    const T = [
+      [6, 92, 196, 0, 'techo'], [104, 62, 142, 1, 'pico'], [172, 112, 252, 4, 'escalon'], [290, 68, 158, 2, 'techo'], [364, 98, 216, 3, 'pico'], [468, 58, 132, 5, 'techo'], [532, 124, 286, 0, 'escalon'], [662, 64, 168, 6, 'techo'], [732, 92, 228, 1, 'pico'], [830, 72, 150, 7, 'techo'], [908, 110, 262, 2, 'escalon'], [1024, 62, 164, 4, 'techo'], [1092, 94, 206, 3, 'pico'], [1192, 68, 140, 5, 'techo'], [1266, 102, 232, 0, 'escalon'], [1374, 64, 150, 6, 'pico'], [1444, 62, 122, 7, 'techo'], [1512, 72, 172, 1, 'pico'],
+    ];
+    const cols = [['#BFDDF5', '#8FBFE8'], ['#F7CBDC', '#E79BBB'], ['#FBE6B0', '#EBCB7A'], ['#CDEBD6', '#96CFAA'], ['#DCD0F8', '#B6A0EA'], ['#FFD8C2', '#F0AE8E'], ['#C7E6F0', '#8CC7DA'], ['#F3D9F0', '#DDA6D6']];
+    let s = '<g class="skyline">';
+    T.forEach(t => { s += torreFondo(t[0], t[1], t[2], cols[t[3]][0], cols[t[3]][1], t[4]); });
+    // techitos extra: tanques de agua y antenas
+    s += '<rect x="566" y="326" width="22" height="16" rx="4" fill="#8FBFE8"/><rect x="572" y="310" width="10" height="18" rx="3" fill="#8FBFE8"/><rect x="948" y="344" width="4" height="26" rx="2" fill="#EBCB7A"/><circle cx="950" cy="342" r="5" fill="#FF6B57"/>';
+    return s + '</g>';
+  }
+  function arbolFondo(x, y, s, tono) {
+    return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-28" width="8" height="34" rx="4" fill="#A9794C"/><circle cx="0" cy="-46" r="23" fill="${tono}"/><circle cx="-15" cy="-34" r="15" fill="${tono}"/><circle cx="15" cy="-34" r="16" fill="${tono}"/><circle cx="-6" cy="-58" r="12" fill="#7FD37B" opacity=".85"/></g>`;
+  }
+  function casitaFondo(x, y, s, pared, techo) {
+    return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-34" width="44" height="40" rx="5" fill="${pared}"/><path d="M-28 -32 L0 -56 L28 -32 Z" fill="${techo}"/><rect x="-7" y="-20" width="14" height="24" rx="3" fill="#FFF7E8"/><rect x="10" y="-26" width="8" height="8" rx="2" fill="#CFF1F3"/></g>`;
+  }
+  function colinas() {
+    let s = '<g class="colinas">';
+    s += `<path d="M0 540 Q200 492 400 528 T800 534 T1200 518 T1600 540 V672 H0 Z" fill="#A6E19E"/>`;
+    s += arbolFondo(70, 530, 0.62, '#63BE68') + arbolFondo(250, 514, 0.55, '#57B15F') + arbolFondo(430, 526, 0.6, '#6AC56E') + arbolFondo(610, 536, 0.52, '#63BE68') + casitaFondo(760, 536, 0.9, '#FFF1D6', '#FF8FB8') + arbolFondo(900, 536, 0.58, '#57B15F') + arbolFondo(1080, 524, 0.6, '#6AC56E') + casitaFondo(1215, 524, 0.85, '#F3ECFB', '#8A6BE0') + arbolFondo(1360, 526, 0.62, '#63BE68') + arbolFondo(1510, 536, 0.55, '#57B15F');
+    s += `<path d="M0 580 Q200 550 400 578 T800 574 T1200 584 T1600 580 V682 H0 Z" fill="#7BCF76"/>`;
+    [[30, 596, 0.66, '#57B85C'], [150, 588, 0.5, '#6FCB6A'], [300, 590, 0.58, '#57B85C'], [520, 584, 0.62, '#6FCB6A'], [690, 592, 0.5, '#57B85C'], [980, 584, 0.6, '#57B85C'], [1150, 590, 0.56, '#6FCB6A'], [1320, 588, 0.64, '#4BAE52'], [1460, 592, 0.52, '#6FCB6A']].forEach(t => { s += arbolFondo(t[0], t[1], t[2], t[3]); });
+    [[210, 604, '#FF8FB8'], [640, 600, '#FFC83D'], [1050, 602, '#FF6B57'], [1410, 604, '#FFC83D']].forEach(f => { s += `<circle cx="${f[0]}" cy="${f[1]}" r="5" fill="${f[2]}"/><circle cx="${f[0] + 12}" cy="${f[1] + 4}" r="4" fill="${f[2]}" opacity=".8"/>`; });
+    return s + '</g>';
+  }
+
   function html() {
     const L = 9600;
     // ondas periódicas cada 1600 px (L es múltiplo de 1600 → el mundo cierra al dar la vuelta)
@@ -278,5 +319,5 @@
       <g data-gato-hub="1" role="button" tabindex="0" aria-label="Acariciar al gatito">${A.gatito(1340, 872, 0.92)}</g>`;
   }
 
-  CC.BarrioIso = { html, fichasCrew: null };
+  CC.BarrioIso = { html, skyline, colinas, fichasCrew: null };
 })();

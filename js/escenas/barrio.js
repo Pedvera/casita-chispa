@@ -353,6 +353,10 @@
     if (!raizRef) return;
     const base = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO;
     raizRef.querySelectorAll('.mundo-copia').forEach((g, k) => { g.setAttribute('transform', `translate(${((k - 1) * L_MUNDO - base).toFixed(1)} 0)`); });
+    // parallax: skyline de ciudad (lejos, más lento) y colinas con arbolitos (medio)
+    const ANCHO_FONDO = 1600, offLejos = (base * 0.18) % ANCHO_FONDO, offMedio = (base * 0.42) % ANCHO_FONDO;
+    raizRef.querySelectorAll('.capa-lejos').forEach((g, k) => { g.setAttribute('transform', `translate(${(k * ANCHO_FONDO - ANCHO_FONDO - offLejos).toFixed(1)} 0)`); });
+    raizRef.querySelectorAll('.capa-medio').forEach((g, k) => { g.setAttribute('transform', `translate(${(k * ANCHO_FONDO - ANCHO_FONDO - offMedio).toFixed(1)} 0)`); });
     const dots = raizRef.querySelectorAll('.punto-mapa');
     const act = Math.floor(base / (L_MUNDO / 3) + 0.0001) % 3;
     dots.forEach((d, i) => { d.setAttribute('fill', i === act ? '#FF6B57' : '#D9C4A3'); d.setAttribute('r', i === act ? 8 : 6); });
@@ -431,8 +435,12 @@
       const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${CC.BarrioIso ? CC.BarrioIso.html() : mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
       <g class="escena-barrio${mm.noche ? ' barrio-noche' : ''}${mm.clima === 1 ? ' clima-lluvia' : mm.clima === 2 ? ' clima-nieve' : ''}">
-        <rect width="1600" height="900" fill="#8FD7F2"/>
-        <rect y="560" width="1600" height="140" fill="#A9E2F5" opacity=".5"/>
+        <defs>
+          <linearGradient id="grad-cielo-b" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5FBBEF"/><stop offset=".42" stop-color="#8FD7F2"/><stop offset=".7" stop-color="#C4ECF8"/><stop offset="1" stop-color="#E3F6FB"/>
+          </linearGradient>
+        </defs>
+        <rect x="-600" y="0" width="2800" height="900" fill="url(#grad-cielo-b)"/>
         <g class="anim-girar-lento" style="transform-origin: 1240px 168px">
           ${Array.from({ length: 12 }, (_, k) => `<rect x="1234" y="58" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`).join('')}
         </g>
@@ -440,6 +448,8 @@
         <g class="anim-flotar"><g transform="translate(104 306)">${A.nube(0, 0, 0.56, '#FFFFFF', 0.9)}</g></g>
         <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(610 150)">${A.nube(0, 0, 0.58)}</g></g>
         <g class="anim-flotar" style="animation-delay:-3.4s"><g transform="translate(1062 262)">${A.nube(0, 0, 0.52, '#FFFFFF', 0.85)}</g></g>
+        <g id="fondo-lejos">${[0, 1, 2].map(() => `<g class="capa-lejos">${CC.BarrioIso && CC.BarrioIso.skyline ? CC.BarrioIso.skyline() : ''}</g>`).join('')}</g>
+        <g id="fondo-medio">${[0, 1, 2].map(() => `<g class="capa-medio">${CC.BarrioIso && CC.BarrioIso.colinas ? CC.BarrioIso.colinas() : ''}</g>`).join('')}</g>
         <rect id="cielo-noche" x="-600" y="0" width="2800" height="1000" fill="#27356A"/>
         <g id="estrellas-barrio" fill="#FFF3C4">${Array.from({ length: 34 }, (_, k) => `<circle cx="${(k * 173 + 40) % 1560}" cy="${30 + ((k * 97) % 430)}" r="${2 + (k % 3)}"/>`).join('')}</g>
         <g class="luna-barrio"><circle cx="1240" cy="168" r="62" fill="#FFF3C4"/><circle cx="1214" cy="152" r="54" fill="#27356A"/><circle cx="1300" cy="210" r="10" fill="#FFE08A"/></g>
