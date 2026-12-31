@@ -257,7 +257,7 @@
   let camX = 0, bordeCam = 0, rafCam = null, arrastreCam = null, entrando = false;
 
   function fichasCrew() {
-    const centros = [190, 378, 566, 754];
+    const centros = [384, 572, 760, 948];
     let s = '';
     CC.estado.crew.forEach((cfg, i) => {
       const cx = centros[i];
@@ -540,6 +540,14 @@
         ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
         ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}
         <g id="botones-cielo">${botonesCieloHTML()}</g>
+        <g id="cartel-zona" transform="translate(22 824)" pointer-events="none">
+          <rect x="0" y="6" width="300" height="62" rx="24" fill="#D9C4A3"/>
+          <rect x="0" y="0" width="300" height="62" rx="24" fill="#FFF7E8"/>
+          <circle cx="36" cy="31" r="23" fill="#FF8FB8"/>
+          <g transform="translate(36 31)"><path d="M-12 2 L0 -9 L12 2" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-9" y="1" width="18" height="11" rx="3" fill="#FFFDF8"/><rect x="-3" y="5" width="6" height="7" rx="2" fill="#FF8FB8"/></g>
+          <text x="70" y="29" font-size="25" font-weight="700" fill="${C.tinta}">Barrio Violeta</text>
+          <text x="70" y="49" font-size="14" font-weight="600" fill="#9A7B55">Mundo redondo · 15 lugares</text>
+        </g>
         ${CC.htmlControles({})}
         <g id="minimapa">${minimapaHTML()}</g>
         ${CC.botonUI({ x: 1552, y: 862, r: 26, fill: '#FFF7E8', labio: '#D9C4A3', icono: 'mapa', accion: 'mapa', etiqueta: 'Mostrar u ocultar el minimapa del mundo redondo' })}

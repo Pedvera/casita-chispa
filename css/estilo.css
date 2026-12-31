@@ -399,3 +399,42 @@ body {
 /* Violeta's World — minimapa circular del barrio */
 .mm-edif { cursor: pointer; }
 .mm-edif:hover .mm-punto { stroke: #2E2545; }
+
+/* Violeta's World — ambiente vivo del barrio: vecinos y mascotas paseando, pájaros y mariposas */
+.ped-viaja, .pajaro-viaja, .mariposa-viaja { animation: ambienteViaja 90s linear infinite; }
+.ped-vuelve, .pajaro-vuelve, .mariposa-vuelve { animation: ambienteVuelve 90s linear infinite; }
+@keyframes ambienteViaja { from { transform: translateX(-110px); } to { transform: translateX(9700px); } }
+@keyframes ambienteVuelve { from { transform: translateX(9700px); } to { transform: translateX(-110px); } }
+.ped-a { animation-duration: 96s; animation-delay: -22s; }
+.ped-b { animation-duration: 108s; animation-delay: -61s; }
+.ped-c { animation-duration: 102s; animation-delay: -74s; }
+.ped-d { animation-duration: 122s; animation-delay: -33s; }
+.ped-e { animation-duration: 74s; animation-delay: -18s; }
+.ped-f { animation-duration: 66s; animation-delay: -47s; }
+.pajaro-a { animation-duration: 58s; animation-delay: -12s; }
+.pajaro-b { animation-duration: 70s; animation-delay: -38s; }
+.pajaro-c { animation-duration: 64s; animation-delay: -25s; }
+.pajaro-d { animation-duration: 76s; animation-delay: -55s; }
+.mariposa-a { animation-duration: 130s; animation-delay: -20s; }
+.mariposa-b { animation-duration: 150s; animation-delay: -70s; }
+.mariposa-c { animation-duration: 140s; animation-delay: -105s; }
+.mariposa-d { animation-duration: 118s; animation-delay: -40s; }
+.ped-pierna, .ped-cola, .pajaro-alas, .mariposa-alas, .mariposa-flota, .ped-cuerpo { transform-box: fill-box; }
+.ped-pierna-a { transform-origin: 50% 0%; animation: pedPasoA .46s ease-in-out infinite alternate; }
+.ped-pierna-b { transform-origin: 50% 0%; animation: pedPasoB .46s ease-in-out infinite alternate; }
+@keyframes pedPasoA { from { transform: rotate(-17deg); } to { transform: rotate(17deg); } }
+@keyframes pedPasoB { from { transform: rotate(17deg); } to { transform: rotate(-17deg); } }
+.ped-cuerpo { transform-origin: 50% 100%; animation: pedBrinco .46s ease-in-out infinite alternate; }
+@keyframes pedBrinco { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-1.6px) rotate(1.5deg); } }
+.ped-cola { transform-origin: 100% 100%; animation: pedCola .32s ease-in-out infinite alternate; }
+@keyframes pedCola { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+.pajaro-alas { transform-origin: 50% 60%; animation: pajaroAleteo .3s ease-in-out infinite alternate; }
+@keyframes pajaroAleteo { from { transform: scaleY(1); } to { transform: scaleY(.42); } }
+.mariposa-flota { animation: mariposaFlota 2.4s ease-in-out infinite alternate; }
+@keyframes mariposaFlota { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+.mariposa-alas { transform-origin: 50% 50%; animation: mariposaAleteo .22s ease-in-out infinite alternate; }
+@keyframes mariposaAleteo { from { transform: scaleX(1); } to { transform: scaleX(.38); } }
+@media (prefers-reduced-motion: reduce) {
+  .ped-pierna-a, .ped-pierna-b, .ped-cuerpo, .ped-cola, .pajaro-alas, .mariposa-flota, .mariposa-alas { animation: none; }
+  .peatones-barrio, .pajaros-barrio, .mariposas-barrio { display: none; }
+}

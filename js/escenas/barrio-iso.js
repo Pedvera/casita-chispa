@@ -414,6 +414,64 @@
       <circle cx="26" cy="-6" r="11" fill="#2E2545"/><circle cx="26" cy="-6" r="5" fill="#C9CEDC"/>`;
   }
 
+  // ---------------------------------------------------------------- ambiente vivo: vecinos, mascotas, pájaros y mariposas
+  function vecinoIso(o) {
+    const piel = o.piel || '#F9C9A2', pelo = o.pelo || '#5B3A29', ropa = o.ropa || '#FF8FB8', pant = o.pant || '#5AB8F0', zapatos = o.zapatos || '#2E2545';
+    let peloHTML = '';
+    if (o.estilo === 'corta') peloHTML = `<path d="M-14 -56 Q-14 -72 0 -72 Q14 -72 14 -56 Q6 -64 -14 -56 Z" fill="${pelo}"/>`;
+    else if (o.estilo === 'rodete') peloHTML = `<path d="M-15 -54 Q-16 -72 0 -72 Q16 -72 15 -54 Q0 -66 -15 -54 Z" fill="${pelo}"/><circle cx="0" cy="-74" r="7" fill="${pelo}"/>`;
+    else if (o.estilo === 'larga') peloHTML = `<path d="M-15 -54 Q-16 -72 0 -72 Q16 -72 15 -54 L14 -38 Q8 -48 6 -56 Q-4 -50 -15 -38 Z" fill="${pelo}"/>`;
+    else if (o.estilo === 'gorra') peloHTML = `<path d="M-14 -58 Q-14 -72 0 -72 Q14 -72 14 -58 Z" fill="${pelo}"/><path d="M-16 -58 Q0 -66 18 -58 L26 -54 Q18 -50 12 -52 L-16 -52 Z" fill="${o.gorra || '#FF6B57'}"/>`;
+    else if (o.estilo === 'abuelo') peloHTML = `<path d="M-14 -56 Q-12 -68 -4 -68 Q-8 -62 -10 -54 Z M14 -56 Q12 -68 4 -68 Q8 -62 10 -54 Z" fill="${pelo}"/><path d="M-7 -47 Q0 -43 7 -47" stroke="${pelo}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    const dress = !!o.vestido;
+    return `<g><ellipse cx="0" cy="2" rx="16" ry="5" fill="#1E1830" opacity=".16"/>
+      <g class="ped-pierna ped-pierna-a"><rect x="-8" y="-22" width="7" height="19" rx="3.5" fill="${dress ? piel : pant}"/><ellipse cx="-4.5" cy="-3" rx="6" ry="3.5" fill="${zapatos}"/></g>
+      <g class="ped-pierna ped-pierna-b"><rect x="2" y="-22" width="7" height="19" rx="3.5" fill="${dress ? piel : pant}"/><ellipse cx="5.5" cy="-3" rx="6" ry="3.5" fill="${zapatos}"/></g>
+      <g class="ped-cuerpo">
+        ${dress ? `<path d="M-11 -46 L11 -46 L17 -18 L-17 -18 Z" fill="${ropa}"/><rect x="-10" y="-48" width="20" height="14" rx="7" fill="${ropa}"/>` : `<rect x="-12" y="-48" width="24" height="28" rx="9" fill="${ropa}"/><rect x="-15" y="-44" width="8" height="18" rx="4" fill="${ropa}"/><rect x="7" y="-44" width="8" height="18" rx="4" fill="${ropa}"/>`}
+        <circle cx="-14" cy="-28" r="4.5" fill="${piel}"/><circle cx="14" cy="-28" r="4.5" fill="${piel}"/>
+        <circle cx="0" cy="-56" r="14.5" fill="${piel}"/>
+        ${peloHTML}
+        <circle cx="-5" cy="-56" r="1.9" fill="#2B2233"/><circle cx="6" cy="-56" r="1.9" fill="#2B2233"/>
+        <path d="M-3 -48 Q1.5 -44 6 -48" stroke="#7A3342" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="-9.5" cy="-50" r="2.4" fill="#FF6F95" opacity=".55"/><circle cx="10.5" cy="-50" r="2.4" fill="#FF6F95" opacity=".55"/>
+      </g></g>`;
+  }
+  function perritoIso(col, col2) {
+    col = col || '#E7B07A'; col2 = col2 || '#B9793F';
+    return `<g><ellipse cx="0" cy="2" rx="20" ry="5" fill="#1E1830" opacity=".15"/>
+      <g class="ped-cola"><path d="M-15 -22 Q-30 -30 -26 -44" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+      <g class="ped-pierna ped-pierna-a"><rect x="-13" y="-16" width="6" height="16" rx="3" fill="${col2}"/></g>
+      <g class="ped-pierna ped-pierna-b"><rect x="8" y="-16" width="6" height="16" rx="3" fill="${col2}"/></g>
+      <g class="ped-cuerpo">
+        <rect x="-17" y="-32" width="36" height="21" rx="10" fill="${col}"/>
+        <circle cx="16" cy="-36" r="12" fill="${col}"/><ellipse cx="27" cy="-33" rx="7" ry="5" fill="#FFE9CF"/>
+        <path d="M8 -44 L10 -58 L18 -47 Z" fill="${col2}"/><path d="M18 -46 L24 -58 L27 -43 Z" fill="${col2}"/>
+        <circle cx="14" cy="-38" r="2" fill="#2B2233"/><circle cx="14.6" cy="-38.7" r=".7" fill="#fff"/><circle cx="24" cy="-38" r="2" fill="#2B2233"/>
+        <ellipse cx="34" cy="-34" rx="3.5" ry="2.8" fill="#2B2233"/>
+        <path d="M26 -24 Q30 -20 34 -24" stroke="#FF6B57" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g></g>`;
+  }
+  function gatitoIso(col, col2) {
+    col = col || '#C9CEDC'; col2 = col2 || '#9AA2B6';
+    return `<g><ellipse cx="0" cy="2" rx="16" ry="4.5" fill="#1E1830" opacity=".15"/>
+      <g class="ped-cola"><path d="M-12 -18 Q-26 -22 -24 -36" stroke="${col}" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>
+      <g class="ped-pierna ped-pierna-a"><rect x="-10" y="-12" width="5" height="12" rx="2.5" fill="${col2}"/></g>
+      <g class="ped-pierna ped-pierna-b"><rect x="6" y="-12" width="5" height="12" rx="2.5" fill="${col2}"/></g>
+      <g class="ped-cuerpo"><rect x="-13" y="-26" width="28" height="17" rx="8.5" fill="${col}"/>
+        <circle cx="13" cy="-28" r="10" fill="${col}"/><path d="M5 -34 L7 -44 L12 -36 Z" fill="${col}"/><path d="M13 -36 L18 -44 L21 -33 Z" fill="${col}"/>
+        <circle cx="10" cy="-29" r="1.7" fill="#2B2233"/><circle cx="18" cy="-29" r="1.7" fill="#2B2233"/><path d="M12 -25 Q14 -23 16 -25" stroke="#7A3342" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M21 -27 L35 -31 M21 -23 L34 -19" stroke="${col2}" stroke-width="1.6" opacity=".8"/></g></g>`;
+  }
+  function pajaroIso(col) {
+    col = col || '#58658C';
+    return `<g class="pajaro-alas"><path d="M-13 -2 Q-7 -12 0 0 Q7 -12 13 -2" stroke="${col}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="1" r="3" fill="${col}"/></g>`;
+  }
+  function mariposaIso(col, col2) {
+    col = col || '#FF8FB8'; col2 = col2 || '#FFC83D';
+    return `<g class="mariposa-alas"><path d="M0 0 C-14 -16 -26 -8 -20 4 C-16 12 -6 8 0 2 Z" fill="${col}"/><path d="M0 0 C14 -16 26 -8 20 4 C16 12 6 8 0 2 Z" fill="${col}"/><path d="M0 2 C-10 8 -18 16 -10 18 C-4 18 -1 10 0 4 Z" fill="${col2}"/><path d="M0 2 C10 8 18 16 10 18 C4 18 1 10 0 4 Z" fill="${col2}"/><ellipse cx="0" cy="2" rx="2.2" ry="7" fill="#3B3350"/><path d="M-1 -4 Q-6 -12 -9 -11 M1 -4 Q6 -12 9 -11" stroke="#3B3350" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+  }
+
   function html() {
     const L = 9600;
     // ondas periódicas cada 1600 px (L es múltiplo de 1600 → el mundo cierra al dar la vuelta)
@@ -451,12 +509,32 @@
         <g class="auto-viaja auto-izq auto-c"><g transform="translate(0 846) scale(-.66 .66)">${autoIso('#5AB8F0', '#2F8FD0')}</g></g>
         <g class="auto-viaja auto-izq auto-d"><g transform="translate(0 844) scale(-.62 .62)">${autoIso('#74C365', '#57A44A')}</g></g>
       </g>
+      <g class="peatones-barrio">
+        <g class="ped-viaja ped-a"><g transform="translate(0 794)">${vecinoIso({ piel: '#F9C9A2', pelo: '#FF7FB0', estilo: 'larga', ropa: '#FF8FB8', zapatos: '#FFF7E8' })}</g></g>
+        <g class="ped-viaja ped-b"><g transform="translate(0 793) scale(.94)">${vecinoIso({ piel: '#C98B5E', pelo: '#2E2545', estilo: 'gorra', gorra: '#5AB8F0', ropa: '#FFC83D', pant: '#2EC4B6', zapatos: '#FFF7E8' })}</g></g>
+        <g class="ped-vuelve ped-c"><g transform="translate(0 795) scale(-.95 .95)">${vecinoIso({ piel: '#F3DCC0', pelo: '#C9C2E0', estilo: 'rodete', vestido: true, ropa: '#74C365', zapatos: '#8A6BE0' })}</g></g>
+        <g class="ped-vuelve ped-d"><g transform="translate(0 794) scale(-.96 .96)">${vecinoIso({ piel: '#E7B58A', pelo: '#FFF7E8', estilo: 'abuelo', ropa: '#FF9F43', pant: '#58658C', zapatos: '#3B3350' })}</g></g>
+        <g class="ped-viaja ped-e"><g transform="translate(0 797)">${perritoIso('#E7B07A', '#B9793F')}</g></g>
+        <g class="ped-vuelve ped-f"><g transform="translate(0 796) scale(-.95 .95)">${gatitoIso('#C9CEDC', '#9AA2B6')}</g></g>
+      </g>
       <g class="plaza-barrio">
         ${[760, 1370, 2000, 2520, 2880, 3760, 4700, 5340, 5920, 6480, 7060, 7660, 8240, 8820].map(x => farolIso(x, 880, 1)).join('')}
         ${[[820, '#FF9F43', '#E07C22'], [1405, '#FF8FB8', '#E36C98'], [3845, '#8A6BE0', '#6648BF'], [5000, '#2EC4B6', '#178F84'], [6700, '#FF9F43', '#E07C22'], [9040, '#FF8FB8', '#E36C98']].map(b => bancoIso(b[0], 881, 0.9, b[1], b[2])).join('')}
         ${estanqueIso(1880, 876, 0.82, '#FFE08A')}${estanqueIso(6070, 876, 0.82, '#FFF7E8')}${estanqueIso(9480, 876, 0.82, '#FFE08A')}
         ${[[150, 130, '#FF8FB8'], [2280, 140, '#FFC83D'], [3430, 130, '#FF8FB8'], [5180, 130, '#B9A2F2'], [6820, 130, '#FFC83D'], [8640, 130, '#FF8FB8']].map(c2 => canteroIso(c2[0], 886, c2[1], c2[2])).join('')}
         ${[[70, 890, '#FFC83D'], [420, 890, '#FF8FB8'], [1240, 888, '#FFC83D'], [1560, 890, '#B9A2F2'], [1700, 890, '#FF8FB8'], [2120, 890, '#FFC83D'], [2630, 888, '#FF8FB8'], [2950, 890, '#FFC83D'], [3260, 890, '#B9A2F2'], [3650, 888, '#FF8FB8'], [4050, 890, '#FFC83D'], [4530, 890, '#FF8FB8'], [5100, 890, '#FFC83D'], [5580, 888, '#FF8FB8'], [5860, 890, '#FFC83D'], [6400, 890, '#B9A2F2'], [6900, 888, '#FF8FB8'], [7320, 890, '#FFC83D'], [7880, 890, '#FF8FB8'], [8480, 888, '#FFC83D'], [8760, 890, '#B9A2F2'], [9120, 890, '#FF8FB8'], [9330, 890, '#FFC83D']].map(m => matita(m[0], m[1], m[2])).join('')}
+      </g>
+      <g class="pajaros-barrio" pointer-events="none">
+        <g class="pajaro-viaja pajaro-a"><g transform="translate(0 178)">${pajaroIso('#58658C')}</g></g>
+        <g class="pajaro-viaja pajaro-b"><g transform="translate(0 228) scale(.8)">${pajaroIso('#FF6B9E')}</g></g>
+        <g class="pajaro-vuelve pajaro-c"><g transform="translate(0 204) scale(-.9 .9)">${pajaroIso('#8A6BE0')}</g></g>
+        <g class="pajaro-viaja pajaro-d"><g transform="translate(0 286) scale(.72)">${pajaroIso('#E0A31C')}</g></g>
+      </g>
+      <g class="mariposas-barrio" pointer-events="none">
+        <g class="mariposa-viaja mariposa-a"><g transform="translate(0 846)"><g class="mariposa-flota">${mariposaIso('#FF8FB8', '#FFC83D')}</g></g></g>
+        <g class="mariposa-vuelve mariposa-b"><g transform="translate(0 856) scale(-.85 .85)"><g class="mariposa-flota" style="animation-delay:-.8s">${mariposaIso('#5AB8F0', '#FFF7E8')}</g></g></g>
+        <g class="mariposa-viaja mariposa-c"><g transform="translate(0 862) scale(.9)"><g class="mariposa-flota" style="animation-delay:-1.5s">${mariposaIso('#8A6BE0', '#FFE08A')}</g></g></g>
+        <g class="mariposa-vuelve mariposa-d"><g transform="translate(0 850) scale(-.8 .8)"><g class="mariposa-flota" style="animation-delay:-.4s">${mariposaIso('#FFC83D', '#FF6B57')}</g></g></g>
       </g>
       <g transform="translate(1000 878)"><circle cx="0" cy="0" r="28" fill="#57B85C"/><circle cx="42" cy="8" r="22" fill="#6FCB6A"/><circle cx="-32" cy="10" r="18" fill="#6FCB6A"/><circle cx="-6" cy="-13" r="9" fill="#FF8FB8"/><circle cx="-6" cy="-13" r="3.5" fill="#FFE08A"/></g>
       <g class="crew-hub">${''}</g>
