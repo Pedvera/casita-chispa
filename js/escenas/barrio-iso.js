@@ -14,7 +14,7 @@
   function bld(o) {
     const { bx, by, A: a, B: b, H, cL, cR, cT } = o;
     const rcx = ((b - a) * K / 2), rcy = (-(a + b) * S / 2 - H);
-    let s = `<g transform="translate(${bx} ${by})">`;
+    let s = `<g transform="translate(${bx} ${by}) scale(${o.k || 1})">`;
     s += `<ellipse cx="${rcx.toFixed(0)}" cy="10" rx="${((a + b) * K * 0.58).toFixed(0)}" ry="${((a + b) * 0.12 + 14).toFixed(0)}" fill="#1E1830" opacity=".14"/>`;
     s += `<path d="M0 0 L${(-a * K).toFixed(1)} ${(-a * S).toFixed(1)} L${(-a * K).toFixed(1)} ${(-a * S - H).toFixed(1)} L0 ${-H} Z" fill="${cL}"/>`;
     s += `<path d="M0 0 L${(b * K).toFixed(1)} ${(-b * S).toFixed(1)} L${(b * K).toFixed(1)} ${(-b * S - H).toFixed(1)} L0 ${-H} Z" fill="${cR}"/>`;
@@ -34,7 +34,8 @@
   }
 
   function edif(o) {
-    const px = o.bx + (o.B - o.A) * K / 2, py = o.by - (o.A + o.B) * S / 2 - o.H - 96;
+    const k = o.k || 1;
+    const px = o.bx + (o.B - o.A) * K / 2 * k, py = o.by - ((o.A + o.B) * S / 2 + o.H) * k - 96 - 18 * (k - 1);
     return `<g class="edificio" data-escena="${o.escena}"${o.edificio ? ` data-edificio="${o.edificio}"` : ''} role="button" tabindex="0" aria-label="${o.aria}"><g class="edificio-in">${bld(o)}${placa(px, py, o.nombre)}</g></g>`;
   }
 
@@ -50,93 +51,132 @@
   // ---------------------------------------------------------------- edificios isométricos
   function isoCasa() {
     return edif({
-      bx: 404, by: 772, A: 150, B: 150, H: 168, cL: '#FFF1D6', cR: '#F3DDB9', cT: '#FF6B57', icono: 'casa', nombre: 'Mi Casa', escena: 'casa', aria: 'Entrar a Mi Casa',
+      k: 1.16, bx: 404, by: 772, A: 150, B: 150, H: 168, cL: '#FFF1D6', cR: '#F3DDB9', cT: '#FF6B57', icono: 'casa', nombre: 'Mi Casa', escena: 'casa', aria: 'Entrar a Mi Casa',
       izq: (a, h) => `<rect x="16" y="${-h + 40}" width="38" height="40" rx="9" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><path d="M35 ${-h + 42} V${-h + 78} M18 ${-h + 60} H52" stroke="#FFF7E8" stroke-width="4"/>
-        <rect x="${a - 66}" y="-94" width="48" height="94" rx="17" fill="#2EC4B6"/><circle cx="${a - 30}" cy="-46" r="5" fill="#FFC83D"/><rect x="${a - 56}" y="-78" width="22" height="24" rx="6" fill="#CFF1F3"/>`,
+        <rect x="12" y="${-h + 82}" width="46" height="12" rx="6" fill="#FF9F43"/><circle cx="22" cy="${-h + 78}" r="6" fill="#74C365"/><circle cx="35" cy="${-h + 76}" r="7" fill="#FF8FB8"/><circle cx="48" cy="${-h + 78}" r="6" fill="#FFC83D"/>
+        <rect x="${a - 66}" y="-94" width="48" height="94" rx="17" fill="#2EC4B6"/><circle cx="${a - 30}" cy="-46" r="5" fill="#FFC83D"/><rect x="${a - 56}" y="-78" width="22" height="24" rx="6" fill="#CFF1F3"/>
+        <rect x="${a - 70}" y="-8" width="56" height="9" rx="4.5" fill="#D9C4A3"/>
+        <g transform="translate(${a - 82} -64)"><circle cx="0" cy="0" r="10" fill="#FFC83D" stroke="#FFF7E8" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#9A6A00">1</text></g>`,
       der: (b, h) => `<rect x="24" y="${-h + 48}" width="38" height="42" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><rect x="80" y="${-h + 48}" width="38" height="42" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/>
-        <rect x="16" y="${-h + 94}" width="56" height="11" rx="5.5" fill="#FF9F43"/><rect x="72" y="${-h + 94}" width="56" height="11" rx="5.5" fill="#FF9F43"/>
-        <circle cx="40" cy="${-h + 88}" r="8" fill="#74C365"/><circle cx="96" cy="${-h + 88}" r="8" fill="#74C365"/><circle cx="42" cy="${-h + 83}" r="4.5" fill="#FFC83D"/><circle cx="94" cy="${-h + 83}" r="4.5" fill="#FF8FB8"/>`,
-      techo: (a, b) => `<rect x="${a - 62}" y="24" width="32" height="34" rx="6" fill="#8A6BE0"/><rect x="${a - 67}" y="17" width="42" height="13" rx="6" fill="#A88FEF"/>${A.corazon(a * 0.45, b * 0.5, 13, '#FFE08A')}`,
+        <rect x="20" y="${-h + 90}" width="46" height="10" rx="5" fill="#FF9F43"/><rect x="76" y="${-h + 90}" width="46" height="10" rx="5" fill="#FF9F43"/>
+        <circle cx="30" cy="${-h + 86}" r="7" fill="#74C365"/><circle cx="44" cy="${-h + 84}" r="8" fill="#FF8FB8"/><circle cx="58" cy="${-h + 86}" r="6" fill="#FFC83D"/>
+        <circle cx="86" cy="${-h + 86}" r="7" fill="#FFC83D"/><circle cx="100" cy="${-h + 84}" r="8" fill="#74C365"/><circle cx="114" cy="${-h + 86}" r="6" fill="#FF8FB8"/>
+        <rect x="28" y="-56" width="24" height="11" rx="4" fill="#FFF7E8"/><rect x="86" y="-56" width="26" height="11" rx="4" fill="#FFF7E8"/>`,
+      techo: (a, b) => `<rect x="${a - 62}" y="24" width="32" height="34" rx="6" fill="#8A6BE0"/><rect x="${a - 67}" y="17" width="42" height="13" rx="6" fill="#A88FEF"/>
+        <circle cx="${a * 0.25}" cy="${b * 0.72}" r="17" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="6"/><path d="M${a * 0.25} ${b * 0.72 - 17} V${b * 0.72 + 17} M${a * 0.25 - 17} ${b * 0.72} H${a * 0.25 + 17}" stroke="#FFF7E8" stroke-width="5"/>
+        ${A.corazon(a * 0.34, b * 0.52, 15, '#FFE08A')}`,
     });
   }
   function isoSalon() {
     return edif({
-      bx: 1000, by: 748, A: 150, B: 140, H: 172, cL: '#FFE1EA', cR: '#FFD0DD', cT: '#FF8FB8', icono: 'tijeras', nombre: 'Salón Mágico', escena: 'salon', aria: 'Entrar al Salón Mágico',
+      k: 1.16, bx: 1000, by: 748, A: 150, B: 140, H: 172, cL: '#FFE1EA', cR: '#FFD0DD', cT: '#FF8FB8', icono: 'tijeras', nombre: 'Salón Mágico', escena: 'salon', aria: 'Entrar al Salón Mágico',
       izq: (a, h) => `${toldas(8, -h + 46, a - 16, 26, 6, '#FF6B57', '#FFF7E8')}
         <rect x="22" y="-92" width="46" height="92" rx="17" fill="#FFC83D"/><circle cx="58" cy="-44" r="5" fill="#2E2545"/>
-        <rect x="82" y="-124" width="52" height="62" rx="13" fill="#CFF1F3"/><circle cx="108" cy="-98" r="14" fill="#F9C9A2"/><path d="M92 -96 C92 -120 124 -120 124 -96 C116 -104 102 -106 92 -96 Z" fill="#FF7FB0"/>`,
+        <rect x="72" y="-112" width="12" height="112" rx="6" fill="#FFF7E8" stroke="#E36C98" stroke-width="4"/><path d="M72 -100 L84 -86 M72 -76 L84 -62 M72 -52 L84 -38 M72 -28 L84 -14" stroke="#FF6B57" stroke-width="4"/>
+        <rect x="98" y="-124" width="44" height="62" rx="13" fill="#CFF1F3"/><circle cx="120" cy="-98" r="14" fill="#F9C9A2"/><path d="M104 -96 C104 -120 136 -120 136 -96 C128 -104 114 -106 104 -96 Z" fill="#FF7FB0"/>
+        <rect x="94" y="-58" width="52" height="11" rx="5.5" fill="#FF9F43"/><circle cx="104" cy="-54" r="6" fill="#74C365"/><circle cx="118" cy="-52" r="7" fill="#FFC83D"/><circle cx="132" cy="-54" r="6" fill="#FF8FB8"/>`,
       der: (b, h) => `${toldas(8, -h + 46, b - 16, 26, 6, '#FF6B57', '#FFF7E8')}
         <rect x="24" y="-132" width="92" height="76" rx="15" fill="#CFF1F3"/><path d="M24 -96 H116" stroke="#FFF7E8" stroke-width="6"/>
         <rect x="34" y="-122" width="14" height="22" rx="5" fill="#FF6B57"/><rect x="54" y="-118" width="14" height="18" rx="5" fill="#FFC83D"/><rect x="74" y="-124" width="14" height="24" rx="5" fill="#2EC4B6"/><rect x="92" y="-118" width="14" height="18" rx="5" fill="#8A6BE0"/>
-        <circle cx="46" cy="-80" r="9" fill="#FF8FB8"/><circle cx="74" cy="-76" r="9" fill="#FFC83D"/><circle cx="98" cy="-82" r="8" fill="#2EC4B6"/>`,
-      techo: (a, b) => `${A.estrella(a * 0.5, b * 0.5, 18, '#FFF7E8', 'class="anim-latir"')}${A.corazon(a * 0.28, b * 0.72, 11, '#FFE08A')}`,
+        <circle cx="46" cy="-80" r="9" fill="#FF8FB8"/><circle cx="74" cy="-76" r="9" fill="#FFC83D"/><circle cx="98" cy="-82" r="8" fill="#2EC4B6"/>
+        <rect x="18" y="-46" width="104" height="24" rx="12" fill="#E36C98"/><text x="70" y="-29" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFDF8">BELLEZA Y MAGIA</text>`,
+      techo: (a, b) => `${A.estrella(a * 0.72, b * 0.74, 15, '#FFF7E8', 'class="anim-latir"')}${A.corazon(a * 0.28, b * 0.72, 12, '#FFE08A')}
+        <g transform="translate(${a * 0.72} ${b * 0.28}) rotate(-4)"><rect x="-38" y="-13" width="76" height="26" rx="13" fill="#FFF7E8" stroke="#E36C98" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#E36C98">SALÓN</text></g>`,
     });
   }
   function isoHeladeria() {
     return edif({
-      bx: 1556, by: 792, A: 140, B: 140, H: 158, cL: '#CDEFE3', cR: '#B7E4D5', cT: '#2EC4B6', icono: 'helado', nombre: 'Heladería', escena: 'heladeria', aria: 'Entrar a la Heladería',
+      k: 1.16, bx: 1556, by: 792, A: 140, B: 140, H: 158, cL: '#CDEFE3', cR: '#B7E4D5', cT: '#2EC4B6', icono: 'helado', nombre: 'Heladería', escena: 'heladeria', aria: 'Entrar a la Heladería',
       izq: (a, h) => `<rect x="14" y="-128" width="72" height="58" rx="12" fill="#CFF1F3"/><path d="M14 -92 H86" stroke="#FFF7E8" stroke-width="6"/>
         <circle cx="30" cy="-112" r="12" fill="#FF8FB8"/><circle cx="52" cy="-106" r="12" fill="#FFD66B"/><circle cx="72" cy="-114" r="11" fill="#9FE3D5"/>
-        <rect x="${a - 58}" y="-94" width="44" height="94" rx="16" fill="#FF6B57"/><circle cx="${a - 26}" cy="-46" r="5" fill="#FFC83D"/><circle cx="${a - 36}" cy="-72" r="10" fill="#CFF1F3"/>`,
+        <rect x="${a - 58}" y="-94" width="44" height="94" rx="16" fill="#FF6B57"/><circle cx="${a - 26}" cy="-46" r="5" fill="#FFC83D"/><circle cx="${a - 36}" cy="-72" r="10" fill="#CFF1F3"/>
+        <g transform="translate(${a - 44} -114)"><path d="M-12 0 L0 26 L12 0 Z" fill="#E7A65A"/><circle cx="-6" cy="-6" r="9" fill="#FF8FB8"/><circle cx="6" cy="-7" r="9" fill="#FFD66B"/><circle cx="0" cy="-18" r="9" fill="#9FE3D5"/></g>
+        <rect x="86" y="-32" width="48" height="12" rx="6" fill="#FF9F43"/><circle cx="94" cy="-28" r="6" fill="#74C365"/><circle cx="108" cy="-26" r="7" fill="#FFC83D"/><circle cx="122" cy="-28" r="6" fill="#FF8FB8"/>`,
       der: (b, h) => `${toldas(8, -h + 46, b - 16, 26, 6, '#1FA598', '#FFF7E8')}
         <rect x="24" y="-128" width="92" height="62" rx="14" fill="#FFF7E8"/><rect x="32" y="-120" width="76" height="46" rx="10" fill="#CFF1F3"/>
-        <circle cx="50" cy="-96" r="11" fill="#FF8FB8"/><circle cx="70" cy="-92" r="11" fill="#FFC83D"/><circle cx="90" cy="-98" r="11" fill="#2EC4B6"/>`,
-      techo: (a, b) => `<path d="M${a * 0.42} ${b * 0.3} L${a * 0.5} ${b * 0.8} L${a * 0.58} ${b * 0.3} Z" fill="#E7A65A"/><circle cx="${a * 0.42}" cy="${b * 0.28}" r="15" fill="#9FE3D5"/><circle cx="${a * 0.58}" cy="${b * 0.27}" r="15" fill="#FFD66B"/><circle cx="${a * 0.5}" cy="${b * 0.22}" r="18" fill="#FF8FB8"/><circle cx="${a * 0.5}" cy="${b * 0.12}" r="6" fill="#E8505B"/>`,
+        <circle cx="50" cy="-96" r="11" fill="#FF8FB8"/><circle cx="70" cy="-92" r="11" fill="#FFC83D"/><circle cx="90" cy="-98" r="11" fill="#2EC4B6"/>
+        <rect x="22" y="-56" width="96" height="22" rx="11" fill="#1FA598"/><text x="70" y="-41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF7E8">3 BOLAS $2</text>
+        <rect x="18" y="-32" width="104" height="22" rx="8" fill="#FFF7E8" stroke="#8FD7F2" stroke-width="4"/><rect x="26" y="-28" width="16" height="14" rx="4" fill="#FF8FB8"/><rect x="46" y="-28" width="16" height="14" rx="4" fill="#FFC83D"/><rect x="66" y="-28" width="16" height="14" rx="4" fill="#2EC4B6"/><rect x="86" y="-28" width="16" height="14" rx="4" fill="#8A6BE0"/>`,
+      techo: (a, b) => `<g transform="translate(${-a * 0.26} ${b * 0.04})"><path d="M${a * 0.42} ${b * 0.3} L${a * 0.5} ${b * 0.8} L${a * 0.58} ${b * 0.3} Z" fill="#E7A65A"/><circle cx="${a * 0.42}" cy="${b * 0.28}" r="15" fill="#9FE3D5"/><circle cx="${a * 0.58}" cy="${b * 0.27}" r="15" fill="#FFD66B"/><circle cx="${a * 0.5}" cy="${b * 0.22}" r="18" fill="#FF8FB8"/><circle cx="${a * 0.5}" cy="${b * 0.12}" r="6" fill="#E8505B"/></g>
+        <g transform="translate(${a * 0.77} ${b * 0.25}) rotate(4)"><rect x="-34" y="-12" width="68" height="24" rx="12" fill="#FFF7E8" stroke="#2EC4B6" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#E36C98">HELADOS</text></g>`,
     });
   }
   function isoEscuela() {
     return edif({
-      bx: 2150, by: 764, A: 170, B: 150, H: 184, cL: '#FFF1D6', cR: '#F3DDB9', cT: '#FFC83D', icono: 'lapiz', nombre: 'Escuela', escena: 'casa', edificio: 'escuela', aria: 'Entrar a la Escuela',
+      k: 1.16, bx: 2150, by: 764, A: 170, B: 150, H: 184, cL: '#FFF1D6', cR: '#F3DDB9', cT: '#FFC83D', icono: 'lapiz', nombre: 'Escuela', escena: 'casa', edificio: 'escuela', aria: 'Entrar a la Escuela',
       izq: (a, h) => `<rect x="18" y="${-h + 44}" width="42" height="40" rx="9" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><rect x="74" y="${-h + 44}" width="42" height="40" rx="9" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/>
+        <rect x="14" y="${-h + 86}" width="50" height="10" rx="5" fill="#FF9F43"/><circle cx="24" cy="${-h + 82}" r="6" fill="#74C365"/><circle cx="38" cy="${-h + 80}" r="7" fill="#FF8FB8"/><circle cx="52" cy="${-h + 82}" r="6" fill="#FFC83D"/>
         <rect x="${a - 110}" y="-96" width="40" height="96" rx="12" fill="#FF6B57"/><rect x="${a - 68}" y="-96" width="40" height="96" rx="12" fill="#FF6B57"/>
-        <rect x="${a - 98}" y="-84" width="18" height="46" rx="7" fill="#CFF1F3"/><rect x="${a - 56}" y="-84" width="18" height="46" rx="7" fill="#CFF1F3"/>`,
+        <rect x="${a - 98}" y="-84" width="18" height="46" rx="7" fill="#CFF1F3"/><rect x="${a - 56}" y="-84" width="18" height="46" rx="7" fill="#CFF1F3"/>
+        <circle cx="${a - 79}" cy="-38" r="4.5" fill="#FFC83D"/><circle cx="${a - 37}" cy="-38" r="4.5" fill="#FFC83D"/>`,
       der: (b, h) => `<rect x="24" y="${-h + 46}" width="42" height="44" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="${-h + 46}" width="42" height="44" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M45 ${-h + 48} V${-h + 88} M26 ${-h + 68} H64 M103 ${-h + 48} V${-h + 88} M84 ${-h + 68} H122" stroke="#FFF7E8" stroke-width="4"/>
-        ${toldas(18, -86, 110, 20, 5, '#FF9F43', '#FFC83D')}`,
-      techo: (a, b) => `<rect x="${a * 0.3}" y="${b * 0.3}" width="6" height="46" fill="#C9965C"/><path d="M${a * 0.3 + 6} ${b * 0.3 + 2} L${a * 0.3 + 40} ${b * 0.3 + 12} L${a * 0.3 + 6} ${b * 0.3 + 24} Z" fill="#FF6B57"/><circle cx="${a * 0.68}" cy="${b * 0.62}" r="22" fill="#FFF7E8" stroke="#FFC83D" stroke-width="6"/><path d="M${a * 0.68} ${b * 0.62 - 12} V${b * 0.62} L${a * 0.68 + 10} ${b * 0.62 + 5}" stroke="#2E2545" stroke-width="4.5" stroke-linecap="round" fill="none"/>`,
+        ${toldas(18, -86, 110, 20, 5, '#FF9F43', '#FFC83D')}
+        <rect x="26" y="-58" width="98" height="36" rx="8" fill="#2E2545"/><text x="75" y="-34" text-anchor="middle" font-size="19" font-weight="700" fill="#FFF7E8">1 + 1 = 2</text>`,
+      techo: (a, b) => `<rect x="${a * 0.3}" y="${b * 0.3}" width="6" height="46" fill="#C9965C"/><path d="M${a * 0.3 + 6} ${b * 0.3 + 2} L${a * 0.3 + 40} ${b * 0.3 + 12} L${a * 0.3 + 6} ${b * 0.3 + 24} Z" fill="#FF6B57"/><circle cx="${a * 0.74}" cy="${b * 0.68}" r="21" fill="#FFF7E8" stroke="#FFC83D" stroke-width="6"/><path d="M${a * 0.74} ${b * 0.68 - 12} V${b * 0.68} L${a * 0.74 + 10} ${b * 0.68 + 5}" stroke="#2E2545" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <g transform="translate(${a * 0.72} ${b * 0.24}) rotate(-3)"><rect x="-40" y="-12" width="80" height="24" rx="10" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#E07C22">ESCUELA</text></g>`,
     });
   }
   function isoHospital() {
     return edif({
-      bx: 2700, by: 776, A: 160, B: 150, H: 176, cL: '#FFFFFF', cR: '#E4EEF5', cT: '#FF6B57', icono: 'corazon', nombre: 'Hospital', escena: 'casa', edificio: 'hospital', aria: 'Entrar al Hospital',
+      k: 1.15, bx: 2700, by: 776, A: 160, B: 150, H: 176, cL: '#FFFFFF', cR: '#E4EEF5', cT: '#FF6B57', icono: 'corazon', nombre: 'Hospital', escena: 'casa', edificio: 'hospital', aria: 'Entrar al Hospital',
       izq: (a, h) => `<rect x="18" y="${-h + 44}" width="44" height="44" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/><rect x="78" y="${-h + 44}" width="44" height="44" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/>
+        <path d="M40 ${-h + 46} V${-h + 86} M20 ${-h + 66} H60 M100 ${-h + 46} V${-h + 86} M80 ${-h + 66} H120" stroke="#D6E2EA" stroke-width="4"/>
         <rect x="102" y="-138" width="40" height="13" rx="6" fill="#FF6B57"/><rect x="115" y="-151" width="13" height="40" rx="6" fill="#FF6B57"/>
-        <rect x="16" y="-96" width="52" height="96" rx="16" fill="#5AB8F0"/><rect x="25" y="-86" width="34" height="36" rx="9" fill="#CFF1F3"/><circle cx="56" cy="-48" r="4.5" fill="#FFF7E8"/>`,
+        <rect x="16" y="-96" width="52" height="96" rx="16" fill="#5AB8F0"/><rect x="25" y="-86" width="34" height="36" rx="9" fill="#CFF1F3"/><circle cx="56" cy="-48" r="4.5" fill="#FFF7E8"/>
+        <rect x="37" y="-76" width="16" height="5" rx="2.5" fill="#FF6B57"/><rect x="42.5" y="-81" width="5" height="16" rx="2.5" fill="#FF6B57"/>`,
       der: (b, h) => `<rect x="22" y="${-h + 46}" width="44" height="46" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/><rect x="82" y="${-h + 46}" width="44" height="46" rx="10" fill="#CFF1F3" stroke="#D6E2EA" stroke-width="4"/>
+        <path d="M44 ${-h + 48} V${-h + 90} M24 ${-h + 69} H66 M104 ${-h + 48} V${-h + 90} M84 ${-h + 69} H126" stroke="#D6E2EA" stroke-width="4"/>
         <rect x="52" y="-96" width="48" height="14" rx="6" fill="#FF6B57"/><rect x="69" y="-110" width="14" height="42" rx="6" fill="#FF6B57"/>
-        <path d="M20 -54 H132" stroke="#D6E2EA" stroke-width="7" stroke-linecap="round"/>`,
+        <path d="M20 -54 H132" stroke="#D6E2EA" stroke-width="7" stroke-linecap="round"/>
+        <rect x="26" y="-46" width="98" height="24" rx="12" fill="#FFF7E8" stroke="#5AB8F0" stroke-width="4"/><text x="75" y="-29" text-anchor="middle" font-size="12" font-weight="700" fill="#2F8FD0">GUARDIA 24HS</text>`,
+      techo: (a, b) => `<circle cx="${a * 0.25}" cy="${b * 0.74}" r="19" fill="#FFF7E8"/><rect x="${a * 0.25 - 12}" y="${b * 0.74 - 4}" width="24" height="8" rx="3" fill="#FF6B57"/><rect x="${a * 0.25 - 4}" y="${b * 0.74 - 12}" width="8" height="24" rx="3" fill="#FF6B57"/>
+        <g transform="translate(${a * 0.72} ${b * 0.28}) rotate(3)"><rect x="-42" y="-12" width="84" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#FF6B57">HOSPITAL</text></g>`,
     });
   }
   function isoSuper() {
     return edif({
-      bx: 3270, by: 790, A: 160, B: 146, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF8FB8', icono: 'regalo', nombre: 'Supermercado', escena: 'casa', edificio: 'super', aria: 'Entrar al Supermercado',
+      k: 1.15, bx: 3270, by: 790, A: 160, B: 146, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF8FB8', icono: 'regalo', nombre: 'Supermercado', escena: 'casa', edificio: 'super', aria: 'Entrar al Supermercado',
       izq: (a, h) => `${toldas(8, -h + 44, a - 16, 26, 6, '#FF6B57', '#FFF7E8')}
         <rect x="16" y="-126" width="34" height="54" rx="8" fill="#CFF1F3"/><circle cx="26" cy="-104" r="7" fill="#FF8FB8"/><circle cx="40" cy="-98" r="7" fill="#FFC83D"/>
-        <rect x="62" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="108" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M82 -86 H118" stroke="#FFF7E8" stroke-width="5"/>`,
+        <rect x="62" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="108" y="-94" width="44" height="94" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M82 -86 H118" stroke="#FFF7E8" stroke-width="5"/>
+        <g><rect x="8" y="-40" width="50" height="34" rx="7" fill="#C9965C"/><path d="M8 -24 H58" stroke="#B98A55" stroke-width="5"/><circle cx="20" cy="-44" r="9" fill="#FF6B57"/><circle cx="35" cy="-46" r="9" fill="#FFC83D"/><circle cx="48" cy="-43" r="8" fill="#74C365"/></g>`,
       der: (b, h) => `${toldas(8, -h + 44, b - 16, 26, 6, '#FF6B57', '#FFF7E8')}
         <rect x="20" y="-132" width="106" height="74" rx="14" fill="#CFF1F3"/><path d="M20 -94 H126" stroke="#FFF7E8" stroke-width="6"/>
         <circle cx="38" cy="-112" r="11" fill="#FF6B57"/><rect x="54" y="-124" width="20" height="24" rx="5" fill="#FFC83D"/><rect x="80" y="-126" width="18" height="26" rx="5" fill="#2EC4B6"/><circle cx="110" cy="-112" r="11" fill="#8A6BE0"/>
-        <circle cx="40" cy="-76" r="11" fill="#74C365"/><rect x="58" y="-86" width="22" height="20" rx="5" fill="#FF8FB8"/><circle cx="98" cy="-76" r="11" fill="#FF9F43"/>`,
+        <circle cx="40" cy="-76" r="11" fill="#74C365"/><rect x="58" y="-86" width="22" height="20" rx="5" fill="#FF8FB8"/><circle cx="98" cy="-76" r="11" fill="#FF9F43"/>
+        <g transform="translate(28 -42)"><path d="M0 0 H10 L16 24 H58 L64 8 H14" fill="none" stroke="#9AA0B5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="32" r="6" fill="#3B3350"/><circle cx="50" cy="32" r="6" fill="#3B3350"/><rect x="26" y="6" width="14" height="12" rx="3" fill="#FFC83D"/><rect x="44" y="8" width="12" height="10" rx="3" fill="#FF6B57"/></g>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.72} ${b * 0.3}) rotate(-3)"><rect x="-33" y="-13" width="66" height="26" rx="13" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#E36C98">SÚPER</text></g>`,
     });
   }
   function isoBiblioteca() {
     return edif({
-      bx: 4040, by: 774, A: 160, B: 150, H: 178, cL: '#FFF3E6', cR: '#F0DCC6', cT: '#8A6BE0', icono: 'libro', nombre: 'Biblioteca', escena: 'casa', edificio: 'biblioteca', aria: 'Entrar a la Biblioteca',
+      k: 1.15, bx: 4040, by: 774, A: 160, B: 150, H: 178, cL: '#FFF3E6', cR: '#F0DCC6', cT: '#8A6BE0', icono: 'libro', nombre: 'Biblioteca', escena: 'casa', edificio: 'biblioteca', aria: 'Entrar a la Biblioteca',
       izq: (a, h) => `<rect x="16" y="${-h + 42}" width="50" height="70" rx="16" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M16 ${-h + 76} H66" stroke="#FFF7E8" stroke-width="5"/><rect x="24" y="${-h + 86}" width="9" height="20" rx="2" fill="#FF6B57"/><rect x="36" y="${-h + 82}" width="9" height="24" rx="2" fill="#FFC83D"/><rect x="48" y="${-h + 86}" width="9" height="20" rx="2" fill="#2EC4B6"/>
-        <rect x="92" y="-98" width="50" height="98" rx="16" fill="#8A6BE0"/><path d="M104 -54 L117 -62 L130 -54 L130 -36 L117 -44 L104 -36 Z" fill="#FFF7E8"/><circle cx="132" cy="-26" r="4" fill="#FFC83D"/>`,
+        <rect x="14" y="${-h + 114}" width="54" height="10" rx="5" fill="#FF9F43"/><circle cx="24" cy="${-h + 110}" r="6" fill="#74C365"/><circle cx="38" cy="${-h + 108}" r="7" fill="#FF8FB8"/><circle cx="52" cy="${-h + 110}" r="6" fill="#FFC83D"/>
+        <rect x="92" y="-98" width="50" height="98" rx="16" fill="#8A6BE0"/><path d="M104 -54 L117 -62 L130 -54 L130 -36 L117 -44 L104 -36 Z" fill="#FFF7E8"/><circle cx="132" cy="-26" r="4" fill="#FFC83D"/>
+        <circle cx="117" cy="-114" r="12" fill="#FFC83D" stroke="#FFF7E8" stroke-width="4"/><path d="M117 -124 V-104" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>`,
       der: (b, h) => `<rect x="20" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M20 ${-h + 84} H66 M82 ${-h + 84} H128" stroke="#FFF7E8" stroke-width="5"/>
-        <rect x="28" y="${-h + 92}" width="10" height="22" rx="2" fill="#FF8FB8"/><rect x="44" y="${-h + 88}" width="10" height="26" rx="2" fill="#5AB8F0"/><rect x="92" y="${-h + 94}" width="10" height="20" rx="2" fill="#74C365"/><rect x="108" y="${-h + 88}" width="10" height="26" rx="2" fill="#FF9F43"/>`,
+        <rect x="28" y="${-h + 92}" width="10" height="22" rx="2" fill="#FF8FB8"/><rect x="44" y="${-h + 88}" width="10" height="26" rx="2" fill="#5AB8F0"/><rect x="92" y="${-h + 94}" width="10" height="20" rx="2" fill="#74C365"/><rect x="108" y="${-h + 88}" width="10" height="26" rx="2" fill="#FF9F43"/>
+        <rect x="20" y="-46" width="110" height="26" rx="10" fill="#FFF7E8" stroke="#8A6BE0" stroke-width="4"/><text x="75" y="-28" text-anchor="middle" font-size="12" font-weight="700" fill="#8A6BE0">LIBROS Y CUENTOS</text>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.74} ${b * 0.74}) rotate(-8)"><rect x="-26" y="-9" width="52" height="12" rx="5" fill="#FFC83D"/><rect x="-22" y="-18" width="46" height="12" rx="5" fill="#FF8FB8"/><rect x="-18" y="-27" width="40" height="12" rx="5" fill="#5AB8F0"/></g>
+        <g transform="translate(${a * 0.72} ${b * 0.3}) rotate(4)"><rect x="-33" y="-12" width="66" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8A6BE0">BIBLIO</text></g>`,
     });
   }
   function isoPolicia() {
     return edif({
-      bx: 4600, by: 780, A: 160, B: 146, H: 170, cL: '#E3F1FB', cR: '#CBE3F4', cT: '#4A78C8', icono: 'escudo', nombre: 'Comisaría', escena: 'casa', edificio: 'policia', aria: 'Entrar a la Comisaría',
+      k: 1.15, bx: 4600, by: 780, A: 160, B: 146, H: 170, cL: '#E3F1FB', cR: '#CBE3F4', cT: '#4A78C8', icono: 'escudo', nombre: 'Comisaría', escena: 'casa', edificio: 'policia', aria: 'Entrar a la Comisaría',
       izq: (a, h) => `<rect x="16" y="${-h + 42}" width="48" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M40 ${-h + 44} V${-h + 88} M18 ${-h + 66} H62" stroke="#FFF7E8" stroke-width="4"/>
-        <rect x="94" y="-98" width="50" height="98" rx="16" fill="#4A78C8"/><rect x="102" y="-80" width="34" height="30" rx="8" fill="#CFF1F3"/>${A.estrella(119, -30, 9, '#FFC83D')}`,
+        <rect x="94" y="-98" width="50" height="98" rx="16" fill="#4A78C8"/><rect x="102" y="-80" width="34" height="30" rx="8" fill="#CFF1F3"/>${A.estrella(119, -30, 9, '#FFC83D')}
+        <circle cx="92" cy="-110" r="8" fill="#FF6B57"/><circle cx="103" cy="-110" r="8" fill="#5AB8F0"/>
+        <rect x="14" y="-40" width="64" height="24" rx="12" fill="#FFF7E8" stroke="#4A78C8" stroke-width="4"/><text x="46" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#4A78C8">ORDEN</text>`,
       der: (b, h) => `<rect x="20" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M43 ${-h + 46} V${-h + 90} M22 ${-h + 68} H64" stroke="#FFF7E8" stroke-width="4"/>
         <rect x="82" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M105 ${-h + 46} V${-h + 90} M84 ${-h + 68} H126" stroke="#FFF7E8" stroke-width="4"/>
-        ${toldas(18, -30, 110, 18, 5, '#4A78C8', '#FFF7E8')}`,
+        ${toldas(18, -30, 110, 18, 5, '#4A78C8', '#FFF7E8')}
+        <rect x="26" y="-58" width="94" height="22" rx="11" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/><text x="73" y="-42" text-anchor="middle" font-size="12" font-weight="700" fill="#2F5FA8">SIEMPRE CERCA</text>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.24} ${b * 0.7})"><rect x="-20" y="-22" width="42" height="12" rx="6" fill="#2F5FA8"/><circle cx="-9" cy="0" r="10" fill="#FF6B57"/><circle cx="12" cy="0" r="10" fill="#5AB8F0"/><circle cx="-12" cy="-3" r="3.5" fill="#FFB0A4"/><circle cx="9" cy="-3" r="3.5" fill="#CFF1F3"/></g>
+        <g transform="translate(${a * 0.72} ${b * 0.3}) rotate(-3)"><rect x="-36" y="-12" width="72" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#4A78C8">POLICÍA</text></g>`,
     });
   }
   function isoBanco() {
