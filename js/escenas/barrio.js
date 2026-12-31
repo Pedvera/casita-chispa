@@ -1,4 +1,4 @@
-/* Casita Chispa — Escena: El Barrio (mapa principal) + Vestidor */
+/* Violeta's World — Escena: El Barrio (mapa principal) + Vestidor */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos;
@@ -448,14 +448,14 @@
         <rect class="filtro-lluvia" x="-600" y="-300" width="2800" height="1500" fill="#2B3A55"/>
         <rect id="filtro-noche-b" x="-600" y="-300" width="2800" height="1500" fill="#1B1F4A"/>
         <g id="clima-barrio">${climaBarrioHTML()}</g>
-        <g transform="translate(62 146)">
-          <text x="5" y="8" font-size="100" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="16" stroke-linejoin="round" paint-order="stroke">Casita Chispa</text>
-          <text x="0" y="0" font-size="100" font-weight="700" stroke="#FFF7E8" stroke-width="18" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Casita</tspan><tspan dx="16" fill="#FFC83D">Chispa</tspan></text>
+        <g transform="translate(62 34)">
+          <rect x="2" y="7" width="376" height="64" rx="32" fill="#D9C4A3"/><rect x="0" y="0" width="376" height="64" rx="32" fill="#FFF7E8"/>
+          <text x="188" y="44" text-anchor="middle" font-size="41" font-weight="700" stroke="#FFF7E8" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Violeta's</tspan><tspan dx="9" fill="#E0A31C">World</tspan></text>
         </g>
-        <g transform="translate(66 174)">
-          <rect x="0" y="6" width="552" height="54" rx="27" fill="#D9C4A3"/><rect x="0" y="0" width="552" height="54" rx="27" fill="#FFF7E8"/>
-          ${A.iconoSVG('lapiz', 22, 13, 28, C.tinta)}
-          <text x="62" y="37" font-size="26" font-weight="500" fill="${C.tinta}">Toca un personaje para cambiar su look</text>
+        <g transform="translate(64 112)">
+          <rect x="0" y="5" width="512" height="44" rx="22" fill="#D9C4A3"/><rect x="0" y="0" width="512" height="44" rx="22" fill="#FFF7E8"/>
+          ${A.iconoSVG('lapiz', 20, 9, 26, C.tinta)}
+          <text x="56" y="30" font-size="23" font-weight="500" fill="${C.tinta}">Toca un personaje para cambiar su look</text>
         </g>
         <g transform="translate(800 860)">
           <rect x="-250" y="-22" width="500" height="44" rx="22" fill="#FFF7E8" opacity=".94"/>

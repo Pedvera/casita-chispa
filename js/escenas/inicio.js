@@ -1,4 +1,4 @@
-/* Casita Chispa — Pantalla de inicio: nombre del juego y botón para ingresar al mundo */
+/* Violeta's World — Pantalla de inicio: nombre del juego y botón para ingresar al mundo */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido;
@@ -37,14 +37,14 @@
         ${A.estrella(1490, 420, 20, '#FFC83D')}
         ${A.corazon(760, 300, 14, '#FFC83D')}
         <g>
-          <text x="804" y="160" text-anchor="middle" font-size="138" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="22" stroke-linejoin="round" paint-order="stroke">Casita Chispa</text>
-          <text x="800" y="152" text-anchor="middle" font-size="138" font-weight="700" stroke="#FFF7E8" stroke-width="24" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Casita</tspan><tspan dx="20" fill="#FFC83D">Chispa</tspan></text>
+          <text x="794" y="150" text-anchor="middle" font-size="104" font-weight="700" fill="#1E1830" opacity=".16" stroke="#1E1830" stroke-width="20" stroke-linejoin="round" paint-order="stroke">Violeta's World</text>
+          <text x="790" y="142" text-anchor="middle" font-size="104" font-weight="700" stroke="#FFF7E8" stroke-width="22" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Violeta's</tspan><tspan dx="16" fill="#FFC83D">World</tspan></text>
         </g>
         <g transform="translate(800 204)">
           <rect x="-286" y="6" width="572" height="54" rx="27" fill="#E0CBA7"/>
           <rect x="-286" y="0" width="572" height="54" rx="27" fill="#FFF7E8"/>
           ${A.iconoSVG('corazon', -262, 13, 28, '#FF6B57', 'fill="#FF6B57"')}
-          <text x="16" y="37" text-anchor="middle" font-size="28" font-weight="600" fill="${C.tinta}">Un mundo para crear, vestir y jugar</text>
+          <text x="26" y="36" text-anchor="middle" font-size="26" font-weight="600" fill="${C.tinta}">El mundo de Violeta · creá, vestí y jugá</text>
         </g>
         ${A.nube(120, 720, 0.9, '#FFFFFF', 0.85)}
         ${A.nube(1480, 740, 0.8, '#FFFFFF', 0.85)}

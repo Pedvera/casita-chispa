@@ -1,4 +1,4 @@
-/* Casita Chispa — Mundo del barrio con vista isométrica (tipo diorama) */
+/* Violeta's World — Mundo del barrio con vista isométrica (tipo diorama) */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, C = A.COLORES;

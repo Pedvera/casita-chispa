@@ -1,4 +1,4 @@
-/* Casita Chispa — Rincón de colorear: 8 dibujos para pintar, desbloqueados con estrellas, con voz y sonidos */
+/* Violeta's World — Rincón de colorear: 8 dibujos para pintar, desbloqueados con estrellas, con voz y sonidos */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos;

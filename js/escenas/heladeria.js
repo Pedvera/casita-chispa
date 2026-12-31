@@ -1,4 +1,4 @@
-/* Casita Chispa — Escena: Heladería (arma helados, toppings y clientes felices) */
+/* Violeta's World — Escena: Heladería (arma helados, toppings y clientes felices) */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos;

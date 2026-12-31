@@ -1,11 +1,11 @@
-# Casita Chispa
+# Violeta's World
 
 Guía rápida. La documentación completa (con capturas, notas técnicas y cómo instalar en el celular) está en **[README.md](README.md)**.
 
 ## En la PC
 
-1. Hacé doble clic en **`Jugar Casita Chispa.bat`** (o en **`index.html`**), o en el acceso directo **Jugar Casita Chispa** del escritorio.
-2. Aparece la pantalla con el nombre **Casita Chispa** y dos botones: **¡Jugar!** (entrás al barrio) y **Cuentos** (cuentos con voz, minijuegos y rincón de colorear).
+1. Hacé doble clic en **`Jugar Violeta's World.bat`** (o en **`index.html`**), o en el acceso directo **Violeta's World** del escritorio.
+2. Aparece la pantalla con el nombre **Violeta's World** (el mundo de Violeta) y dos botones: **¡Jugar!** (entrás al barrio) y **Cuentos** (cuentos con voz, minijuegos y rincón de colorear).
 3. No hace falta internet ni instalar nada. Se cierra con **Alt + F4**.
 
 ## En el celular

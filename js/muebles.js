@@ -1,4 +1,4 @@
-/* Casita Chispa — Catálogo de muebles y objetos para el constructor de la casa.
+/* Violeta's World — Catálogo de muebles y objetos para el constructor de la casa.
    Cada objeto se dibuja en coordenadas locales: base en (0,0), crece hacia arriba (y negativa). */
 (function () {
   'use strict';

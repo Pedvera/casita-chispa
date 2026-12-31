@@ -1,11 +1,38 @@
-# Checklist de desarrollo — Casita Chispa
+# Checklist de desarrollo — Violeta's World (antes Casita Chispa)
 
-Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barrio. La automatización revisa esta lista cada 10 minutos: toma el **primer ítem sin marcar**, lo implementa, lo prueba, hace commit y push a `main`, lo marca `[x]` y vuelve a subir. Cuando no queden ítems `[ ]`, se borra la automatización y se termina el desarrollo.
+Pedido del 31/12: (1) renombrar el juego a **Violeta's World / El mundo de Violeta**; (2) que el mundo sea parecido al mapa de Toca Life World del video de referencia: vista isométrica tipo diorama, deslizar de izquierda a derecha para ver las demás casas, con fondo de ciudad y colinas, calle y detalles, pero **redondo** (da la vuelta sin fin). La automatización revisa esta lista cada 10 minutos: toma el **primer ítem sin marcar**, lo implementa, lo prueba, hace commit y push a `main`, lo marca `[x]` y vuelve a subir. Cuando no queden ítems `[ ]`, borra la automatización y le avisa al usuario que ya está subido a `main` para que actualice y verifique.
 
-## Etapa 5 — Colorear con voz y sonidos
+## Etapa 6 — Violeta's World (mundo estilo Toca Life World, redondo)
+- [x] Renombre completo a **Violeta's World / El mundo de Violeta**: pantalla de inicio (título y frase), logo compacto del barrio, "Cuentos de Violeta's World", `index.html`, `manifest.webmanifest`, Android, README y LEEME, `Jugar Violeta's World.bat` y acceso directo `Violeta's World.lnk`. Se mantienen repo, URL, carpeta y clave de guardado `casita-chispa-v1`. Caché nueva `violeta-world-v4.0`.
+- [ ] Fondo del barrio estilo Toca: cielo con degradado, skyline de ciudad (torres pastel con ventanitas) y colinas verdes con árboles de fondo, en capas con parallax suave detrás de las casas. Que funcione de día y de noche (la capa de noche tapa el fondo lejano) y con lluvia/nieve.
+- [ ] Suelo y calle más ricos: aceras y cordones, líneas blancas y pasos peatonales, canteros y plazas, estanques con patitos, bancos y faroles; autos de colores circulando por la calle (dan la vuelta con el mundo). Mantener el mundo redondo (L = 9600, sin cortes en la costura).
+- [ ] Edificios más grandes y detallados (parte 1): agrandar las fachadas (≈1.15–1.25×) y sumarles detalles tipo diorama (letreros, macetas, toldos, carteles, ventanas con marco) a Mi Casa, Salón Mágico, Heladería, Escuela, Hospital, Supermercado, Biblioteca y Comisaría. Ajustar posiciones para que no se pisen.
+- [ ] Edificios más grandes y detallados (parte 2): lo mismo para Banco, Gasolinera, Minimercado, Almacén, Centro Comercial, Tienda de ropa y Comida rápida, y la fuente. Que las placas sigan legibles y los toques sigan funcionando.
+- [ ] Mundo redondo: minimapa circular (abajo a la derecha) con un punto de color por edificio alrededor de un anillo, marcador de la posición de la cámara y toque en un punto para viajar a ese edificio; botón para mostrar/ocultar. Refuerza la idea de que el mundo es redondo.
+- [ ] Ambiente vivo: vecinos y mascotas paseando por la vereda (animados, sin chocar con los botones), pájaros/mariposas, y un cartel de zona abajo a la izquierda con el nombre ("Barrio Violeta") que acompaña el estilo Toca.
+- [ ] Prueba final de Etapa 6: E2E completa (inicio, cuentos, minijuegos, colorear, barrio, 15 edificios, autos/minimapa, guardado viejo migrado, SW sin faltantes, 0 errores), capturas nuevas en `capturas/`, README/LEEME al día y captura de pantalla final.
+
+## Notas para el agente (Etapa 6)
+- Repo local: `E:/proyectos/casita-chispa` (público, `Pedvera/casita-chispa`, push a `main` → GitHub Pages en ~1 min). Juego offline HTML+SVG+WebAudio, arte 100% original, sin recursos externos, textos en español.
+- El nombre visible es **Violeta's World** (título: "Violeta's World · El mundo de Violeta"). **No** cambiar la carpeta, el repo, la URL de Pages ni la clave de guardado `casita-chispa-v1`. El lanzador es `Jugar Violeta's World.bat` (el acceso directo del escritorio es `Violeta's World.lnk`).
+- **Subir `CACHE` en `sw.js`** en cada publicación: ahora es `violeta-world-v4.N` (v4.0 → v4.1 → …).
+- Mundo: `js/escenas/barrio-iso.js` (`html()` arma una copia del mundo de largo `L = 9600`: ondas de pasto, losas, camino, árboles, matitas, 15 edificios `iso...()` y fuente `fuenteIso(9260, 796)`); `js/escenas/barrio.js` (escena: cielo, sol, nubes, logo, 3 copias `.mundo-copia`, cámara `camX` / `L_MUNDO = 9600`, `aplicarCam()`, clima/día-noche, botones, `[data-escena]`/`[data-edificio]`, zoom al entrar, `mundoHTML()` viejo sin uso). CSS del barrio (noche, lluvia, nieve, animaciones) en `css/estilo.css`.
+- Posiciones de edificios (bx): Mi Casa 404 · Salón 1000 · Heladería 1556 · Escuela 2150 · Hospital 2700 · Súper 3270 · Biblioteca 4040 · Comisaría 4600 · Banco 5200 · Gasolinera 5770 · Minimercado 6340 · Almacén 6920 · Centro Comercial 7520 · Tienda 8100 · Comida rápida 8690 · fuente 9260 (archivo 43/44 de capturas muestra el tramo final).
+- Cada fachada usa `edif({ bx, by, A, B, H, cL, cR, cT, icono, nombre, escena: 'casa', edificio, aria, izq, der, techo })`; `edif()` y `bld()` están al principio de `barrio-iso.js`; la placa (`placa`) se ensancha sola. Para agrandar un edificio se puede escalar el grupo `<g transform="translate(bx by) scale(k)">` dentro de `bld()` (cuidado con el orden de dibujo: se dibuja en orden del `return` de `html()`; los de más abajo tapan a los de arriba) o redibujar `izq/der/techo`. Si cambiás `bx`, revisá que no se pisen con árboles (5500, 6060, 6640, 7230, 7810, 8400, 9000) ni con las placas.
+- Si cambiás `L`, que siga siendo múltiplo de 1600 (las ondas `olas()` cierran) y actualizá `L_MUNDO` en `barrio.js`; las 3 copias se repiten solas en `aplicarCam()`.
+- Parallax: en `barrio.js` hay capas fijas fuera de las copias (cielo, sol, nubes, `#cielo-noche`, `#estrellas-barrio`, `.luna-barrio`, filtros, clima). Para capas de fondo repetibles, meter grupos con ancho periódico (p. ej. 1600, 3200 o 9600) y trasladarlos en `aplicarCam()` según `base = camX % L_MUNDO` con un factor < 1 y copias suficientes; probar en la costura (camera al final y al principio). No romper día/noche (la noche debe tapar el skyline con `#cielo-noche`/`#filtro-noche-b`) ni lluvia/nieve.
+- Pruebas: Playwright-core en `C:/Users/PC/AppData/Local/Temp/opencode/pw` con Edge `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. Scripts útiles: `tfinal.js` (E2E completa: inicio, cuentos, minijuegos, colorear, barrio, 12 edificios, SW), `tbuild.js <id> <pack> <nItems> <bx>`, `tvioleta.js` (título/logo). Escribir scripts nuevos con la herramienta write y correr con node (`node archivo.js`). Capturas de prueba en `C:/Users/PC/AppData/Local/Temp/opencode/shots/`; las definitivas van a `capturas/` con el número siguiente (la última es `46-barrio-violetas-world.png`).
+- PowerShell: comandos cortos, evitar here-strings largos. Publicar: `cd E:/proyectos/casita-chispa; git add -A; git commit -q -m "..."; git push`. Por cada ítem: copiar 1–2 capturas a `capturas/`, commit + push, y otro commit + push marcando el ítem `[x]` en este archivo. No empezar dos ítems en el mismo tick.
+- Al terminar TODO (no queden `- [ ]`): borrar la automatización **"Violeta's World: checklist cada 10 min"** (con execute: `tools.automation.list()` → `tools.automation.delete` con su id) y responder al usuario un mensaje claro: **"Violeta's World está terminado y subido a main"**, que recargue la página (GitHub Pages tarda ~1 min; en el celular recargar una vez) o abra el acceso directo del escritorio, y un resumen corto de lo nuevo para que lo verifique.
+
+---
+
+# Historial (completado)
+
+### Etapa 5 — Colorear con voz y sonidos
 - [x] Voz en español (nombre del color al elegirlo, título al abrir, premio al completar), tono distinto por color, botón Voz sí/no guardado en `lector.voz`, 4 dibujos nuevos (mariposa, cohete, pez, castillo) con páginas, y +1 estrella al completar un dibujo (commit `46d31f2`, SW v2.5).
 
-## Edificios que faltan (en orden; cada uno se sube solo)
+### Edificios que faltan (en orden; cada uno se sube solo)
 - [x] Banco (commit de mundo 9600 + fachada + 7 muebles + interior)
 - [x] Gasolinera (6 muebles, fachada, interior por defecto, probado y subido)
 - [x] Minimercado (7 muebles, fachada, interior por defecto, probado y subido, SW v2.8)
@@ -15,7 +42,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - [x] Comida rápida (7 muebles, fachada, interior por defecto, probado y subido, SW v3.2)
 - [x] Prueba final del barrio completo: 15 edificios en el barrio (12 editables), 7 nuevos probados de punta a punta (entrar, diseñar, agregar, persistir), guardado viejo migrado OK, SW v3.2 con 21 archivos sin faltantes, 0 errores, capturas 43-44, README y LEEME al día
 
-## Datos del proyecto
+### Datos
 - Repo local: `E:\proyectos\casita-chispa` (público, `Pedvera/casita-chispa`, push a `main` → GitHub Pages en ~1 min).
 - Juego offline HTML+SVG+WebAudio, arte original. Sin recursos externos.
 - Edge para pruebas: `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`. Playwright-core en `C:\Users\PC\AppData\Local\Temp\opencode\pw` (escribir los scripts con la herramienta `write` y correr con `node`). Capturas de prueba en `C:\Users\PC\AppData\Local\Temp\opencode\shots\`.
@@ -23,7 +50,7 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 - **Subir `CACHE` en `sw.js`** (v2.5 → v2.6 → …) en cada cambio que se publique.
 - Estado guardado en localStorage `casita-chispa-v1`; `cargarEstado` en `js/juego.js` normaliza todo (los edificios nuevos se agregan solos a estados viejos porque `base.edificios` sale de `edificiosPorDefecto()`).
 
-## Cómo se agrega un edificio (pipe ya probado con Escuela, Hospital, Súper, Biblioteca y Comisaría)
+### Cómo se agrega un edificio (pipe ya probado con Escuela, Hospital, Súper, Biblioteca y Comisaría)
 1. **`js/arte.js`**: si hace falta un ícono nuevo, agregarlo a `ICONOS` (viewBox 24x24, trazo, `fill="none"`). Ya existen: `billete`, `surtidor`, `almacen`, `bolsa`, `centro`, `camiseta`, `comida`.
 2. **`js/muebles.js`**:
    - `ARTE.<id>`: arte SVG local (base en `(0,0)`, crece hacia arriba en Y negativa; usar `sombra()`).
@@ -37,8 +64,8 @@ Pedido: (1) colorear con voz y sonidos, (2) los edificios que faltan en el barri
 6. **Probar** con Playwright: cargar `file:///E:/proyectos/casita-chispa/index.html`, entrar a `barrio`, verificar `[data-edificio="<id>"]`, disparar pointerdown sobre él y confirmar que `CC.escenaActual() === 'casa'` y que el pack `<id>` aparece en modo Diseñar; 0 errores de consola; captura de pantalla.
 7. `git add -A; git commit -m "..."; git push` y marcar el ítem `[x]` en este archivo (otro commit + push).
 
-## Posiciones del mundo (L = 9600)
+### Posiciones del mundo (L = 9600)
 Mi Casa 404 · Salón 1000 · Heladería 1556 · Escuela 2150 · Hospital 2700 · Súper 3270 · Biblioteca 4040 · Comisaría 4600 · **Banco 5200 · Gasolinera 5770 · Minimercado 6340 · Almacén 6920 · Centro Comercial 7520 · Tienda 8100 · Comida rápida 8690** · fuente 9260.
 
-## Registro de bloqueos / notas
+### Registro de bloqueos / notas
 - Sin bloqueos. Todas las etapas (5: colorear con voz; edificios: Banco, Gasolinera, Minimercado, Almacén, Centro Comercial, Tienda de ropa, Comida rápida; prueba final) quedaron hechas, probadas y subidas a main. Automatización finalizada.

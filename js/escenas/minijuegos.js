@@ -1,4 +1,4 @@
-/* Casita Chispa — Minijuegos de lectura (Etapa 3) */
+/* Violeta's World — Minijuegos de lectura (Etapa 3) */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos, M = CC.Muebles;

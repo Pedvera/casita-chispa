@@ -1,4 +1,4 @@
-/* Casita Chispa — Arte original dibujado con SVG (sin recursos externos) */
+/* Violeta's World — Arte original dibujado con SVG (sin recursos externos) */
 (function () {
   'use strict';
 

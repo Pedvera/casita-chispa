@@ -1,4 +1,4 @@
-/* Casita Chispa — Sonidos y música sintetizados con WebAudio (100% sin archivos externos) */
+/* Violeta's World — Sonidos y música sintetizados con WebAudio (100% sin archivos externos) */
 (function () {
   'use strict';
   const CC = (window.CC = window.CC || {});

@@ -1,4 +1,4 @@
-/* Casita Chispa — Mi Casa: casa ancha con cámara, patio, ascensor, pisos y constructor */
+/* Violeta's World — Mi Casa: casa ancha con cámara, patio, ascensor, pisos y constructor */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos, M = CC.Muebles;

@@ -1,10 +1,12 @@
-# Casita Chispa
+# Violeta's World (el mundo de Violeta)
+
+> Este juego se llamaba antes **Casita Chispa**; ahora se llama **Violeta's World**. La carpeta, el repo (`Pedvera/casita-chispa`), el link de GitHub Pages y la clave de guardado (`casita-chispa-v1`) conservan el nombre viejo para no perder partidas ni enlaces.
 
 Un mundo de juegos para niños y niñas de 3 a 8 años, inspirado en el estilo de los juegos de Toca Boca: ilustración plana y colorida, personajes grandes y expresivos, sin texto obligatorio, sin puntajes, sin relojes y sin final.
 
 Todo el arte es original, dibujado con SVG y animado con código. No se usó ningún recurso, sprite ni personaje de Toca Boca.
 
-- **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Casita Chispa.bat` (Windows + Edge/Chrome).
+- **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Violeta's World.bat` (Windows + Edge/Chrome).
 - **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión. La app Android y su workflow de compilación están en el repo (ver “APK Android” más abajo).
 
 ![El Barrio](capturas/01-barrio.png)
@@ -26,7 +28,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### En la PC
 
-- **Doble clic en `Jugar Casita Chispa.bat`**: abre el juego en una ventana sin pestañas (modo app de Edge/Chrome). Se cierra con `Alt + F4`.
+- **Doble clic en `Jugar Violeta's World.bat`**: abre el juego en una ventana sin pestañas (modo app de Edge/Chrome). Se cierra con `Alt + F4`.
 - También podés abrir directamente `index.html` con doble clic.
 - Arriba a la derecha: botón de **pantalla completa** y botón de **sonido** (activa o silencia todo).
 - En el celular o tablet, el juego pide girar el teléfono (se juega en horizontal).
@@ -40,7 +42,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### Pantalla de inicio
 
-- Al abrir el juego aparece el nombre **Casita Chispa**, los cuatro personajes y dos botones grandes: **¡Jugar!** (entra al barrio) y **Cuentos** (abre el modo de lectura: cuentos con voz, minijuegos y el rincón de colorear).
+- Al abrir el juego aparece el nombre **Violeta's World**, los cuatro personajes y dos botones grandes: **¡Jugar!** (entra al barrio) y **Cuentos** (abre el modo de lectura: cuentos con voz, minijuegos y el rincón de colorear).
 
 ### El Barrio: un mundo para recorrer
 
@@ -84,7 +86,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
   - **Tienda de ropa** (7): perchero, maniquí, espejo de cuerpo entero, mostrador, zapatero, exhibidor de sombreros y cartel de moda.
   - **Comida rápida** (7): mostrador de comida, mesa, banqueta (con asiento), cartel del menú, freidora, dispensador de bebidas y bandeja de comida.
 
-### Cuentos de Casita Chispa (modo lectura, 7–9 años)
+### Cuentos de Violeta's World (modo lectura, 7–9 años)
 
 - Se entra con el botón **Cuentos** de la pantalla de inicio. Es una biblioteca con 4 cuentos, botón para poner **tu nombre**, botón **Aa** para cambiar entre **MAYÚSCULA y minúscula**, y contador de **estrellas**.
 - **4 cuentos**: *El helado perdido* (Sofi y Mateo), *El ascensor misterioso* (Lía y Teo), *Noche de lluvia* (Lía, Teo y un gatito) y *¿Qué hace Lía?* (aventura con decisiones y dos finales).
@@ -138,7 +140,7 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
 - **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche y clima) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `casita-chispa-v3.2`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `violeta-world-v4.0`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
 - **Cámara y mundo**: el barrio (`barrio-iso.js` + `barrio.js`) es un mundo isométrico de 9600 px (múltiplo de 1600 para que las ondas cierren en la vuelta) que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso y también se usa para los 12 edificios editables (`params.edificio`). El estado de la casa y de cada edificio (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`); los edificios nuevos se agregan solos a los guardados viejos.
 - **Voz**: los cuentos, los minijuegos y el rincón de colorear usan `speechSynthesis` con la voz en español que tenga el dispositivo (si no hay, el juego sigue funcionando sin voz).
 - **Archivos**:

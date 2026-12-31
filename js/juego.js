@@ -1,4 +1,4 @@
-/* Casita Chispa — Núcleo del juego: estado, escenas, efectos, editor y controles */
+/* Violeta's World — Núcleo del juego: estado, escenas, efectos, editor y controles */
 (function () {
   'use strict';
   const CC = (window.CC = window.CC || {});

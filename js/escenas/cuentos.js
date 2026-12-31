@@ -1,4 +1,4 @@
-/* Casita Chispa — Modo Cuentos (Etapa 2): 4 cuentos, MAYÚSCULA/minúscula y aventura con decisiones */
+/* Violeta's World — Modo Cuentos (Etapa 2): 4 cuentos, MAYÚSCULA/minúscula y aventura con decisiones */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos, M = CC.Muebles;
@@ -131,7 +131,7 @@
     const L = lector();
     let s = `<rect width="1600" height="900" fill="#FFF3DC"/>
       <g opacity=".55">${Array.from({ length: 16 }, (_, k) => { const a = (k * 22.5 - 90) * Math.PI / 180, w = 0.1; return `<path d="M800 430 L${(800 + Math.cos(a - w) * 1200).toFixed(0)} ${(430 + Math.sin(a - w) * 1200).toFixed(0)} L${(800 + Math.cos(a + w) * 1200).toFixed(0)} ${(430 + Math.sin(a + w) * 1200).toFixed(0)} Z" fill="#FFE6B6"/>`; }).join('')}</g>
-      <text x="820" y="104" text-anchor="middle" font-size="54" font-weight="700" fill="#FF6B57" stroke="#FFF7E8" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Cuentos de Casita Chispa</text>
+      <text x="820" y="104" text-anchor="middle" font-size="50" font-weight="700" fill="#FF6B57" stroke="#FFF7E8" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Cuentos de Violeta's World</text>
       <text x="820" y="138" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}" opacity=".7">Leé, escuchá y ganá estrellas</text>
       <g data-accion="nombre" role="button" tabindex="0" aria-label="Cambiar tu nombre" transform="translate(338 80)">
         <rect x="-120" y="-30" width="240" height="58" rx="29" fill="#D9C4A3" transform="translate(0 5)"/><rect x="-120" y="-34" width="240" height="58" rx="29" fill="#FFF7E8"/>

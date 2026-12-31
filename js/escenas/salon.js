@@ -1,4 +1,4 @@
-/* Casita Chispa — Escena: Salón Mágico (pelo, caras, extras y ropa) */
+/* Violeta's World — Escena: Salón Mágico (pelo, caras, extras y ropa) */
 (function () {
   'use strict';
   const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos;
