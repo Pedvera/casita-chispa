@@ -395,3 +395,7 @@ body {
 @keyframes autoViaja { from { transform: translateX(-180px); } to { transform: translateX(9780px); } }
 @keyframes autoVuelve { from { transform: translateX(9780px); } to { transform: translateX(-180px); } }
 @media (prefers-reduced-motion: reduce) { .auto-viaja { animation: none; transform: translateX(1400px); } .auto-izq { transform: translateX(800px); } }
+
+/* Violeta's World — minimapa circular del barrio */
+.mm-edif { cursor: pointer; }
+.mm-edif:hover .mm-punto { stroke: #2E2545; }

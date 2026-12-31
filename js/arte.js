@@ -681,6 +681,7 @@
     centro: '<path d="M4 20V9h16v11"/><path d="M3 9l1.6-4h14.8L21 9M9 20v-4h6v4"/><path d="M8 12h.01M15.5 12h.01"/>',
     camiseta: '<path d="M8 4 4 6.5 6 10l2-1v11h8V9l2 1 2-3.5L16 4a4 4 0 0 1-8 0Z"/>',
     comida: '<path d="M4 10a8 8 0 0 1 16 0Z"/><path d="M4 13h16M4 15.5h16a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 15.5Z"/>',
+    mapa: '<path d="M3 6.5 9 4l6 2.5 6-2.5v13L15 19.5 9 17l-6 2.5Z"/><path d="M9 4v13M15 6.5v13"/>',
   };
   function icono(nombre, tam = 28, color = 'currentColor', extra = '') {
     return `<svg class="icono" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONOS[nombre] || ''}</svg>`;

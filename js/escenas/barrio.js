@@ -193,6 +193,64 @@
   }
 
   // ---------------------------------------------------------------- escena
+  // ---------------------------------------------------------------- minimapa circular del mundo redondo
+  // Cada punto es un edificio ubicado por su posición (bx) alrededor del anillo de 9600 px.
+  const MAPA = [
+    { x: 404, col: '#FF6B57', nom: 'Mi Casa' }, { x: 1000, col: '#FF8FB8', nom: 'Salón Mágico' }, { x: 1556, col: '#2EC4B6', nom: 'Heladería' },
+    { x: 2150, col: '#FFC83D', nom: 'Escuela' }, { x: 2700, col: '#FF6B57', nom: 'Hospital' }, { x: 3270, col: '#FF8FB8', nom: 'Supermercado' },
+    { x: 4040, col: '#8A6BE0', nom: 'Biblioteca' }, { x: 4600, col: '#4A78C8', nom: 'Comisaría' }, { x: 5200, col: '#3E8E7E', nom: 'Banco' },
+    { x: 5770, col: '#FF9F43', nom: 'Gasolinera' }, { x: 6340, col: '#2EC4B6', nom: 'Minimercado' }, { x: 6920, col: '#FF9F43', nom: 'Almacén' },
+    { x: 7520, col: '#8A6BE0', nom: 'Centro Comercial' }, { x: 8100, col: '#FF6B9E', nom: 'Tienda de ropa' }, { x: 8690, col: '#FFC83D', nom: 'Comida rápida' },
+  ];
+  const R_ANILLO = 70, MM_X = 1470, MM_Y = 766;
+  let rafCamViaje = null;
+  const mapaVisible = () => !(CC.estado.mundo && CC.estado.mundo.mapa === false);
+
+  function minimapaHTML() {
+    let s = `<g class="minimapa-caja" transform="translate(${MM_X} ${MM_Y})"${mapaVisible() ? '' : ' display="none"'}>
+      <circle cx="0" cy="5" r="86" fill="#E0CBA7"/>
+      <circle r="86" fill="#FFF7E8"/>
+      <circle r="${R_ANILLO}" fill="#FFF1DC" stroke="#FFE08A" stroke-width="11"/>
+      <circle r="${R_ANILLO}" fill="none" stroke="#FFFDF8" stroke-width="2.5" opacity=".55"/>
+      <g pointer-events="none"><circle r="23" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/>${A.iconoSVG('casa', -13, -13, 26, C.tinta)}</g>`;
+    MAPA.forEach((m, i) => {
+      const ang = (m.x / L_MUNDO) * Math.PI * 2 - Math.PI / 2;
+      s += `<g class="mm-edif" data-mapa="${i}" role="button" tabindex="0" aria-label="Viajar a ${m.nom}" transform="translate(${(Math.cos(ang) * R_ANILLO).toFixed(1)} ${(Math.sin(ang) * R_ANILLO).toFixed(1)})"><circle r="18" fill="transparent"/><circle class="mm-punto" r="8.5" fill="${m.col}" stroke="#FFFDF8" stroke-width="3.5"/></g>`;
+    });
+    s += `<g id="mm-cam" pointer-events="none"><circle r="14" fill="#2E2545"/><circle r="8" fill="#FFF7E8"/><circle r="3.4" fill="#FF6B57"/></g>
+    </g>`;
+    return s;
+  }
+  function indiceMasCercano(x) {
+    let mejor = 0, dm = Infinity;
+    MAPA.forEach((m, i) => { let d = Math.abs(m.x - x); if (d > L_MUNDO / 2) d = L_MUNDO - d; if (d < dm) { dm = d; mejor = i; } });
+    return mejor;
+  }
+  function toggleMapa() {
+    const m = CC.estado.mundo || (CC.estado.mundo = { noche: false, clima: 0, mapa: true });
+    m.mapa = !mapaVisible(); CC.guardar();
+    const caja = raizRef && raizRef.querySelector('.minimapa-caja');
+    if (caja) { if (m.mapa) caja.removeAttribute('display'); else caja.setAttribute('display', 'none'); }
+    S.tap();
+  }
+  function viajarA(i) {
+    const m = MAPA[i]; if (!m || entrando) return;
+    S.tap(); S.whoosh(); bordeCam = 0;
+    const destinoBase = ((m.x - 800) % L_MUNDO + L_MUNDO) % L_MUNDO;
+    const actual = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO;
+    let delta = (((destinoBase - actual) % L_MUNDO) + L_MUNDO) % L_MUNDO;
+    if (delta > L_MUNDO / 2) delta -= L_MUNDO;
+    const desde = camX, hasta = camX + delta, t0 = performance.now(), dur = Math.max(450, Math.min(1200, 420 + Math.abs(delta) * 0.16));
+    if (rafCamViaje) cancelAnimationFrame(rafCamViaje);
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camX = desde + (hasta - desde) * e; aplicarCam();
+      if (k < 1) rafCamViaje = requestAnimationFrame(paso);
+      else { rafCamViaje = null; camX = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO; aplicarCam(); Fx.burbuja(800, 250, m.nom, { fs: 32, dur: 1300 }); S.pop(1.3); }
+    };
+    rafCamViaje = requestAnimationFrame(paso);
+  }
+
   let raizRef = null, overlay = null, editorRef = null, idxEdit = -1, previewTimer = null;
 
   const L_MUNDO = 9600;
@@ -357,9 +415,14 @@
     const ANCHO_FONDO = 1600, offLejos = (base * 0.18) % ANCHO_FONDO, offMedio = (base * 0.42) % ANCHO_FONDO;
     raizRef.querySelectorAll('.capa-lejos').forEach((g, k) => { g.setAttribute('transform', `translate(${(k * ANCHO_FONDO - ANCHO_FONDO - offLejos).toFixed(1)} 0)`); });
     raizRef.querySelectorAll('.capa-medio').forEach((g, k) => { g.setAttribute('transform', `translate(${(k * ANCHO_FONDO - ANCHO_FONDO - offMedio).toFixed(1)} 0)`); });
-    const dots = raizRef.querySelectorAll('.punto-mapa');
-    const act = Math.floor(base / (L_MUNDO / 3) + 0.0001) % 3;
-    dots.forEach((d, i) => { d.setAttribute('fill', i === act ? '#FF6B57' : '#D9C4A3'); d.setAttribute('r', i === act ? 8 : 6); });
+    // minimapa circular: marcador de posición de la cámara y edificio más cercano al centro
+    const camM = raizRef.querySelector('#mm-cam');
+    if (camM) {
+      const ang = (base / L_MUNDO) * Math.PI * 2 - Math.PI / 2;
+      camM.setAttribute('transform', `translate(${(Math.cos(ang) * R_ANILLO).toFixed(1)} ${(Math.sin(ang) * R_ANILLO).toFixed(1)})`);
+      const cerca = indiceMasCercano((base + 800) % L_MUNDO);
+      raizRef.querySelectorAll('.mm-punto').forEach((c, i) => c.setAttribute('r', i === cerca ? '11' : '8.5'));
+    }
   }
   function moverCam(dir) {
     const desde = camX, hasta = desde + dir * 640;
@@ -473,12 +536,13 @@
           <text x="0" y="8" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}">Deslizá el barrio para recorrerlo</text>
           <g transform="rotate(180 211 1)">${A.iconoSVG('flecha', 198, -12, 26, C.tinta)}</g>
         </g>
-        <g transform="translate(88 178)"><circle class="punto-mapa" cx="0" cy="0" r="6" fill="#FF6B57"/><circle class="punto-mapa" cx="26" cy="0" r="6" fill="#D9C4A3"/><circle class="punto-mapa" cx="52" cy="0" r="6" fill="#D9C4A3"/></g>
         ${CC.htmlGrano(0.5)}
         ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
         ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}
         <g id="botones-cielo">${botonesCieloHTML()}</g>
         ${CC.htmlControles({})}
+        <g id="minimapa">${minimapaHTML()}</g>
+        ${CC.botonUI({ x: 1552, y: 862, r: 26, fill: '#FFF7E8', labio: '#D9C4A3', icono: 'mapa', accion: 'mapa', etiqueta: 'Mostrar u ocultar el minimapa del mundo redondo' })}
       </g>`;
       aplicarCam();
       dibujarCrew();
@@ -492,8 +556,11 @@
           if (a === 'cam') moverCam(Number(acc.getAttribute('data-val')) || 1);
           else if (a === 'noche') toggleNocheB();
           else if (a === 'clima') cambiarClimaB();
+          else if (a === 'mapa') toggleMapa();
           return;
         }
+        const mm = CC.cerca(e, '[data-mapa]');
+        if (mm) { viajarA(Number(mm.getAttribute('data-mapa'))); return; }
         const ed = CC.cerca(e, '[data-escena]');
         if (ed) {
           if (entrando) return;
@@ -528,6 +595,7 @@
     },
     desmontar() {
       if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
+      if (rafCamViaje) { cancelAnimationFrame(rafCamViaje); rafCamViaje = null; }
       arrastreCam = null; bordeCam = 0; camX = 0; entrando = false;
       if (overlay) { overlay.remove(); overlay = null; }
       editorRef = null; idxEdit = -1; raizRef = null;

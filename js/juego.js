@@ -39,7 +39,7 @@
       if (CC.Muebles && CC.Muebles.normalizarCasa) casa = CC.Muebles.normalizarCasa(g.casa);
       else if (CC.normalizarCasa) casa = CC.normalizarCasa(g.casa);
       const gm = g.mundo || {};
-      const mundo = { noche: !!gm.noche, clima: [0, 1, 2].indexOf(gm.clima) >= 0 ? gm.clima : 0 };
+      const mundo = { noche: !!gm.noche, clima: [0, 1, 2].indexOf(gm.clima) >= 0 ? gm.clima : 0, mapa: gm.mapa !== false };
       const edificios = {};
       Object.keys(base.edificios).forEach(k => { let e = null; try { e = CC.Muebles.normalizarCasa(g.edificios && g.edificios[k], true); } catch (err) {} edificios[k] = e || JSON.parse(JSON.stringify(base.edificios[k])); });
       const gl = g.lector || {};
