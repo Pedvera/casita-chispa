@@ -11,6 +11,17 @@
     return s;
   };
 
+  // Carteles "de frente": se dibujan con la inversa de la matriz de cada cara para que el texto quede siempre derecho y legible
+  const FRENTE_TECHO = 'matrix(-0.57735 0.57735 -1 -1 0 0)';
+  const FRENTE_IZQ = 'matrix(-1.1547 -0.57735 0 1 0 0)';
+  const FRENTE_DER = 'matrix(1.1547 0.57735 0 1 0 0)';
+  function cartel(texto, col, borde, fs, fondo) {
+    fs = fs || 14;
+    const w = Math.max(46, Math.round(texto.length * fs * 0.66 + 24)), h = fs + 11;
+    return `<g><rect x="${-w / 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" rx="${h / 2}" fill="#1E1830" opacity=".16"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${fondo || '#FFF7E8'}" ${borde ? `stroke="${borde}" stroke-width="3.5"` : ''}/><text x="0" y="${(fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}">${texto}</text></g>`;
+  }
+  const cartelEn = (frente, x, y, html) => `<g transform="translate(${x} ${y}) ${frente}">${html}</g>`;
+
   function bld(o) {
     const { bx, by, A: a, B: b, H, cL, cR, cT } = o;
     const rcx = ((b - a) * K / 2), rcy = (-(a + b) * S / 2 - H);
@@ -56,7 +67,7 @@
         <rect x="12" y="${-h + 82}" width="46" height="12" rx="6" fill="#FF9F43"/><circle cx="22" cy="${-h + 78}" r="6" fill="#74C365"/><circle cx="35" cy="${-h + 76}" r="7" fill="#FF8FB8"/><circle cx="48" cy="${-h + 78}" r="6" fill="#FFC83D"/>
         <rect x="${a - 66}" y="-94" width="48" height="94" rx="17" fill="#2EC4B6"/><circle cx="${a - 30}" cy="-46" r="5" fill="#FFC83D"/><rect x="${a - 56}" y="-78" width="22" height="24" rx="6" fill="#CFF1F3"/>
         <rect x="${a - 70}" y="-8" width="56" height="9" rx="4.5" fill="#D9C4A3"/>
-        <g transform="translate(${a - 82} -64)"><circle cx="0" cy="0" r="10" fill="#FFC83D" stroke="#FFF7E8" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#9A6A00">1</text></g>`,
+        ${cartelEn(FRENTE_IZQ, a - 82, -64, '<circle cx="0" cy="0" r="11" fill="#FFC83D" stroke="#FFF7E8" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#9A6A00">1</text>')}`,
       der: (b, h) => `<rect x="24" y="${-h + 48}" width="38" height="42" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><rect x="80" y="${-h + 48}" width="38" height="42" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/>
         <rect x="20" y="${-h + 90}" width="46" height="10" rx="5" fill="#FF9F43"/><rect x="76" y="${-h + 90}" width="46" height="10" rx="5" fill="#FF9F43"/>
         <circle cx="30" cy="${-h + 86}" r="7" fill="#74C365"/><circle cx="44" cy="${-h + 84}" r="8" fill="#FF8FB8"/><circle cx="58" cy="${-h + 86}" r="6" fill="#FFC83D"/>
@@ -79,9 +90,9 @@
         <rect x="24" y="-132" width="92" height="76" rx="15" fill="#CFF1F3"/><path d="M24 -96 H116" stroke="#FFF7E8" stroke-width="6"/>
         <rect x="34" y="-122" width="14" height="22" rx="5" fill="#FF6B57"/><rect x="54" y="-118" width="14" height="18" rx="5" fill="#FFC83D"/><rect x="74" y="-124" width="14" height="24" rx="5" fill="#2EC4B6"/><rect x="92" y="-118" width="14" height="18" rx="5" fill="#8A6BE0"/>
         <circle cx="46" cy="-80" r="9" fill="#FF8FB8"/><circle cx="74" cy="-76" r="9" fill="#FFC83D"/><circle cx="98" cy="-82" r="8" fill="#2EC4B6"/>
-        <rect x="18" y="-46" width="104" height="24" rx="12" fill="#E36C98"/><text x="70" y="-29" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFDF8">BELLEZA Y MAGIA</text>`,
+        ${cartelEn(FRENTE_DER, 70, -32, cartel('BELLEZA Y MAGIA', '#FFFDF8', '#E36C98', 11, '#E36C98'))}`,
       techo: (a, b) => `${A.estrella(a * 0.72, b * 0.74, 15, '#FFF7E8', 'class="anim-latir"')}${A.corazon(a * 0.28, b * 0.72, 12, '#FFE08A')}
-        <g transform="translate(${a * 0.72} ${b * 0.28}) rotate(-4)"><rect x="-38" y="-13" width="76" height="26" rx="13" fill="#FFF7E8" stroke="#E36C98" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#E36C98">SALÓN</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('SALÓN', '#E36C98', '#E36C98', 13))}`,
     });
   }
   function isoHeladeria() {
@@ -95,10 +106,10 @@
       der: (b, h) => `${toldas(8, -h + 46, b - 16, 26, 6, '#1FA598', '#FFF7E8')}
         <rect x="24" y="-128" width="92" height="62" rx="14" fill="#FFF7E8"/><rect x="32" y="-120" width="76" height="46" rx="10" fill="#CFF1F3"/>
         <circle cx="50" cy="-96" r="11" fill="#FF8FB8"/><circle cx="70" cy="-92" r="11" fill="#FFC83D"/><circle cx="90" cy="-98" r="11" fill="#2EC4B6"/>
-        <rect x="22" y="-56" width="96" height="22" rx="11" fill="#1FA598"/><text x="70" y="-41" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF7E8">3 BOLAS $2</text>
+        ${cartelEn(FRENTE_DER, 70, -46, cartel('3 BOLAS $2', '#FFF7E8', '#1FA598', 12, '#1FA598'))}
         <rect x="18" y="-32" width="104" height="22" rx="8" fill="#FFF7E8" stroke="#8FD7F2" stroke-width="4"/><rect x="26" y="-28" width="16" height="14" rx="4" fill="#FF8FB8"/><rect x="46" y="-28" width="16" height="14" rx="4" fill="#FFC83D"/><rect x="66" y="-28" width="16" height="14" rx="4" fill="#2EC4B6"/><rect x="86" y="-28" width="16" height="14" rx="4" fill="#8A6BE0"/>`,
       techo: (a, b) => `<g transform="translate(${-a * 0.26} ${b * 0.04})"><path d="M${a * 0.42} ${b * 0.3} L${a * 0.5} ${b * 0.8} L${a * 0.58} ${b * 0.3} Z" fill="#E7A65A"/><circle cx="${a * 0.42}" cy="${b * 0.28}" r="15" fill="#9FE3D5"/><circle cx="${a * 0.58}" cy="${b * 0.27}" r="15" fill="#FFD66B"/><circle cx="${a * 0.5}" cy="${b * 0.22}" r="18" fill="#FF8FB8"/><circle cx="${a * 0.5}" cy="${b * 0.12}" r="6" fill="#E8505B"/></g>
-        <g transform="translate(${a * 0.77} ${b * 0.25}) rotate(4)"><rect x="-34" y="-12" width="68" height="24" rx="12" fill="#FFF7E8" stroke="#2EC4B6" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#E36C98">HELADOS</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('HELADOS', '#E36C98', '#2EC4B6', 12))}`,
     });
   }
   function isoEscuela() {
@@ -112,9 +123,9 @@
       der: (b, h) => `<rect x="24" y="${-h + 46}" width="42" height="44" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="${-h + 46}" width="42" height="44" rx="10" fill="#8FD7F2" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M45 ${-h + 48} V${-h + 88} M26 ${-h + 68} H64 M103 ${-h + 48} V${-h + 88} M84 ${-h + 68} H122" stroke="#FFF7E8" stroke-width="4"/>
         ${toldas(18, -86, 110, 20, 5, '#FF9F43', '#FFC83D')}
-        <rect x="26" y="-58" width="98" height="36" rx="8" fill="#2E2545"/><text x="75" y="-34" text-anchor="middle" font-size="19" font-weight="700" fill="#FFF7E8">1 + 1 = 2</text>`,
+        ${cartelEn(FRENTE_DER, 75, -38, cartel('1 + 1 = 2', '#FFF7E8', '#FFC83D', 18, '#2E2545'))}`,
       techo: (a, b) => `<rect x="${a * 0.3}" y="${b * 0.3}" width="6" height="46" fill="#C9965C"/><path d="M${a * 0.3 + 6} ${b * 0.3 + 2} L${a * 0.3 + 40} ${b * 0.3 + 12} L${a * 0.3 + 6} ${b * 0.3 + 24} Z" fill="#FF6B57"/><circle cx="${a * 0.74}" cy="${b * 0.68}" r="21" fill="#FFF7E8" stroke="#FFC83D" stroke-width="6"/><path d="M${a * 0.74} ${b * 0.68 - 12} V${b * 0.68} L${a * 0.74 + 10} ${b * 0.68 + 5}" stroke="#2E2545" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-        <g transform="translate(${a * 0.72} ${b * 0.24}) rotate(-3)"><rect x="-40" y="-12" width="80" height="24" rx="10" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#E07C22">ESCUELA</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('ESCUELA', '#E07C22', '#FFC83D', 13))}`,
     });
   }
   function isoHospital() {
@@ -129,9 +140,9 @@
         <path d="M44 ${-h + 48} V${-h + 90} M24 ${-h + 69} H66 M104 ${-h + 48} V${-h + 90} M84 ${-h + 69} H126" stroke="#D6E2EA" stroke-width="4"/>
         <rect x="52" y="-96" width="48" height="14" rx="6" fill="#FF6B57"/><rect x="69" y="-110" width="14" height="42" rx="6" fill="#FF6B57"/>
         <path d="M20 -54 H132" stroke="#D6E2EA" stroke-width="7" stroke-linecap="round"/>
-        <rect x="26" y="-46" width="98" height="24" rx="12" fill="#FFF7E8" stroke="#5AB8F0" stroke-width="4"/><text x="75" y="-29" text-anchor="middle" font-size="12" font-weight="700" fill="#2F8FD0">GUARDIA 24HS</text>`,
+        ${cartelEn(FRENTE_DER, 75, -36, cartel('GUARDIA 24HS', '#2F8FD0', '#5AB8F0', 12))}`,
       techo: (a, b) => `<circle cx="${a * 0.25}" cy="${b * 0.74}" r="19" fill="#FFF7E8"/><rect x="${a * 0.25 - 12}" y="${b * 0.74 - 4}" width="24" height="8" rx="3" fill="#FF6B57"/><rect x="${a * 0.25 - 4}" y="${b * 0.74 - 12}" width="8" height="24" rx="3" fill="#FF6B57"/>
-        <g transform="translate(${a * 0.72} ${b * 0.28}) rotate(3)"><rect x="-42" y="-12" width="84" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#FF6B57">HOSPITAL</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('HOSPITAL', '#FF6B57', '#FF6B57', 12))}`,
     });
   }
   function isoSuper() {
@@ -146,7 +157,7 @@
         <circle cx="38" cy="-112" r="11" fill="#FF6B57"/><rect x="54" y="-124" width="20" height="24" rx="5" fill="#FFC83D"/><rect x="80" y="-126" width="18" height="26" rx="5" fill="#2EC4B6"/><circle cx="110" cy="-112" r="11" fill="#8A6BE0"/>
         <circle cx="40" cy="-76" r="11" fill="#74C365"/><rect x="58" y="-86" width="22" height="20" rx="5" fill="#FF8FB8"/><circle cx="98" cy="-76" r="11" fill="#FF9F43"/>
         <g transform="translate(28 -42)"><path d="M0 0 H10 L16 24 H58 L64 8 H14" fill="none" stroke="#9AA0B5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="32" r="6" fill="#3B3350"/><circle cx="50" cy="32" r="6" fill="#3B3350"/><rect x="26" y="6" width="14" height="12" rx="3" fill="#FFC83D"/><rect x="44" y="8" width="12" height="10" rx="3" fill="#FF6B57"/></g>`,
-      techo: (a, b) => `<g transform="translate(${a * 0.72} ${b * 0.3}) rotate(-3)"><rect x="-33" y="-13" width="66" height="26" rx="13" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#E36C98">SÚPER</text></g>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('SÚPER', '#E36C98', '#FF8FB8', 15))}`,
     });
   }
   function isoBiblioteca() {
@@ -159,9 +170,9 @@
       der: (b, h) => `<rect x="20" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="${-h + 46}" width="46" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M20 ${-h + 84} H66 M82 ${-h + 84} H128" stroke="#FFF7E8" stroke-width="5"/>
         <rect x="28" y="${-h + 92}" width="10" height="22" rx="2" fill="#FF8FB8"/><rect x="44" y="${-h + 88}" width="10" height="26" rx="2" fill="#5AB8F0"/><rect x="92" y="${-h + 94}" width="10" height="20" rx="2" fill="#74C365"/><rect x="108" y="${-h + 88}" width="10" height="26" rx="2" fill="#FF9F43"/>
-        <rect x="20" y="-46" width="110" height="26" rx="10" fill="#FFF7E8" stroke="#8A6BE0" stroke-width="4"/><text x="75" y="-28" text-anchor="middle" font-size="12" font-weight="700" fill="#8A6BE0">LIBROS Y CUENTOS</text>`,
+        ${cartelEn(FRENTE_DER, 75, -34, cartel('LIBROS Y CUENTOS', '#8A6BE0', '#8A6BE0', 11))}`,
       techo: (a, b) => `<g transform="translate(${a * 0.74} ${b * 0.74}) rotate(-8)"><rect x="-26" y="-9" width="52" height="12" rx="5" fill="#FFC83D"/><rect x="-22" y="-18" width="46" height="12" rx="5" fill="#FF8FB8"/><rect x="-18" y="-27" width="40" height="12" rx="5" fill="#5AB8F0"/></g>
-        <g transform="translate(${a * 0.72} ${b * 0.3}) rotate(4)"><rect x="-33" y="-12" width="66" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8A6BE0">BIBLIO</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('BIBLIO', '#8A6BE0', '#8A6BE0', 13))}`,
     });
   }
   function isoPolicia() {
@@ -170,120 +181,151 @@
       izq: (a, h) => `<rect x="16" y="${-h + 42}" width="48" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M40 ${-h + 44} V${-h + 88} M18 ${-h + 66} H62" stroke="#FFF7E8" stroke-width="4"/>
         <rect x="94" y="-98" width="50" height="98" rx="16" fill="#4A78C8"/><rect x="102" y="-80" width="34" height="30" rx="8" fill="#CFF1F3"/>${A.estrella(119, -30, 9, '#FFC83D')}
         <circle cx="92" cy="-110" r="8" fill="#FF6B57"/><circle cx="103" cy="-110" r="8" fill="#5AB8F0"/>
-        <rect x="14" y="-40" width="64" height="24" rx="12" fill="#FFF7E8" stroke="#4A78C8" stroke-width="4"/><text x="46" y="-23" text-anchor="middle" font-size="12" font-weight="700" fill="#4A78C8">ORDEN</text>`,
+        ${cartelEn(FRENTE_IZQ, 44, -30, cartel('ORDEN', '#4A78C8', '#4A78C8', 12))}`,
       der: (b, h) => `<rect x="20" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M43 ${-h + 46} V${-h + 90} M22 ${-h + 68} H64" stroke="#FFF7E8" stroke-width="4"/>
         <rect x="82" y="${-h + 44}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M105 ${-h + 46} V${-h + 90} M84 ${-h + 68} H126" stroke="#FFF7E8" stroke-width="4"/>
         ${toldas(18, -30, 110, 18, 5, '#4A78C8', '#FFF7E8')}
-        <rect x="26" y="-58" width="94" height="22" rx="11" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/><text x="73" y="-42" text-anchor="middle" font-size="12" font-weight="700" fill="#2F5FA8">SIEMPRE CERCA</text>`,
+        ${cartelEn(FRENTE_DER, 73, -47, cartel('SIEMPRE CERCA', '#2F5FA8', '#FFC83D', 11))}`,
       techo: (a, b) => `<g transform="translate(${a * 0.24} ${b * 0.7})"><rect x="-20" y="-22" width="42" height="12" rx="6" fill="#2F5FA8"/><circle cx="-9" cy="0" r="10" fill="#FF6B57"/><circle cx="12" cy="0" r="10" fill="#5AB8F0"/><circle cx="-12" cy="-3" r="3.5" fill="#FFB0A4"/><circle cx="9" cy="-3" r="3.5" fill="#CFF1F3"/></g>
-        <g transform="translate(${a * 0.72} ${b * 0.3}) rotate(-3)"><rect x="-36" y="-12" width="72" height="24" rx="12" fill="#FFF7E8"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#4A78C8">POLICÍA</text></g>`,
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('POLICÍA', '#4A78C8', '#4A78C8', 13))}`,
     });
   }
   function isoBanco() {
     return edif({
-      bx: 5200, by: 776, A: 160, B: 146, H: 176, cL: '#EAF4EC', cR: '#D3E4D6', cT: '#3E8E7E', icono: 'billete', nombre: 'Banco', escena: 'casa', edificio: 'banco', aria: 'Entrar al Banco',
+      k: 1.15, bx: 5200, by: 776, A: 160, B: 146, H: 176, cL: '#EAF4EC', cR: '#D3E4D6', cT: '#3E8E7E', icono: 'billete', nombre: 'Banco', escena: 'casa', edificio: 'banco', aria: 'Entrar al Banco',
       izq: (a, h) => `<rect x="16" y="${-h + 42}" width="36" height="42" rx="9" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="108" y="${-h + 42}" width="36" height="42" rx="9" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
-        <rect x="58" y="-104" width="56" height="104" rx="12" fill="#2E8B7E"/><rect x="68" y="-92" width="36" height="92" rx="8" fill="#7FD3C6"/><path d="M68 -60 H104" stroke="#FFF7E8" stroke-width="5"/>
-        <circle cx="86" cy="-120" r="13" fill="#FFC83D" stroke="#FFF7E8" stroke-width="4"/><text x="86" y="-113" text-anchor="middle" font-size="19" font-weight="700" fill="#9A6A00">$</text>`,
+        <rect x="12" y="${-h + 86}" width="42" height="10" rx="5" fill="#FFC83D"/><circle cx="22" cy="${-h + 82}" r="6" fill="#74C365"/><circle cx="34" cy="${-h + 80}" r="7" fill="#FF8FB8"/><circle cx="46" cy="${-h + 82}" r="6" fill="#FFC83D"/>
+        <rect x="104" y="${-h + 86}" width="42" height="10" rx="5" fill="#FFC83D"/><circle cx="114" cy="${-h + 82}" r="6" fill="#FF8FB8"/><circle cx="126" cy="${-h + 80}" r="7" fill="#74C365"/><circle cx="138" cy="${-h + 82}" r="6" fill="#FFC83D"/>
+        <rect x="52" y="-104" width="62" height="104" rx="12" fill="#2E8B7E"/><rect x="62" y="-92" width="42" height="92" rx="8" fill="#7FD3C6"/><path d="M62 -60 H104" stroke="#FFF7E8" stroke-width="5"/>
+        <circle cx="83" cy="-122" r="14" fill="#FFC83D" stroke="#FFF7E8" stroke-width="4"/><text x="83" y="-115" text-anchor="middle" font-size="20" font-weight="700" fill="#9A6A00">$</text>
+        <circle cx="40" cy="-22" r="11" fill="#FFC83D" stroke="#E0A31C" stroke-width="4"/><circle cx="24" cy="-12" r="8" fill="#FFE08A" stroke="#E0A31C" stroke-width="3"/>`,
       der: (b, h) => `<rect x="20" y="${-h + 46}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="80" y="${-h + 46}" width="46" height="48" rx="10" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M43 ${-h + 48} V${-h + 92} M22 ${-h + 70} H64 M103 ${-h + 48} V${-h + 92} M82 ${-h + 70} H124" stroke="#FFF7E8" stroke-width="4"/>
-        <rect x="20" y="-72" width="108" height="12" rx="6" fill="#FFC83D"/><rect x="36" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="64" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="92" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/>`,
-      techo: (a, b) => `<circle cx="${a * 0.36}" cy="${b * 0.58}" r="27" fill="#FFF7E8" stroke="#FFC83D" stroke-width="7"/><text x="${a * 0.36}" y="${b * 0.58 + 11}" text-anchor="middle" font-size="32" font-weight="700" fill="#3E8E7E">$</text>
-        <rect x="${a * 0.66}" y="${b * 0.3}" width="34" height="46" rx="8" fill="#FFF7E8"/><path d="M${a * 0.66 + 17} ${b * 0.3 + 8} V${b * 0.3 + 38} M${a * 0.66 + 6} ${b * 0.3 + 20} H${a * 0.66 + 28}" stroke="#3E8E7E" stroke-width="5" stroke-linecap="round"/>`,
+        ${cartelEn(FRENTE_DER, 74, -144, cartel('BANCO', '#2E8B7E', '#2E8B7E', 13))}
+        <rect x="20" y="-72" width="108" height="12" rx="6" fill="#FFC83D"/>
+        <rect x="32" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="64" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/><rect x="96" y="-60" width="16" height="60" rx="6" fill="#FFF7E8"/>
+        <rect x="24" y="-8" width="104" height="10" rx="5" fill="#2E8B7E"/>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('BANCO', '#2E8B7E', '#2E8B7E', 13))}
+        <circle cx="${a * 0.25}" cy="${b * 0.72}" r="24" fill="#FFF7E8" stroke="#FFC83D" stroke-width="6"/><text x="${a * 0.25}" y="${b * 0.72 + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="#3E8E7E">$</text>
+        <g transform="translate(${a * 0.72} ${b * 0.74})"><rect x="-24" y="-8" width="48" height="16" rx="5" fill="#FFF7E8"/><path d="M-16 -8 V8 M-8 -8 V8 M0 -8 V8 M8 -8 V8 M16 -8 V8" stroke="#3E8E7E" stroke-width="4" stroke-linecap="round"/></g>`,
     });
   }
   function isoGasolinera() {
     return edif({
-      bx: 5770, by: 778, A: 165, B: 150, H: 150, cL: '#FFF1E2', cR: '#F3DCC5', cT: '#FF6B57', icono: 'surtidor', nombre: 'Gasolinera', escena: 'casa', edificio: 'gasolinera', aria: 'Entrar a la Gasolinera',
+      k: 1.15, bx: 5770, by: 778, A: 165, B: 150, H: 150, cL: '#FFF1E2', cR: '#F3DCC5', cT: '#FF6B57', icono: 'surtidor', nombre: 'Gasolinera', escena: 'casa', edificio: 'gasolinera', aria: 'Entrar a la Gasolinera',
       izq: (a, h) => `${toldas(12, -h + 26, a - 22, 24, 6, '#FF6B57', '#FFF7E8')}
         <rect x="18" y="-96" width="54" height="44" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -94 V-54 M20 -72 H70" stroke="#FFF7E8" stroke-width="4"/>
+        ${cartelEn(FRENTE_IZQ, 42, -34, cartel('NAFTA $1', '#7A3B1A', '#E0A31C', 12, '#FFC83D'))}
+        <g transform="translate(28 -4)"><path d="M-8 12 L0 -14 L8 12 Z" fill="#FF9F43"/><path d="M-5 2 H5" stroke="#FFF7E8" stroke-width="4"/><rect x="-10" y="10" width="20" height="6" rx="3" fill="#FF6B57"/></g>
         <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF6B57"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
       der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B57', '#FFF7E8')}
         <rect x="22" y="-100" width="56" height="74" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="86" y="-100" width="46" height="74" rx="12" fill="#FF6B57"/><circle cx="110" cy="-62" r="5" fill="#FFC83D"/>
         <path d="M34 -88 h30 M34 -76 h20" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>
+        <g><rect x="30" y="-56" width="11" height="26" rx="4" fill="#FFC83D"/><rect x="44" y="-62" width="11" height="32" rx="4" fill="#FF6B57"/><rect x="58" y="-54" width="11" height="24" rx="4" fill="#5AB8F0"/></g>
         <rect x="24" y="-20" width="110" height="12" rx="6" fill="#FFC83D"/>`,
-      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="34" fill="#FFF7E8" stroke="#FF6B57" stroke-width="7"/><path d="M${a * 0.5} ${b * 0.5 - 20} C${a * 0.5 + 9} ${b * 0.5 - 7} ${a * 0.5 + 17} ${b * 0.5 + 3} ${a * 0.5 + 17} ${b * 0.5 + 11} A17 17 0 0 1 ${a * 0.5 - 17} ${b * 0.5 + 11} C${a * 0.5 - 17} ${b * 0.5 + 3} ${a * 0.5 - 9} ${b * 0.5 - 7} ${a * 0.5} ${b * 0.5 - 20} Z" fill="#FFC83D"/>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('NAFTA', '#C8432F', '#FF6B57', 13))}
+        <g transform="translate(${a * 0.25} ${b * 0.72}) rotate(-6)"><path d="M-16 -12 C-6 -4 6 -4 16 -12 L12 12 Q0 18 -12 12 Z" fill="#E7A65A"/><path d="M-8 -8 L-6 10 M0 -6 V12 M8 -8 L6 10" stroke="#C9853F" stroke-width="3.5" stroke-linecap="round"/></g>`,
     });
   }
   function isoMinimercado() {
     return edif({
-      bx: 6340, by: 780, A: 160, B: 148, H: 164, cL: '#EAF7EE', cR: '#D3EAD9', cT: '#2EC4B6', icono: 'bolsa', nombre: 'Minimercado', escena: 'casa', edificio: 'minimercado', aria: 'Entrar al Minimercado',
+      k: 1.15, bx: 6340, by: 780, A: 160, B: 148, H: 164, cL: '#EAF7EE', cR: '#D3EAD9', cT: '#2EC4B6', icono: 'bolsa', nombre: 'Minimercado', escena: 'casa', edificio: 'minimercado', aria: 'Entrar al Minimercado',
       izq: (a, h) => `${toldas(10, -h + 27, a - 18, 24, 6, '#2EC4B6', '#FFF7E8')}
         <rect x="18" y="-94" width="54" height="42" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -92 V-54 M20 -74 H70" stroke="#FFF7E8" stroke-width="4"/>
+        <g><rect x="10" y="-42" width="50" height="36" rx="8" fill="#C9965C"/><path d="M10 -26 H60" stroke="#B98A55" stroke-width="5"/><circle cx="22" cy="-44" r="8" fill="#FF6B57"/><circle cx="36" cy="-46" r="8" fill="#FFC83D"/><circle cx="49" cy="-43" r="7" fill="#74C365"/></g>
         <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF9F43"/><rect x="104" y="-84" width="30" height="36" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
       der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#2EC4B6', '#FFF7E8')}
         <rect x="20" y="-102" width="52" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="84" y="-102" width="46" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M20 -68 H72 M84 -68 H130" stroke="#FFF7E8" stroke-width="5"/>
         <circle cx="34" cy="-86" r="9" fill="#FF6B57"/><circle cx="50" cy="-84" r="8" fill="#FFC83D"/><rect x="96" y="-96" width="10" height="24" rx="3" fill="#74C365"/><rect x="110" y="-92" width="10" height="20" rx="3" fill="#8A6BE0"/>
         <rect x="24" y="-38" width="100" height="12" rx="6" fill="#FFC83D"/><circle cx="42" cy="-26" r="11" fill="#FF9F43"/><circle cx="68" cy="-26" r="11" fill="#74C365"/><circle cx="94" cy="-26" r="11" fill="#FF6B57"/>`,
-      techo: (a, b) => `<g transform="translate(${a * 0.3} ${b * 0.3})"><path d="M14 30 V16 a15 15 0 0 1 30 0 V30 Z" fill="none" stroke="#FF6B57" stroke-width="6" stroke-linejoin="round"/><path d="M4 28 h50 l-5 34 h-40 Z" fill="#FFF7E8" stroke="#FF6B57" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="44" r="7" fill="#FFC83D"/></g>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.25} ${b * 0.72})"><path d="M-12 14 V0 a12 12 0 0 1 24 0 V14 Z" fill="none" stroke="#FF6B57" stroke-width="5" stroke-linejoin="round"/><path d="M-21 12 h42 l-5 28 h-32 Z" fill="#FFF7E8" stroke="#FF6B57" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="26" r="6" fill="#FFC83D"/></g>
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('MINI', '#0E9C90', '#0E9C90', 13))}`,
     });
   }
   function isoAlmacen() {
     return edif({
-      bx: 6920, by: 780, A: 160, B: 148, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF9F43', icono: 'almacen', nombre: 'Almacén', escena: 'casa', edificio: 'almacen', aria: 'Entrar al Almacén',
+      k: 1.15, bx: 6920, by: 780, A: 160, B: 148, H: 162, cL: '#FFF3D6', cR: '#F2E0BD', cT: '#FF9F43', icono: 'almacen', nombre: 'Almacén', escena: 'casa', edificio: 'almacen', aria: 'Entrar al Almacén',
       izq: (a, h) => `${toldas(10, -h + 27, a - 18, 24, 6, '#FF9F43', '#FFF7E8')}
         <rect x="18" y="-94" width="54" height="42" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><path d="M45 -92 V-54 M20 -74 H70" stroke="#FFF7E8" stroke-width="4"/>
-        <rect x="96" y="-100" width="46" height="100" rx="15" fill="#B97A36"/><rect x="104" y="-86" width="30" height="38" rx="8" fill="#F3D3A6"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>
-        <rect x="14" y="-44" width="40" height="38" rx="8" fill="#E7B07A" stroke="#C9965C" stroke-width="4"/><path d="M34 -44 V-6 M14 -25 H54" stroke="#C9965C" stroke-width="4"/>`,
+        <path d="M10 -6 Q4 -30 14 -46 Q22 -56 30 -46 Q40 -30 34 -6 Z" fill="#F1E3C8"/><path d="M14 -46 Q22 -40 30 -46" stroke="#D9C4A3" stroke-width="5" fill="none"/>
+        <path d="M34 -6 Q30 -26 38 -40 Q46 -50 54 -40 Q62 -26 58 -6 Z" fill="#F6E9D2"/><path d="M38 -40 Q46 -34 54 -40" stroke="#D9C4A3" stroke-width="5" fill="none"/>
+        <rect x="96" y="-100" width="46" height="100" rx="15" fill="#B97A36"/><rect x="104" y="-86" width="30" height="38" rx="8" fill="#F3D3A6"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
       der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF9F43', '#FFF7E8')}
         <rect x="20" y="-102" width="50" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="82" y="-102" width="48" height="72" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M20 -68 H70 M82 -68 H130" stroke="#FFF7E8" stroke-width="5"/>
         <circle cx="34" cy="-86" r="10" fill="#FF6B57"/><rect x="50" y="-96" width="10" height="26" rx="3" fill="#57A44A"/><circle cx="96" cy="-86" r="10" fill="#FFC83D"/><rect x="112" y="-94" width="10" height="24" rx="3" fill="#E7B07A"/>
-        <g><rect x="30" y="-40" width="44" height="34" rx="8" fill="#E7B07A" stroke="#FFF7E8" stroke-width="4"/><path d="M52 -40 V-6 M30 -23 H74" stroke="#C9965C" stroke-width="4"/></g>`,
-      techo: (a, b) => `<g transform="translate(${a * 0.28} ${b * 0.26})"><rect x="4" y="24" width="56" height="46" rx="8" fill="#FFF7E8" stroke="#FF9F43" stroke-width="6"/><path d="M32 24 V70 M4 47 H60" stroke="#FF9F43" stroke-width="6"/></g>`,
+        <g><rect x="26" y="-42" width="44" height="36" rx="8" fill="#E7B07A" stroke="#FFF7E8" stroke-width="4"/><path d="M48 -42 V-6 M26 -24 H70" stroke="#C9965C" stroke-width="4"/></g>
+        <ellipse cx="98" cy="-18" rx="14" ry="18" fill="#F1E3C8"/><ellipse cx="122" cy="-16" rx="13" ry="16" fill="#F6E9D2"/><path d="M88 -28 q10 -8 20 0 M112 -26 q10 -8 20 0" stroke="#D9C4A3" stroke-width="4" fill="none"/>`,
+      techo: (a, b) => `<g transform="translate(${a * 0.25} ${b * 0.72})"><rect x="-24" y="-24" width="48" height="44" rx="8" fill="#FFF7E8" stroke="#FF9F43" stroke-width="6"/><path d="M0 -24 V20 M-24 -2 H24" stroke="#FF9F43" stroke-width="6"/></g>
+        ${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('ALMACÉN', '#B97A36', '#B97A36', 12))}`,
     });
   }
   function isoCentro() {
     return edif({
-      bx: 7520, by: 782, A: 165, B: 150, H: 174, cL: '#F3ECFB', cR: '#E4D8F5', cT: '#8A6BE0', icono: 'centro', nombre: 'Centro Comercial', escena: 'casa', edificio: 'centro', aria: 'Entrar al Centro Comercial',
+      k: 1.15, bx: 7520, by: 782, A: 165, B: 150, H: 174, cL: '#F3ECFB', cR: '#E4D8F5', cT: '#8A6BE0', icono: 'centro', nombre: 'Centro Comercial', escena: 'casa', edificio: 'centro', aria: 'Entrar al Centro Comercial',
       izq: (a, h) => `<rect x="16" y="${-h + 30}" width="60" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="88" y="${-h + 30}" width="60" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M46 ${-h + 32} V${-h + 74} M18 ${-h + 53} H74 M118 ${-h + 32} V${-h + 74} M90 ${-h + 53} H146" stroke="#FFF7E8" stroke-width="4"/>
-        <rect x="56" y="-98" width="54" height="98" rx="14" fill="#FF8FB8"/><rect x="66" y="-86" width="34" height="74" rx="8" fill="#FFE1EA"/><path d="M66 -56 H100" stroke="#FFF7E8" stroke-width="5"/><circle cx="96" cy="-44" r="4.5" fill="#FFC83D"/>`,
+        <rect x="56" y="-98" width="54" height="98" rx="14" fill="#FF8FB8"/><rect x="66" y="-86" width="34" height="74" rx="8" fill="#FFE1EA"/><path d="M66 -56 H100" stroke="#FFF7E8" stroke-width="5"/><circle cx="96" cy="-44" r="4.5" fill="#FFC83D"/>
+        <g transform="translate(28 -4)"><path d="M-13 0 h26 l-4 -18 h-18 Z" fill="#FF8FB8"/><circle cx="0" cy="-26" r="14" fill="#57B85C"/><circle cx="-10" cy="-20" r="9" fill="#6FCB6A"/><circle cx="10" cy="-20" r="9" fill="#6FCB6A"/></g>
+        <g transform="translate(128 -4)"><path d="M-11 0 h22 l-4 -15 h-14 Z" fill="#FFC83D"/><circle cx="0" cy="-22" r="12" fill="#57B85C"/><circle cx="-8" cy="-17" r="8" fill="#6FCB6A"/><circle cx="8" cy="-17" r="8" fill="#6FCB6A"/></g>`,
       der: (b, h) => `<rect x="20" y="${-h + 40}" width="120" height="72" rx="14" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M20 ${-h + 76} H140" stroke="#FFF7E8" stroke-width="5"/>
         <circle cx="42" cy="${-h + 58}" r="10" fill="#FF8FB8"/><circle cx="68" cy="${-h + 56}" r="10" fill="#FFC83D"/><rect x="90" y="${-h + 50}" width="18" height="24" rx="5" fill="#2EC4B6"/><rect x="112" y="${-h + 54}" width="18" height="20" rx="5" fill="#8A6BE0"/>
+        <path d="M22 ${-h + 36} H138" stroke="#FFF7E8" stroke-width="4"/>${[30, 52, 74, 96, 118].map((fx, i) => `<path d="M${fx} ${-h + 36} l14 0 l-7 13 Z" fill="${['#FF8FB8', '#FFC83D', '#5AB8F0', '#74C365', '#FF9F43'][i]}"/>`).join('')}
         <g><rect x="26" y="-70" width="44" height="70" rx="14" fill="#6648BF"/><path d="M34 -48 L48 -60 L62 -48" stroke="#FFC83D" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M34 -34 L48 -46 L62 -34" stroke="#FF8FB8" stroke-width="5" fill="none" stroke-linecap="round"/></g>
         <g><rect x="84" y="-70" width="44" height="70" rx="14" fill="#6648BF"/><path d="M92 -48 L106 -60 L120 -48" stroke="#5AB8F0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 -34 L106 -46 L120 -34" stroke="#74C365" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
-      techo: (a, b) => `<g transform="translate(${a * 0.34} ${b * 0.34})"><rect x="-36" y="-22" width="72" height="44" rx="14" fill="#FFF7E8"/><text x="0" y="10" text-anchor="middle" font-size="26" font-weight="700" fill="#8A6BE0">CC</text></g><circle cx="${a * 0.68}" cy="${b * 0.62}" r="18" fill="#FFC83D"/><path d="M${a * 0.68} ${b * 0.62 - 9} V${b * 0.62 + 11} M${a * 0.68 - 10} ${b * 0.62 + 1} H${a * 0.68 + 10}" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('CC', '#8A6BE0', '#8A6BE0', 21))}
+        <g transform="translate(${a * 0.25} ${b * 0.72})"><circle r="19" fill="#FFC83D"/><path d="M0 -10 V10 M-10 0 H10" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/></g>`,
     });
   }
   function isoTienda() {
     return edif({
-      bx: 8100, by: 780, A: 158, B: 146, H: 166, cL: '#FFE8F0', cR: '#F7D2E0', cT: '#FF6B9E', icono: 'camiseta', nombre: 'Tienda de ropa', escena: 'casa', edificio: 'tienda', aria: 'Entrar a la Tienda de ropa',
+      k: 1.15, bx: 8100, by: 780, A: 158, B: 146, H: 166, cL: '#FFE8F0', cR: '#F7D2E0', cT: '#FF6B9E', icono: 'camiseta', nombre: 'Tienda de ropa', escena: 'casa', edificio: 'tienda', aria: 'Entrar a la Tienda de ropa',
       izq: (a, h) => `${toldas(10, -h + 26, a - 18, 24, 6, '#FF6B9E', '#FFF7E8')}
         <rect x="16" y="-98" width="56" height="46" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M44 -92 L34 -82 L26 -88 M44 -92 L54 -82 L62 -88 M44 -92 V-60 M34 -70 H54 M31 -60 H57" stroke="#FF8FB8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="10" y="-46" width="66" height="10" rx="5" fill="#FF9F43"/><circle cx="20" cy="-50" r="6" fill="#74C365"/><circle cx="34" cy="-48" r="7" fill="#FF8FB8"/><circle cx="48" cy="-50" r="6" fill="#FFC83D"/><circle cx="62" cy="-50" r="6" fill="#8A6BE0"/><circle cx="72" cy="-52" r="5" fill="#5AB8F0"/>
+        <g transform="translate(80 -6)"><rect x="-11" y="-26" width="22" height="24" rx="5" fill="#FF8FB8"/><path d="M-6 -26 q6 -10 12 0" stroke="#E36C98" stroke-width="3.5" fill="none"/><circle cx="0" cy="-14" r="4" fill="#FFF7E8"/></g>
         <rect x="96" y="-98" width="46" height="98" rx="15" fill="#8A6BE0"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#D9CCF7"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
       der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B9E', '#FFF7E8')}
         <rect x="18" y="-106" width="112" height="68" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M18 -32 H130" stroke="#FFF7E8" stroke-width="5"/>
         <g><path d="M38 -100 L46 -108 L54 -100 L58 -100 L58 -62 L34 -62 L34 -100 Z" fill="#FF8FB8"/><path d="M74 -98 L82 -106 L90 -98 L94 -98 L94 -64 L70 -64 L70 -98 Z" fill="#FFC83D"/><path d="M108 -96 L116 -104 L124 -96 L128 -96 L128 -66 L104 -66 L104 -96 Z" fill="#5AB8F0"/></g>
+        ${cartelEn(FRENTE_DER, 106, -82, '<g><rect x="-14" y="-12" width="28" height="24" rx="7" fill="#FFF7E8" stroke="#FF6B9E" stroke-width="3"/><circle cx="-7" cy="-4" r="2.5" fill="#FF6B9E"/><text x="3" y="6" text-anchor="middle" font-size="13" font-weight="700" fill="#E36C98">$</text></g>')}
         <rect x="22" y="-20" width="106" height="12" rx="6" fill="#8A6BE0"/>`,
-      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="30" fill="#FFF7E8" stroke="#FF6B9E" stroke-width="7"/><g transform="translate(${a * 0.5} ${b * 0.5})"><path d="M-16 -10 L-8 -18 L0 -11 L8 -18 L16 -10 L14 -2 L10 -4 L10 14 H-10 V-4 L-14 -2 Z" fill="#FF8FB8" stroke="#FF6B9E" stroke-width="4" stroke-linejoin="round"/></g>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('MODA', '#E36C98', '#FF6B9E', 13))}
+        ${A.corazon(a * 0.25, b * 0.72, 15, '#FFF7E8')}`,
     });
   }
   function isoComida() {
     return edif({
-      bx: 8690, by: 778, A: 160, B: 146, H: 158, cL: '#FFF1D6', cR: '#F6DFB9', cT: '#FFC83D', icono: 'comida', nombre: 'Comida rápida', escena: 'casa', edificio: 'comida', aria: 'Entrar a Comida rápida',
+      k: 1.15, bx: 8690, by: 778, A: 160, B: 146, H: 158, cL: '#FFF1D6', cR: '#F6DFB9', cT: '#FFC83D', icono: 'comida', nombre: 'Comida rápida', escena: 'casa', edificio: 'comida', aria: 'Entrar a Comida rápida',
       izq: (a, h) => `${toldas(10, -h + 26, a - 18, 24, 6, '#FF6B57', '#FFF7E8')}
         <rect x="16" y="-92" width="58" height="40" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/>
         <path d="M24 -78 h42 M24 -68 h28" stroke="#FF6B57" stroke-width="5" stroke-linecap="round"/>
+        ${cartelEn(FRENTE_IZQ, 37, -30, '<g><rect x="-26" y="-22" width="52" height="44" rx="9" fill="#2E2545" stroke="#FFC83D" stroke-width="3"/><text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="700" fill="#FFC83D">MENÚ</text><path d="M-16 5 h32 M-16 13 h22" stroke="#FFF7E8" stroke-width="3.5" stroke-linecap="round"/></g>')}
         <rect x="96" y="-98" width="46" height="98" rx="15" fill="#FF6B57"/><rect x="104" y="-84" width="30" height="38" rx="8" fill="#CFF1F3"/><circle cx="130" cy="-48" r="5" fill="#FFC83D"/>`,
       der: (b, h) => `${toldas(10, -h + 30, b - 18, 24, 6, '#FF6B57', '#FFF7E8')}
         <rect x="18" y="-104" width="54" height="70" rx="12" fill="#CFF1F3" stroke="#FFF7E8" stroke-width="5"/><rect x="84" y="-104" width="46" height="70" rx="12" fill="#FF6B57"/><circle cx="107" cy="-66" r="5" fill="#FFC83D"/>
-        <g><ellipse cx="45" cy="-62" rx="20" ry="8" fill="#E7B07A"/><rect x="30" y="-72" width="30" height="10" rx="5" fill="#74C365"/><ellipse cx="45" cy="-74" rx="18" ry="8" fill="#FF9F43"/></g>
+        <g><ellipse cx="45" cy="-64" rx="20" ry="8" fill="#E7B07A"/><rect x="30" y="-74" width="30" height="10" rx="5" fill="#74C365"/><ellipse cx="45" cy="-76" rx="18" ry="8" fill="#FF9F43"/></g>
+        ${cartelEn(FRENTE_DER, 46, -44, cartel('COMBO $3', '#7A3B1A', '#E0A31C', 11, '#FFC83D'))}
         <rect x="24" y="-22" width="108" height="12" rx="6" fill="#FF6B57"/>`,
-      techo: (a, b) => `<circle cx="${a * 0.5}" cy="${b * 0.5}" r="32" fill="#FFF7E8" stroke="#FF6B57" stroke-width="7"/><g transform="translate(${a * 0.5} ${b * 0.5})"><ellipse cx="0" cy="8" rx="20" ry="7" fill="#E7B07A"/><rect x="-16" y="-4" width="32" height="8" rx="4" fill="#74C365"/><path d="M-18 -6 a18 12 0 0 1 36 0 Z" fill="#FF9F43"/></g>`,
+      techo: (a, b) => `${cartelEn(FRENTE_TECHO, a * 0.78, b * 0.14, cartel('COMIDA', '#C8432F', '#FF6B57', 13))}
+        <g transform="translate(${a * 0.25} ${b * 0.72})"><path d="M-13 -8 h26 l-4 32 h-18 Z" fill="#FF6B57"/><path d="M-12 4 h24" stroke="#FFF7E8" stroke-width="4"/><path d="M-8 -12 l2 -14 M0 -12 v-16 M8 -12 l-2 -15 M13 -11 l4 -13" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/></g>`,
     });
   }
   function fuenteIso(x, y) {
     if (x === undefined) { x = 9260; y = 796; }
-    return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
+    return `<g transform="translate(${x} ${y}) scale(1.12)"><ellipse cx="0" cy="8" rx="128" ry="42" fill="#1E1830" opacity=".14"/>
       <ellipse cx="0" cy="-8" rx="124" ry="40" fill="#C9D0E0"/><ellipse cx="0" cy="-14" rx="116" ry="36" fill="#FFF7E8"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="#5AB8F0"/><ellipse cx="0" cy="-16" rx="92" ry="27" fill="none" stroke="#7FD3F0" stroke-width="6" opacity=".7"/>
+      <path d="M-74 -22 Q-40 -12 0 -12 M20 -10 Q52 -12 78 -20" stroke="#9FE0FF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g transform="translate(44 -24)"><ellipse cx="0" cy="0" rx="15" ry="9" fill="#FFF7E8"/><circle cx="10" cy="-9" r="7.5" fill="#FFF7E8"/><path d="M17 -9 L25 -6 L17 -3 Z" fill="#FF9F43"/><circle cx="12" cy="-11" r="1.7" fill="#2E2545"/></g>
       <rect x="-12" y="-84" width="24" height="66" rx="9" fill="#FFF7E8"/><ellipse cx="0" cy="-86" rx="52" ry="16" fill="#FFF7E8"/><ellipse cx="0" cy="-88" rx="42" ry="10" fill="#5AB8F0"/>
       <path d="M0 -92 Q-10 -122 0 -140 M-18 -90 Q-30 -112 -18 -124 M18 -90 Q30 -112 18 -124" stroke="#9FE0FF" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <circle cx="-26" cy="-148" r="6" fill="#CFF1F3"/><circle cx="26" cy="-138" r="5" fill="#CFF1F3"/></g>`;
+      <circle cx="-26" cy="-148" r="6" fill="#CFF1F3"/><circle cx="26" cy="-138" r="5" fill="#CFF1F3"/>
+      ${A.estrella(60, -120, 9, '#FFF7E8', 'class="anim-latir"')}${A.estrella(-62, -104, 7, '#FFE08A', 'class="anim-latir" style="animation-delay:-.6s"')}
+      <circle cx="-108" cy="-4" r="9" fill="#FF8FB8"/><circle cx="-108" cy="-4" r="3.5" fill="#FFE08A"/><circle cx="106" cy="-2" r="9" fill="#FFC83D"/><circle cx="106" cy="-2" r="3.5" fill="#FFF7E8"/><circle cx="-64" cy="14" r="7" fill="#FF6B57"/><circle cx="70" cy="14" r="7" fill="#8A6BE0"/><circle cx="70" cy="14" r="3" fill="#FFE08A"/></g>`;
   }
 
   // ---------------------------------------------------------------- fondo lejano (skyline de ciudad + colinas), con parallax
