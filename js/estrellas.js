@@ -37,6 +37,17 @@
     return { p: Math.max(0, g.p - L.gastos.p), d: Math.max(0, g.d - L.gastos.d) };
   }
   function desbloqueado(id) { return listo().desbloqueos.indexOf(id) >= 0; }
+  // Prendas, accesorios, colores y peinados: los originales siempre están disponibles; los nuevos solo si se canjearon.
+  const ROPA_ORIGINAL = {
+    estilo: ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita'],
+    extra: ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz'],
+    color: ['coral', 'amarillo', 'turquesa', 'azul', 'uva', 'rosa', 'verde', 'naranja'],
+    peloColor: ['negro', 'castano', 'cobrizo', 'rubio', 'rosa', 'turquesa', 'violeta', 'lila'],
+    pelo: ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas'],
+  };
+  const ROPA_IDS_ORIGINALES = [];
+  Object.keys(ROPA_ORIGINAL).forEach(k => ROPA_ORIGINAL[k].forEach(v => ROPA_IDS_ORIGINALES.push('ropa:' + k + ':' + v)));
+  function ropaDesbloqueada(id) { return ROPA_IDS_ORIGINALES.indexOf(id) >= 0 || desbloqueado(id); }
   function puede(precio) { const s = saldo(); return s.p >= (precio.p || 0) && s.d >= (precio.d || 0); }
   function falta(precio) { const s = saldo(); return { p: Math.max(0, (precio.p || 0) - s.p), d: Math.max(0, (precio.d || 0) - s.d) }; }
   function gastar(precio) {
@@ -96,5 +107,5 @@
     return `<g transform="translate(${x} ${y})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${R.fondo}"/><text x="0" y="${(fs * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${R.color}">${R.nombre}</text></g>`;
   }
 
-  CC.Estrellas = { RAREZAS, lector, listo, ganadas, saldo, desbloqueado, puede, falta, gastar, canjear, textoPrecio, textoFalta, estrellaSVG, precioSVG, pildora, rarezaSVG };
+  CC.Estrellas = { RAREZAS, ROPA_ORIGINAL, ropaDesbloqueada, lector, listo, ganadas, saldo, desbloqueado, puede, falta, gastar, canjear, textoPrecio, textoFalta, estrellaSVG, precioSVG, pildora, rarezaSVG };
 })();

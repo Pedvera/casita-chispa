@@ -9,6 +9,42 @@
   // Cada ítem: { id, nombre, rareza: 'comun'|'raro'|'especial'|'super'|'mega', precio: { p, d }, dibujo: () => svg (contenido SVG en coordenadas 800x560, sin <svg> externo), grupo?, categoria? }
   const CATALOGO = { ropas: [], mascotas: [], kpop: [] };
 
+  // ---- Ropas, accesorios, colores y peinados (arte 100 % original del Vestidor)
+  function personaSVG(cfg, op) {
+    op = op || {};
+    const s = op.escala || 1.04;
+    const base = { piel: 1, pelo: 1, colorPelo: 1, ropa: 0, estiloRopa: 'camiseta', extra: 'ninguno', cara: 'feliz' };
+    return `<circle cx="400" cy="286" r="232" fill="#FFF1D2"/><ellipse cx="400" cy="512" rx="210" ry="22" fill="#F0DAB2"/>` +
+      A.personaje(Object.assign(base, cfg), { x: 400 - 120 * s, y: 58, escala: s, sombra: false });
+  }
+  function cabezaMiniSVG(cfg) {
+    const base = { piel: 1, pelo: 1, colorPelo: 1, ropa: 0, estiloRopa: 'camiseta', extra: 'ninguno', cara: 'feliz' };
+    return `<circle cx="400" cy="286" r="232" fill="#FFF1D2"/><ellipse cx="400" cy="512" rx="210" ry="22" fill="#F0DAB2"/>` +
+      A.mini(Object.assign(base, cfg), { x: 150, y: 34, ancho: 500, alto: 512 });
+  }
+  CATALOGO.ropas = [
+    { id: 'ropa:estilo:deportivo', nombre: 'Conjunto deportivo', rareza: 'raro', precio: { p: 2, d: 0 }, categoria: 'Estilo',
+      dibujo: () => personaSVG({ estiloRopa: 'deportivo', ropa: 8, pelo: 8, colorPelo: 7, extra: 'auriculares', cara: 'risa' }) },
+    { id: 'ropa:estilo:chaqueta', nombre: 'Chaqueta de brillos', rareza: 'especial', precio: { p: 1, d: 2 }, categoria: 'Estilo',
+      dibujo: () => personaSVG({ estiloRopa: 'chaqueta', ropa: 9, pelo: 9, colorPelo: 6, extra: 'vincha', cara: 'guino' }) },
+    { id: 'ropa:extra:auriculares', nombre: 'Auriculares', rareza: 'comun', precio: { p: 1, d: 0 }, categoria: 'Accesorio',
+      dibujo: () => cabezaMiniSVG({ piel: 1, pelo: 0, colorPelo: 5, extra: 'auriculares', cara: 'risa' }) },
+    { id: 'ropa:extra:vincha', nombre: 'Vincha con estrella', rareza: 'comun', precio: { p: 0, d: 1 }, categoria: 'Accesorio',
+      dibujo: () => cabezaMiniSVG({ piel: 0, pelo: 1, colorPelo: 3, extra: 'vincha', cara: 'feliz' }) },
+    { id: 'ropa:color:fucsia', nombre: 'Color fucsia neón', rareza: 'comun', precio: { p: 1, d: 0 }, categoria: 'Color',
+      dibujo: () => personaSVG({ ropa: 8, estiloRopa: 'camiseta', pelo: 1, colorPelo: 3, extra: 'lazo', cara: 'risa' }) },
+    { id: 'ropa:color:dorado', nombre: 'Color dorado', rareza: 'raro', precio: { p: 0, d: 2 }, categoria: 'Color',
+      dibujo: () => personaSVG({ ropa: 9, estiloRopa: 'vestido', pelo: 9, colorPelo: 1, extra: 'corona', cara: 'feliz' }) },
+    { id: 'ropa:color:plateado', nombre: 'Color plateado', rareza: 'raro', precio: { p: 2, d: 0 }, categoria: 'Color',
+      dibujo: () => personaSVG({ ropa: 10, estiloRopa: 'camiseta', pelo: 0, colorPelo: 0, extra: 'estrellas', cara: 'guino' }) },
+    { id: 'ropa:color:negro', nombre: 'Color negro', rareza: 'comun', precio: { p: 0, d: 1 }, categoria: 'Color',
+      dibujo: () => personaSVG({ ropa: 11, estiloRopa: 'camiseta', pelo: 2, colorPelo: 0, extra: 'ninguno', cara: 'feliz' }) },
+    { id: 'ropa:pelo:coletaAlta', nombre: 'Peinado coleta alta', rareza: 'raro', precio: { p: 2, d: 0 }, categoria: 'Peinado',
+      dibujo: () => personaSVG({ pelo: 8, colorPelo: 4, ropa: 4, estiloRopa: 'vestido', extra: 'ninguno', cara: 'risa' }) },
+    { id: 'ropa:pelo:ondas', nombre: 'Peinado ondas', rareza: 'especial', precio: { p: 2, d: 1 }, categoria: 'Peinado',
+      dibujo: () => personaSVG({ pelo: 9, colorPelo: 6, ropa: 2, estiloRopa: 'vestido', extra: 'flor', cara: 'feliz' }) },
+  ];
+
   const SECCIONES = [
     { id: 'dibujos', nombre: 'Dibujos', col: '#FF6FA5', col2: '#D94E86', msg: '' },
     { id: 'ropas', nombre: 'Ropas', col: '#8A6BE0', col2: '#6648BF', msg: 'Muy pronto: ropas, peinados y accesorios nuevos para canjear' },
@@ -112,7 +148,7 @@
     if (E.canjear(it.id, it.precio || { p: 0, d: 0 })) {
       S.exito(); S.yupi(); Fx.confeti(800, 300, 50); Fx.estrellitas(800, 300, 12);
       const frase = `¡Canjeaste “${it.nombre}”!`;
-      Fx.burbuja(800, 250, frase + (it.tipo === 'kpop' ? ' Ya podés usarlo en el Vestidor' : it.tipo === 'dibujo' ? ' Ya podés pintarlo' : ''), { fs: 28, dur: 2200 });
+      Fx.burbuja(800, 250, frase + (it.tipo === 'kpop' || it.tipo === 'ropas' ? ' Ya podés usarlo en el Vestidor' : it.tipo === 'dibujo' ? ' Ya podés pintarlo' : ''), { fs: 28, dur: 2200 });
     } else S.nada();
     pintar();
   }
@@ -141,7 +177,7 @@
           const items = itemsDe(sec), it = items[Number(val)]; if (!it) return;
           if (it.abierto()) {
             if (it.tipo === 'dibujo') { S.pop(1.1); CC.ir('colorear', { x: 800, y: 450, color: '#FFF3F8' }); }
-            else { S.tap(); Fx.burbuja(800, 250, it.tipo === 'kpop' ? '¡Ya es tuyo! Usalo en el Vestidor → Grupos' : '¡Ya es tuyo!', { fs: 28, dur: 1600 }); }
+            else { S.tap(); Fx.burbuja(800, 250, it.tipo === 'kpop' ? '¡Ya es tuyo! Usalo en el Vestidor → Grupos' : it.tipo === 'ropas' ? '¡Ya es tuyo! Usalo en el Vestidor' : '¡Ya es tuyo!', { fs: 28, dur: 1600 }); }
             return;
           }
           if (E.puede(it.precio)) { confirmar = { item: it }; S.tap(); pintar(); }

@@ -64,25 +64,31 @@
     { nombre: 'Turquesa', base: '#2BB8AE', luz: '#63DCD3' },
     { nombre: 'Violeta', base: '#8A6BE0', luz: '#AE97F2' },
     { nombre: 'Lila', base: '#E9E2F7', luz: '#FFFFFF' },
-  ].map(p => Object.assign(p, { sombra: oscurecer(p.base, 0.24) }));
+  ].map((p, i) => Object.assign(p, { sombra: oscurecer(p.base, 0.24), clave: ['negro', 'castano', 'cobrizo', 'rubio', 'rosa', 'turquesa', 'violeta', 'lila'][i] || ('p' + i) }));
 
+  // Los 8 primeros colores son los originales (siempre disponibles); los nuevos se canjean en la Tienda.
   const ROPAS = [
-    { nombre: 'Coral', base: '#FF6B57', sombra: '#DB4B39', luz: '#FF9384' },
-    { nombre: 'Amarillo', base: '#FFC83D', sombra: '#E0A31C', luz: '#FFDE7E' },
-    { nombre: 'Turquesa', base: '#2EC4B6', sombra: '#1B9F93', luz: '#6FDCD2' },
-    { nombre: 'Azul', base: '#5AB8F0', sombra: '#3694CF', luz: '#8DD2F7' },
-    { nombre: 'Uva', base: '#8A6BE0', sombra: '#6648BF', luz: '#B09AF0' },
-    { nombre: 'Rosa', base: '#FF8FB8', sombra: '#DD6894', luz: '#FFB6D2' },
-    { nombre: 'Verde', base: '#74C365', sombra: '#529F45', luz: '#9FDB92' },
-    { nombre: 'Naranja', base: '#FF9F43', sombra: '#DE7D21', luz: '#FFBE7D' },
+    { nombre: 'Coral', clave: 'coral', base: '#FF6B57', sombra: '#DB4B39', luz: '#FF9384' },
+    { nombre: 'Amarillo', clave: 'amarillo', base: '#FFC83D', sombra: '#E0A31C', luz: '#FFDE7E' },
+    { nombre: 'Turquesa', clave: 'turquesa', base: '#2EC4B6', sombra: '#1B9F93', luz: '#6FDCD2' },
+    { nombre: 'Azul', clave: 'azul', base: '#5AB8F0', sombra: '#3694CF', luz: '#8DD2F7' },
+    { nombre: 'Uva', clave: 'uva', base: '#8A6BE0', sombra: '#6648BF', luz: '#B09AF0' },
+    { nombre: 'Rosa', clave: 'rosa', base: '#FF8FB8', sombra: '#DD6894', luz: '#FFB6D2' },
+    { nombre: 'Verde', clave: 'verde', base: '#74C365', sombra: '#529F45', luz: '#9FDB92' },
+    { nombre: 'Naranja', clave: 'naranja', base: '#FF9F43', sombra: '#DE7D21', luz: '#FFBE7D' },
+    { nombre: 'Fucsia neón', clave: 'fucsia', base: '#FF2E9A', sombra: '#C2146E', luz: '#FF8ACB' },
+    { nombre: 'Dorado', clave: 'dorado', base: '#F2C230', sombra: '#C29112', luz: '#FFE58A' },
+    { nombre: 'Plateado', clave: 'plateado', base: '#C9D2E0', sombra: '#94A1B8', luz: '#F0F4FA' },
+    { nombre: 'Negro', clave: 'negro', base: '#332B40', sombra: '#1E1828', luz: '#6A5E80' },
   ];
 
-  const ESTILOS_PELO = ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas'];
-  const NOMBRES_PELO = ['Bob', 'Coletas', 'Moño', 'Rizos', 'Corto', 'Largo', 'Chongos', 'Trenzas'];
-  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita'];
-  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol', 'Pijama', 'Superhéroe', 'Brujita'];
-  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz'];
-  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio', 'Gorro navideño', 'Gorro de bruja', 'Antifaz'];
+  // Los 8 primeros peinados, estilos, extras y colores de pelo son originales; los agregados al final se canjean.
+  const ESTILOS_PELO = ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas', 'coletaAlta', 'ondas'];
+  const NOMBRES_PELO = ['Bob', 'Coletas', 'Moño', 'Rizos', 'Corto', 'Largo', 'Chongos', 'Trenzas', 'Coleta alta', 'Ondas'];
+  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita', 'deportivo', 'chaqueta'];
+  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol', 'Pijama', 'Superhéroe', 'Brujita', 'Deportivo', 'Chaqueta'];
+  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz', 'auriculares', 'vincha'];
+  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio', 'Gorro navideño', 'Gorro de bruja', 'Antifaz', 'Auriculares', 'Vincha'];
   const CARAS = ['feliz', 'risa', 'guino', 'sorpresa', 'lengua', 'enamorado'];
   const NOMBRES_CARAS = ['Feliz', 'Risa', 'Guiño', 'Sorpresa', 'Lengua', 'Enamorada'];
 
@@ -143,6 +149,14 @@
       };
       return lado(-1) + lado(1);
     },
+    coletaAlta: p => `
+      <path d="M142 30 C196 2 250 40 242 104 C236 160 214 204 190 232 C198 188 206 140 196 98 C188 62 170 44 142 44 Z" fill="${p.base}"/>
+      <path d="M188 70 Q214 110 200 168 M176 60 Q202 92 214 128" stroke="${p.luz}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M196 40 Q218 60 222 88" stroke="${p.sombra}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4"/>`,
+    ondas: p => `
+      <path d="M28 128 C14 -16 226 -16 212 128 C228 174 246 212 234 258 C228 292 202 300 186 276 C178 304 152 318 134 300 C124 326 102 326 94 302 C76 320 50 308 44 278 C30 300 6 288 8 254 C2 212 18 174 28 128 Z" fill="${p.base}"/>
+      <path d="M36 196 Q22 238 46 266 M204 196 Q218 238 194 266 M76 236 Q66 270 92 288 M164 236 Q174 270 148 288" stroke="${p.luz}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M28 170 Q20 206 30 236 M212 170 Q220 206 210 236" stroke="${p.sombra}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4"/>`,
   };
 
   const DOMO = 'M34 128 C18 -16 222 -16 206 128';
@@ -179,6 +193,16 @@
     trenzas: p => `
       <path d="${DOMO} ${FLEQUILLO}" fill="${p.base}"/>
       <path d="M72 60 Q100 36 142 42" stroke="${p.luz}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>`,
+    coletaAlta: p => `
+      <path d="${DOMO} C196 100 180 82 152 74 C120 62 82 72 58 94 C48 104 40 116 34 128 Z" fill="${p.base}"/>
+      <path d="M74 68 Q104 44 144 48" stroke="${p.luz}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
+      <path d="M46 112 Q60 92 84 78" stroke="${p.sombra}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>
+      <g transform="rotate(-30 144 34)"><ellipse cx="144" cy="34" rx="24" ry="13" fill="#FF6FA5"/><path d="M128 30 Q144 24 160 32" stroke="#FFB6D2" stroke-width="6" fill="none" stroke-linecap="round"/></g>`,
+    ondas: p => `
+      <path d="M34 128 C40 50 80 14 120 20 C86 32 62 66 54 108 C56 96 60 86 68 78 C58 100 46 116 34 128 Z" fill="${p.base}"/>
+      <path d="M206 128 C200 50 160 14 120 20 C154 32 178 66 186 108 C184 96 180 86 172 78 C182 100 194 116 206 128 Z" fill="${p.base}"/>
+      <path d="M64 96 Q78 70 104 56 M176 96 Q162 70 136 56" stroke="${p.luz}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M120 20 Q110 40 120 58 Q130 40 120 20 Z" fill="${p.sombra}" opacity=".35"/>`,
   };
 
   function corazon(x, y, tam, fill, op = 1, extra = '') {
@@ -283,6 +307,25 @@
         <path d="M58 124 Q80 114 100 122 M182 124 Q160 114 140 122" stroke="#9C82F0" stroke-width="6" fill="none" stroke-linecap="round"/>
         <ellipse cx="88" cy="134" rx="8.5" ry="11" fill="#2B2233"/><circle cx="85.4" cy="130" r="3" fill="#fff"/>
         <ellipse cx="152" cy="134" rx="8.5" ry="11" fill="#2B2233"/><circle cx="149.4" cy="130" r="3" fill="#fff"/>
+      </g>`,
+    auriculares: () => `
+      <g>
+        <path d="M40 124 Q36 4 120 0 Q204 4 200 124" stroke="#FFFDF8" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M40 124 Q36 4 120 0 Q204 4 200 124" stroke="#8A6BE0" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M64 52 Q86 24 116 18" stroke="#B9A4F5" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+        <rect x="10" y="104" width="50" height="72" rx="22" fill="#FF8FB8" stroke="#2E2545" stroke-width="6"/>
+        <rect x="180" y="104" width="50" height="72" rx="22" fill="#FF8FB8" stroke="#2E2545" stroke-width="6"/>
+        <rect x="22" y="116" width="14" height="46" rx="7" fill="#FFD3E3"/>
+        <rect x="204" y="116" width="14" height="46" rx="7" fill="#FFD3E3"/>
+        <circle cx="35" cy="146" r="6" fill="#FFFDF8" opacity=".8"/><circle cx="205" cy="146" r="6" fill="#FFFDF8" opacity=".8"/>
+      </g>`,
+    vincha: () => `
+      <g>
+        <path d="M40 106 Q120 40 200 106" stroke="#FFFDF8" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M40 106 Q120 40 200 106" stroke="#FF6FA5" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="16 7"/>
+        ${estrella(120, 56, 25, '#FFC83D', 'stroke="#FFFDF8" stroke-width="6" stroke-linejoin="round"')}
+        ${estrella(120, 56, 8, '#FFE08A')}
+        <circle cx="74" cy="86" r="5" fill="#FFF7E8"/><circle cx="166" cy="86" r="5" fill="#FFF7E8"/>
       </g>`,
   };
   function A_estrella_inline(cx, cy, R, fill) {
@@ -398,7 +441,16 @@
   }
 
   function brazos(pose, piel, ropa, estiloRopa) {
-    const manga = (x1, y1, x2, y2, w = 36) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ropa.base}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+    const manga = (x1, y1, x2, y2, w = 36) => {
+      let m = `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ropa.base}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+      if (estiloRopa === 'deportivo') m += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ropa.luz}" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/>`;
+      if (estiloRopa === 'chaqueta') {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        m += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ropa.sombra}" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>`;
+        m += `<circle cx="${(x1 * 0.72 + x2 * 0.28).toFixed(1)}" cy="${(y1 * 0.72 + y2 * 0.28).toFixed(1)}" r="4.6" fill="#FFF1B8"/><circle cx="${(mx + 5).toFixed(1)}" cy="${(my - 3).toFixed(1)}" r="3.4" fill="#FFF7E8"/>`;
+      }
+      return m;
+    };
     const brazo = (x1, y1, x2, y2, hx, hy, w = 26) =>
       `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${piel.base}" stroke-width="${w}" stroke-linecap="round" fill="none"/><circle cx="${hx}" cy="${hy}" r="17" fill="${piel.base}"/>`;
     if (pose === 'saludando') {
@@ -470,6 +522,29 @@
         <path d="M76 252 L164 252" stroke="#FFC83D" stroke-width="7" stroke-linecap="round"/>
         <path d="M100 190 Q120 207 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
         ${estrella(120, 296, 14, '#FFE08A')}${estrella(84, 322, 9, '#FFE08A', 'opacity=".85"')}${estrella(156, 316, 9, '#FFE08A', 'opacity=".85"')}`;
+    } else if (estiloRopa === 'deportivo') {
+      cuerpo = `
+        <path d="M86 184 Q120 226 154 184 Q146 170 120 170 Q94 170 86 184 Z" fill="${ropa.sombra}"/>
+        <path d="M62 214 C62 196 80 186 98 186 L142 186 C160 186 178 196 178 214 L180 300 C180 310 172 316 162 316 L78 316 C68 316 60 310 60 300 Z" fill="${ropa.base}"/>
+        <path d="M98 188 Q120 212 142 188" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M104 200 L100 240 M136 200 L140 240" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="100" cy="243" r="4" fill="#FFF7E8"/><circle cx="140" cy="243" r="4" fill="#FFF7E8"/>
+        <path d="M90 268 H150 L160 310 H80 Z" fill="${ropa.sombra}" opacity=".5"/>
+        <path d="M60 296 C90 308 150 308 180 296 L180 306 C150 318 90 318 60 306 Z" fill="${ropa.sombra}"/>
+        <path d="M72 214 L86 214 M154 214 L168 214" stroke="${ropa.luz}" stroke-width="7" stroke-linecap="round"/>
+        ${estrella(120, 246, 15, '#FFF7E8', 'opacity=".95"')}`;
+    } else if (estiloRopa === 'chaqueta') {
+      cuerpo = `
+        <path d="M96 186 L144 186 L150 314 H90 Z" fill="${ropa.luz}"/>
+        <path d="M64 208 C64 194 80 186 98 186 L108 186 L112 316 L76 316 C66 316 58 310 59 300 Z" fill="${ropa.base}"/>
+        <path d="M176 208 C176 194 160 186 142 186 L132 186 L128 316 L164 316 C174 316 182 310 181 300 Z" fill="${ropa.base}"/>
+        <path d="M100 190 Q120 214 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M108 186 L100 234 M132 186 L140 234" stroke="${ropa.sombra}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M62 298 C66 310 74 316 84 316 L112 316 L112 300 C96 304 78 302 62 298 Z" fill="${ropa.sombra}" opacity=".55"/>
+        <path d="M178 298 C174 310 166 316 156 316 L128 316 L128 300 C144 304 162 302 178 298 Z" fill="${ropa.sombra}" opacity=".55"/>
+        <path d="M112 244 V314 M128 244 V314" stroke="${ropa.luz}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        <circle cx="116" cy="262" r="4.5" fill="#FFF7E8"/><circle cx="124" cy="262" r="4.5" fill="#FFF7E8"/>
+        ${estrella(86, 248, 11, '#FFF1B8')}${estrella(154, 272, 13, '#FFF1B8')}${estrella(88, 292, 8, '#FFF7E8')}${estrella(150, 226, 8, '#FFF7E8')}`;
     } else {
       cuerpo = `
         <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L182 300 C183 310 175 316 164 316 L76 316 C65 316 57 310 58 300 Z" fill="${ropa.base}"/>
@@ -492,6 +567,13 @@
     if (estiloRopa === 'superheroe') {
       return `<path d="M${x1} 310 L${x2} 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/><path d="M${x2} 358 L${x2} 372" stroke="${ropa.luz}" stroke-width="32" stroke-linecap="round"/>${shoe}`;
     }
+    if (estiloRopa === 'deportivo') {
+      const dx = izq ? -12 : 12;
+      return `<path d="M${x1} 300 L${x2} 372" stroke="${ropa.base}" stroke-width="36" stroke-linecap="round"/><path d="M${x1 + dx} 306 L${x2 + dx} 364" stroke="${ropa.luz}" stroke-width="7" stroke-linecap="round" opacity=".9"/><path d="M${x2} 370 L${x2} 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>${shoe}`;
+    }
+    if (estiloRopa === 'chaqueta') {
+      return `<path d="M${x1} 300 L${x2} 372" stroke="${ropa.sombra}" stroke-width="36" stroke-linecap="round"/><path d="M${x2} 370 L${x2} 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>${shoe}`;
+    }
     return `<path d="M${x1} 310 L${x2} 384" stroke="${piel.base}" stroke-width="30" stroke-linecap="round" fill="none"/>${shoe}`;
   }
 
@@ -511,6 +593,11 @@
     } else if (estiloRopa === 'superheroe') {
       s += `<path d="M98 310 L96 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/><path d="M142 310 L144 372" stroke="${ropa.base}" stroke-width="30" stroke-linecap="round"/>`;
       s += `<path d="M96 358 L96 372 M144 358 L144 372" stroke="${ropa.luz}" stroke-width="32" stroke-linecap="round"/>`;
+    } else if (estiloRopa === 'deportivo' || estiloRopa === 'chaqueta') {
+      const col = estiloRopa === 'deportivo' ? ropa.base : ropa.sombra;
+      s += `<path d="M98 300 L96 372" stroke="${col}" stroke-width="36" stroke-linecap="round"/><path d="M142 300 L144 372" stroke="${col}" stroke-width="36" stroke-linecap="round"/>`;
+      if (estiloRopa === 'deportivo') s += `<path d="M86 308 L84 364 M156 308 L158 364" stroke="${ropa.luz}" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
+      s += `<path d="M96 370 L96 386 M144 370 L144 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>`;
     } else {
       s += pierna(98, 96) + pierna(142, 144);
       s += `<path d="M74 300 L162 300 C168 300 170 304 170 310 L168 326 C168 334 160 338 152 338 L126 338 C122 338 120 334 120 330 L118 326 L116 330 C116 334 114 338 110 338 L84 338 C76 338 68 334 68 326 L66 310 C66 304 68 300 74 300 Z" fill="${ropa.sombra}"/>`;
