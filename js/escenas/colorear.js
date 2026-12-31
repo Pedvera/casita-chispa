@@ -703,13 +703,120 @@
         rc(330, 124, 140, 20, 8), rc(356, 56, 88, 72, 10),
       ],
       lineas: ['M372 204 Q400 222 428 204', 'M310 400 Q330 470 390 506 M490 400 Q470 470 410 506', 'M420 286 V300', 'M360 70 V116 M430 70 V116', 'M90 506 q14 -12 28 0 M690 508 q14 -12 28 0'] },
+    // ---- Lote 5: música, K-Pop y deportes (14)
+    { id: 'microfono', titulo: 'El micrófono', cat: 'musica', rareza: 'raro', precio: { p: 0, d: 2 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(140, 110, 30)), p(A.estrellaPuntos(660, 130, 28)), p(A.estrellaPuntos(670, 440, 24)), c(170, 300, 20), c(630, 300, 20),
+        p('M330 290 Q400 320 470 290 L446 490 Q400 524 354 490 Z'), c(400, 216, 112), rc(296, 252, 208, 40, 18), c(400, 392, 22), rc(348, 472, 104, 34, 14),
+      ],
+      lineas: ['M330 196 H470 M310 230 H490 M304 264 H496 M320 292 H480', 'M380 320 V500 M420 320 V500', 'M250 200 Q200 240 230 290 M266 180 Q180 230 226 320 M550 200 Q600 240 570 290 M534 180 Q620 230 574 320', 'M160 290 q-14 -14 0 -30 M180 280 q-10 -10 0 -20 M640 290 q14 -14 0 -30 M620 280 q10 -10 0 -20'] },
+    { id: 'auriculares', titulo: 'Los auriculares', cat: 'musica', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(130, 120, 28)), p(A.estrellaPuntos(680, 440, 24)),
+        p('M160 330 Q160 120 400 120 Q640 120 640 330 L584 330 Q584 180 400 180 Q216 180 216 330 Z'),
+        rc(146, 322, 58, 136, 28), rc(596, 322, 58, 136, 28), rc(118, 300, 112, 180, 46), rc(570, 300, 112, 180, 46), rc(366, 158, 68, 36, 14),
+      ],
+      lineas: ['M150 340 Q138 392 150 444 M650 340 Q662 392 650 444', 'M170 330 V450 M630 330 V450', 'M300 110 q-14 -16 -2 -34 M330 96 q-10 -14 0 -28', 'M540 420 l0 -42 q14 -10 28 0 v42', 'M520 470 q-14 -14 0 -28 M290 470 q14 -14 0 -28'] },
+    { id: 'guitarra', titulo: 'La guitarra', cat: 'musica', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(130, 110, 28)), p(A.estrellaPuntos(670, 130, 26)),
+        c(346, 38, 12), c(346, 62, 12), c(454, 38, 12), c(454, 62, 12), rc(366, 20, 68, 58, 16), rc(378, 60, 44, 226, 14),
+        c(400, 356, 100), c(400, 422, 136), c(400, 372, 40), rc(354, 452, 92, 22, 10),
+      ],
+      lineas: ['M388 78 V452 M398 78 V452 M408 78 V452 M418 78 V452', 'M378 110 H422 M378 140 H422 M378 170 H422 M378 200 H422 M378 230 H422 M378 260 H422', 'M360 424 Q360 460 384 490 M420 446 Q450 430 462 400', 'M250 330 q-24 -10 -40 6 M240 300 q-24 -10 -42 6 M560 250 q24 -12 42 2'] },
+    { id: 'tambor', titulo: 'El tambor', cat: 'musica', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(130, 130, 28)), p(A.estrellaPuntos(670, 130, 26)),
+        p('M100 500 L250 380 L264 398 L116 520 Z'), p('M700 500 L550 380 L536 398 L684 520 Z'),
+        rc(210, 230, 380, 210, 30), rc(212, 310, 376, 26, 8), rc(212, 386, 376, 26, 8), e(400, 235, 190, 54), e(400, 237, 158, 40),
+      ],
+      lineas: ['M214 440 L240 408 L270 436 L300 404 L330 432 L360 400 L390 430 L420 400 L450 430 L480 400 L510 434 L540 404 L570 440 L590 420', 'M330 398 L340 430 M390 402 V432 M460 402 V432 M520 400 L510 432', 'M118 500 L150 480 M682 500 L650 480', 'M370 236 Q400 248 430 236'] },
+    { id: 'escenario', titulo: 'El escenario', cat: 'musica', rareza: 'especial', precio: { p: 2, d: 1 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(160, 90, 36), c(400, 70, 40), c(640, 90, 36), p(A.estrellaPuntos(400, 240, 60)),
+        p('M100 120 Q180 130 190 220 Q200 320 150 420 L100 420 Z'), p('M700 120 Q620 130 610 220 Q600 320 650 420 L700 420 Z'),
+        p('M100 120 Q400 70 700 120 L700 170 Q560 150 400 160 Q240 150 100 170 Z'),
+        rc(170, 320, 90, 124, 14), rc(540, 320, 90, 124, 14), c(215, 382, 30), c(585, 382, 30), rc(394, 300, 12, 130, 6), c(400, 290, 22),
+        p('M120 430 H680 L740 500 H60 Z'),
+      ],
+      lineas: ['M160 126 Q160 200 140 300 M200 140 Q210 220 180 330 M640 126 Q640 200 660 300 M600 140 Q590 220 620 330', 'M180 130 L220 290 M620 130 L580 290 M400 110 L400 170 M370 110 L330 280 M430 110 L470 280', 'M120 452 H680 M240 432 V470 M400 432 V490 M560 432 V470', 'M240 386 a14 14 0 1 0 28 0 M610 386 a14 14 0 1 0 28 0'] },
+    { id: 'nota', titulo: 'La nota musical', cat: 'musica', rareza: 'comun', precio: { p: 0, d: 1 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(130, 110, 30)), p(A.estrellaPuntos(680, 130, 28)), p(A.estrellaPuntos(660, 460, 24)),
+        rc(180, 240, 20, 170, 9), e(150, 404, 62, 46), p('M200 240 Q280 266 284 330 Q264 290 200 288 Z'),
+        rc(430, 130, 34, 290, 14), p('M464 130 Q600 180 610 300 Q580 230 464 230 Z'), e(372, 404, 112, 84),
+      ],
+      lineas: ['M448 150 Q560 190 586 280', 'M110 400 q40 -12 80 0', 'M330 390 q42 -12 84 0', 'M60 200 q16 -14 32 0 M700 420 q16 -14 32 0'] },
+    { id: 'corazonAlas', titulo: 'Corazón con alas', cat: 'musica', rareza: 'super', precio: { p: 1, d: 3 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(120, 110, 28)), p(A.estrellaPuntos(690, 130, 26)), p(A.estrellaPuntos(110, 440, 22)), p(A.estrellaPuntos(400, 100, 40)),
+        p('M330 300 Q210 190 90 190 Q140 240 110 250 Q170 270 150 290 Q210 296 200 320 Q270 330 330 350 Z'),
+        p('M470 300 Q590 190 710 190 Q660 240 690 250 Q630 270 650 290 Q590 296 600 320 Q530 330 470 350 Z'),
+        p('M400 500 C300 430 220 370 220 290 C220 226 270 190 320 190 C356 190 386 208 400 236 C414 208 444 190 480 190 C530 190 580 226 580 290 C580 370 500 430 400 500 Z'),
+      ],
+      lineas: ['M262 262 Q290 222 330 222', 'M180 220 Q240 250 300 310 M170 270 Q230 286 290 326 M640 220 Q580 250 520 310 M650 270 Q590 286 530 326', 'M300 430 Q360 400 470 380', 'M400 86 l10 14 M400 130 l-10 -14'] },
+    { id: 'pelota', titulo: 'La pelota', cat: 'deportes', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(660, 110, 52), p('M0 476 Q400 448 800 476 V560 H0 Z'),
+        c(400, 290, 170), c(400, 290, 54), c(255, 235, 36), c(545, 235, 36), c(280, 400, 36), c(520, 400, 36), c(400, 128, 34),
+      ],
+      lineas: ['M400 128 V236 M255 235 L360 270 M545 235 L440 270 M260 404 L372 330 M540 404 L428 330', 'M300 200 Q330 150 380 140', 'M120 510 q14 -12 28 0 M650 512 q14 -12 28 0', 'M120 130 q16 -14 32 0 M640 190 q16 -14 32 0'] },
+    { id: 'patineta', titulo: 'La patineta', cat: 'deportes', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(130, 110, 50), e(640, 116, 70, 26), e(700, 130, 44, 20),
+        rc(206, 388, 48, 24, 8), rc(546, 388, 48, 24, 8), c(230, 442, 46), c(570, 442, 46), c(230, 442, 20), c(570, 442, 20),
+        p('M90 330 Q110 300 180 300 H620 Q690 300 710 330 L700 356 Q640 366 580 366 H220 Q160 366 100 356 Z'), rc(200, 314, 400, 14, 7),
+      ],
+      lineas: ['M150 330 H650', 'M452 322 l24 -10 M470 342 l24 -10 M492 322 l22 -9 M512 342 l22 -9', 'M170 430 Q150 400 170 372 M630 430 Q650 400 630 372', 'M60 470 q20 -12 40 0 M700 480 q20 -12 40 0'] },
+    { id: 'medalla', titulo: 'La medalla', cat: 'deportes', rareza: 'raro', precio: { p: 0, d: 2 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(130, 110, 28)), p(A.estrellaPuntos(680, 130, 26)), p(A.estrellaPuntos(660, 450, 22)),
+        p('M300 90 L380 90 L410 250 L330 300 Z'), p('M420 90 L500 90 L470 300 L390 250 Z'),
+        c(400, 380, 140), c(400, 380, 106), p(A.estrellaPuntos(400, 380, 62)),
+      ],
+      lineas: ['M318 100 L350 280 M332 100 L362 280 M482 100 L450 280 M468 100 L438 280', 'M300 330 Q280 380 300 430', 'M330 420 a10 10 0 1 0 20 0', 'M90 300 q16 -14 32 0 M690 300 q16 -14 32 0'] },
+    { id: 'trofeo', titulo: 'El trofeo', cat: 'deportes', rareza: 'especial', precio: { p: 3, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p(A.estrellaPuntos(140, 110, 30)), p(A.estrellaPuntos(670, 110, 28)), p(A.estrellaPuntos(660, 450, 22)), p(A.estrellaPuntos(120, 440, 20)),
+        p('M250 190 Q140 190 150 290 Q160 360 262 340 L262 306 Q200 320 192 280 Q186 226 250 226 Z'),
+        p('M550 190 Q660 190 650 290 Q640 360 538 340 L538 306 Q600 320 608 280 Q614 226 550 226 Z'),
+        rc(376, 392, 48, 70, 12), rc(310, 452, 180, 36, 12), rc(280, 482, 240, 44, 16),
+        p('M240 150 H560 V250 Q560 380 400 400 Q240 380 240 250 Z'), rc(226, 136, 348, 34, 14), p(A.estrellaPuntos(400, 270, 50)),
+      ],
+      lineas: ['M270 200 Q252 270 276 320 M530 200 Q548 270 524 320', 'M300 510 H500', 'M180 160 Q140 300 250 380 M220 160 Q200 270 260 340', 'M90 250 q16 -14 32 0 M700 300 q16 -14 32 0'] },
+    { id: 'pony', titulo: 'El pony', cat: 'animales', rareza: 'especial', precio: { p: 2, d: 1 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(130, 110, 50), e(640, 116, 70, 26), e(700, 130, 44, 20),
+        p('M330 314 Q250 300 226 350 Q200 420 250 470 Q270 440 262 400 Q290 360 336 344 Z'), p('M470 314 Q550 300 574 350 Q600 420 550 470 Q530 440 538 400 Q510 360 464 344 Z'),
+        c(330, 140, 50), c(470, 140, 50),
+        p('M310 190 L286 84 L368 144 Z'), p('M490 190 L514 84 L432 144 Z'), p('M318 168 L304 110 L348 140 Z'), p('M482 168 L496 110 L452 140 Z'),
+        e(400, 280, 122, 152), e(400, 430, 74, 62), e(378, 434, 11, 15), e(422, 434, 11, 15), c(352, 282, 19), c(448, 282, 19), c(318, 342, 14), c(482, 342, 14),
+        p('M352 160 Q376 214 400 220 Q424 214 448 160 Q400 190 352 160 Z'),
+      ],
+      lineas: ['M378 452 Q400 464 422 452', 'M346 278 a5 5 0 1 0 10 0 M444 278 a5 5 0 1 0 10 0', 'M240 360 Q230 390 240 420 M560 360 Q570 390 560 420 M320 130 Q340 170 340 200', 'M360 188 Q380 198 400 194 Q420 198 440 188'] },
+    { id: 'estrellaDeMar', titulo: 'La estrella de mar', cat: 'animales', rareza: 'raro', precio: { p: 1, d: 1 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(140, 130, 24), c(190, 86, 16), c(110, 220, 12),
+        p('M92 480 Q58 400 100 350 Q134 310 100 270 Q144 320 132 380 Q112 430 134 480 Z'),
+        p('M712 480 Q680 410 720 360 Q752 320 720 280 Q762 332 750 392 Q730 432 752 480 Z'),
+        p('M0 470 Q200 440 400 462 T800 456 V560 H0 Z'), p(A.estrellaPuntos(400, 310, 200)), c(400, 310, 70),
+        c(400, 160, 14), c(540, 260, 14), c(486, 430, 14), c(314, 430, 14), c(260, 260, 14),
+      ],
+      lineas: ['M400 250 V262 M390 300 q10 -8 20 0', 'M400 150 l0 -28 M530 256 l24 -10 M480 420 l14 24 M320 420 l-14 24 M270 256 l-24 -10', 'M80 506 q20 -12 40 0 M640 510 q20 -12 40 0 M240 520 q20 -12 40 0', 'M120 110 q14 -12 28 0'] },
+    { id: 'heladoFresa', titulo: 'Helado de fresa', cat: 'comida', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(130, 110, 50), e(640, 116, 70, 26), e(700, 130, 44, 20),
+        p('M300 300 L500 300 L400 530 Z'), c(400, 270, 96), c(386, 192, 78), c(410, 118, 58), c(432, 60, 26),
+        c(360, 240, 10), c(430, 270, 10), c(390, 180, 10), c(440, 152, 9),
+      ],
+      lineas: ['M320 322 L440 500 M350 306 L462 470 M460 322 L372 492 M430 306 L352 472', 'M340 280 Q400 310 462 280 M340 200 Q396 230 446 198 M368 128 Q404 148 446 128', 'M422 54 q10 -10 22 -4', 'M120 420 q16 -14 32 0 M690 420 q16 -14 32 0'] },
   ];
   PAGINAS.push(...NUEVOS);
 
   // ---- categorías, colores y precios
-  const CATCOL = { animales: '#FF9A5C', comida: '#FF8FB8', naturaleza: '#5DC46B', fantasia: '#9B7BF0', vehiculos: '#58B4F0', lugares: '#F0A93B', fiesta: '#FF6FA5' };
-  const CATNOM = { todas: 'Todos', animales: 'Animales', comida: 'Comida', naturaleza: 'Naturaleza', fantasia: 'Fantasía', vehiculos: 'Vehículos', lugares: 'Lugares', fiesta: 'Fiesta' };
-  const CATS_ORDEN = ['todas', 'animales', 'comida', 'naturaleza', 'fantasia', 'vehiculos', 'lugares', 'fiesta'];
+  const CATCOL = { animales: '#FF9A5C', comida: '#FF8FB8', naturaleza: '#5DC46B', fantasia: '#9B7BF0', vehiculos: '#58B4F0', lugares: '#F0A93B', fiesta: '#FF6FA5', musica: '#B07BF5', deportes: '#3FC7B0' };
+  const CATNOM = { todas: 'Todos', animales: 'Animales', comida: 'Comida', naturaleza: 'Naturaleza', fantasia: 'Fantasía', vehiculos: 'Vehículos', lugares: 'Lugares', fiesta: 'Fiesta', musica: 'Música', deportes: 'Deportes' };
+  const CATS_ORDEN = ['todas', 'animales', 'comida', 'naturaleza', 'fantasia', 'vehiculos', 'lugares', 'fiesta', 'musica', 'deportes'];
   const catDe = pg => pg.cat || 'animales';
   const colDe = pg => pg.color || CATCOL[catDe(pg)] || '#FF8FB8';
   const precioDe = pg => pg.precio || { p: 0, d: 0 };
@@ -820,28 +927,38 @@
       <g opacity=".55">${Array.from({ length: 16 }, (_, k) => { const a = (k * 22.5 - 90) * Math.PI / 180, w = 0.1; return `<path d="M800 430 L${(800 + Math.cos(a - w) * 1200).toFixed(0)} ${(430 + Math.sin(a - w) * 1200).toFixed(0)} L${(800 + Math.cos(a + w) * 1200).toFixed(0)} ${(430 + Math.sin(a + w) * 1200).toFixed(0)} Z" fill="#FFE1EE"/>`; }).join('')}</g>
       <text x="800" y="58" text-anchor="middle" font-size="46" font-weight="700" fill="#E36C98" stroke="#FFFDF8" stroke-width="11" stroke-linejoin="round" paint-order="stroke">Rincón de colorear</text>
       <text x="800" y="90" text-anchor="middle" font-size="20" font-weight="500" fill="${C.tinta}" opacity=".75">Ganá estrellas plateadas y doradas, y canjealas por dibujos nuevos</text>`;
-    // chips de categorías
+    // chips de categorías (en una o dos filas según el ancho)
     const anchos = cats.map(c2 => Math.max(70, Math.round((CATNOM[c2] || c2).length * 12.5 + 34)));
-    let total = anchos.reduce((a2, b2) => a2 + b2 + 10, -10), cx = 800 - total / 2;
-    cats.forEach((c2, k) => {
-      const w = anchos[k], act = c2 === catSel;
-      s += `<g data-accion="cat" data-val="${c2}" role="button" tabindex="0" aria-label="Categoría ${CATNOM[c2] || c2}" transform="translate(${(cx + w / 2).toFixed(1)} 122)"><g class="btn-cuerpo">
-        <rect x="${-w / 2}" y="-14" width="${w}" height="36" rx="18" fill="${act ? '#D94E86' : '#E0CBA7'}"/>
-        <rect x="${-w / 2}" y="-18" width="${w}" height="34" rx="17" fill="${act ? '#FF6FA5' : '#FFFDF8'}" ${act ? '' : 'stroke="#FFFDF8" stroke-width="3"'}/>
-        <text x="0" y="5" text-anchor="middle" font-size="19" font-weight="700" fill="${act ? '#FFFDF8' : '#7A5F52'}">${CATNOM[c2] || c2}</text></g></g>`;
-      cx += w + 10;
+    const filas = []; let filaAct = [], anchoAct = 0;
+    anchos.forEach((w, k) => {
+      if (filaAct.length && anchoAct + 10 + w > 900) { filas.push(filaAct); filaAct = []; anchoAct = 0; }
+      filaAct.push(k); anchoAct += (filaAct.length > 1 ? 10 : 0) + w;
+    });
+    if (filaAct.length) filas.push(filaAct);
+    filas.forEach((fila, f) => {
+      const total = fila.reduce((a2, k) => a2 + anchos[k] + 10, -10);
+      let cx = 800 - total / 2;
+      fila.forEach(k => {
+        const c2 = cats[k], w = anchos[k], act = c2 === catSel;
+        s += `<g data-accion="cat" data-val="${c2}" role="button" tabindex="0" aria-label="Categoría ${CATNOM[c2] || c2}" transform="translate(${(cx + w / 2).toFixed(1)} ${112 + f * 38})"><g class="btn-cuerpo">
+          <rect x="${-w / 2}" y="-14" width="${w}" height="36" rx="18" fill="${act ? '#D94E86' : '#E0CBA7'}"/>
+          <rect x="${-w / 2}" y="-18" width="${w}" height="34" rx="17" fill="${act ? '#FF6FA5' : '#FFFDF8'}" ${act ? '' : 'stroke="#FFFDF8" stroke-width="3"'}/>
+          <text x="0" y="5" text-anchor="middle" font-size="19" font-weight="700" fill="${act ? '#FFFDF8' : '#7A5F52'}">${CATNOM[c2] || c2}</text></g></g>`;
+        cx += w + 10;
+      });
     });
     // tarjetas
     const xs = [292, 632, 972, 1312];
+    const top0 = filas.length > 1 ? 190 : 152;
     lista.slice(paginaGal * POR_PAGINA, paginaGal * POR_PAGINA + POR_PAGINA).forEach((o, k) => {
-      s += tarjeta(o.pg, o.i, xs[k % 4], k < 4 ? 152 : 456);
+      s += tarjeta(o.pg, o.i, xs[k % 4], top0 + (k < 4 ? 0 : 304));
     });
     if (totalPag > 1) {
       s += `<g data-accion="pag" data-val="-1" role="button" tabindex="0" aria-label="Dibujos anteriores" transform="translate(62 446)"><g class="btn-cuerpo"><circle cy="6" r="34" fill="#D9A9BE"/><circle r="34" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -16, -16, 32, '#E36C98')}</g></g>
         <g data-accion="pag" data-val="1" role="button" tabindex="0" aria-label="Más dibujos" transform="translate(1538 446)"><g class="btn-cuerpo"><circle cy="6" r="34" fill="#D9A9BE"/><circle r="34" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/><g transform="rotate(180)">${A.iconoSVG('flecha', -16, -16, 32, '#E36C98')}</g></g></g>`;
     }
-    s += `<text x="800" y="790" text-anchor="middle" font-size="22" font-weight="600" fill="#9A7B55">Página ${paginaGal + 1} de ${totalPag} · ${lista.length} dibujos</text>
-      ${E.pildora(800, 832, { fondo: '#FFFDF8' })}
+    s += `<text x="800" y="${filas.length > 1 ? 808 : 790}" text-anchor="middle" font-size="22" font-weight="600" fill="#9A7B55">Página ${paginaGal + 1} de ${totalPag} · ${lista.length} dibujos</text>
+      ${E.pildora(800, filas.length > 1 ? 842 : 832, { fondo: '#FFFDF8' })}
       <g data-accion="atras" role="button" tabindex="0" aria-label="Volver a los cuentos" transform="translate(78 78)"><g class="btn-cuerpo"><circle cy="6" r="40" fill="#C8432F"/><circle r="40" fill="#FF6B57" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -22, -22, 44, '#FFFDF8')}</g></g>`;
     return s;
   }
