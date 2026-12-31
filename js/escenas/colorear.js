@@ -1,7 +1,7 @@
-/* Violeta's World — Rincón de colorear: 8 dibujos para pintar, desbloqueados con estrellas, con voz y sonidos */
+/* Violeta's World — Rincón de colorear: dibujos para pintar, con estrellas plateadas y doradas, canjes, voz y sonidos */
 (function () {
   'use strict';
-  const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos;
+  const CC = window.CC, A = CC.Arte, S = CC.Sonido, Fx = CC.efectos, E = CC.Estrellas;
   const C = A.COLORES;
   const c = (cx, cy, r) => ({ t: 'circle', cx, cy, r });
   const e = (cx, cy, rx, ry) => ({ t: 'ellipse', cx, cy, rx, ry });
@@ -11,7 +11,7 @@
   const PALETA = ['#FF6B57', '#FFC83D', '#2EC4B6', '#5AB8F0', '#8A6BE0', '#FF8FB8', '#74C365', '#FF9F43', '#B97A56', '#2E2545', '#FFF7E8', '#C9C2E0'];
   const NOMBRES = ['rojo', 'amarillo', 'turquesa', 'celeste', 'violeta', 'rosa', 'verde', 'naranja', 'marrón', 'negro', 'blanco', 'lila'];
   const TONOS = [523, 587, 659, 698, 784, 880, 988, 1046, 587, 440, 1175, 659]; // nota de cada color
-  const POR_PAGINA = 4;
+  const POR_PAGINA = 8;
 
   const PAGINAS = [
     {
@@ -110,6 +110,139 @@
       lineas: ['M205 150 V112 M400 102 V66 M595 150 V112', 'M270 340 H320 M430 350 H510 M270 404 H330 M450 404 H520', 'M152 290 H258 M542 290 H648', 'M372 476 V420 Q372 398 390 388 M428 476 V420 Q428 398 410 388', 'M180 420 H240 M560 420 H620'],
     },
   ];
+  // ---- los 8 dibujos originales son gratis para todos (los guardados viejos ya los tienen)
+  const GRATIS = ['gatito', 'casa', 'helado', 'torta', 'mariposa', 'cohete', 'pez', 'castillo'];
+  PAGINAS.forEach(pg => { if (GRATIS.indexOf(pg.id) >= 0) { pg.gratis = true; if (!pg.rareza) pg.rareza = 'comun'; } }); const CAT_VIEJO = { gatito: 'animales', casa: 'lugares', helado: 'comida', torta: 'comida', mariposa: 'animales', cohete: 'vehiculos', pez: 'animales', castillo: 'fantasia' }; PAGINAS.forEach(pg => { if (CAT_VIEJO[pg.id]) pg.cat = CAT_VIEJO[pg.id]; if (!pg.color) pg.color = { animales: '#FF9A5C', comida: '#FF8FB8', naturaleza: '#5DC46B', fantasia: '#9B7BF0', vehiculos: '#58B4F0', lugares: '#F0A93B', fiesta: '#FF6FA5' }[pg.cat] || '#FF8FB8'; });
+
+  // ---- Catálogo de dibujos nuevos (se canjean con estrellas plateadas y/o doradas según su rareza)
+  const NUEVOS = [
+    { id: 'dona', titulo: 'La dona', cat: 'comida', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 478, 210, 26), c(400, 290, 172),
+        p('M232 268 C232 160 312 112 400 112 C488 112 568 160 568 268 C560 286 528 288 516 266 C500 290 470 290 454 268 C438 292 406 292 390 268 C374 292 342 292 326 268 C312 290 268 290 250 266 C240 286 238 282 232 268 Z'),
+        c(400, 290, 56), c(322, 196, 15), c(420, 164, 17), c(476, 212, 13), c(366, 236, 11),
+      ],
+      lineas: ['M252 262 Q250 180 322 142', 'M480 260 Q540 214 548 188 M318 292 a10 10 0 1 0 0.1 0', 'M292 236 l12 8 M452 168 l14 6 M500 230 l12 -8', 'M230 486 Q400 512 570 486'] },
+    { id: 'cupcake', titulo: 'El cupcake', cat: 'comida', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 500, 190, 22), p('M282 306 H518 L488 492 Q400 512 312 492 Z'), rc(268, 268, 264, 46, 22),
+        p('M262 282 Q246 236 306 224 Q328 168 400 164 Q472 168 494 224 Q554 236 538 282 Q470 308 400 308 Q330 308 262 282 Z'),
+        c(400, 196, 44), c(400, 128, 24),
+      ],
+      lineas: ['M330 306 L322 494 M372 306 L366 500 M428 306 L434 500 M470 306 L478 494', 'M322 252 Q340 238 360 240 M440 240 Q460 238 478 252', 'M400 146 Q408 132 424 128', 'M286 492 Q400 514 514 492'] },
+    { id: 'sandia', titulo: 'La sandía', cat: 'comida', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 478, 270, 24), p('M110 440 A290 290 0 0 1 690 440 Z'), p('M152 440 A248 248 0 0 1 648 440 Z'), p('M194 440 A206 206 0 0 1 606 440 Z'),
+        c(322, 340, 11), e(372, 386, 9, 13), c(452, 330, 11), e(492, 380, 9, 13), c(408, 392, 10),
+      ],
+      lineas: ['M280 300 Q290 262 312 236 M360 240 Q372 206 396 186 M440 190 Q464 210 474 240 M134 430 H666', 'M316 336 l8 6 M448 326 l8 6'] },
+    { id: 'pizza', titulo: 'La pizza', cat: 'comida', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 486, 250, 24), c(400, 290, 190), c(400, 290, 160),
+        c(328, 232, 26), c(468, 240, 26), c(382, 342, 26), c(480, 350, 22), c(292, 332, 20), c(396, 232, 20),
+      ],
+      lineas: ['M400 290 L330 140 M400 290 L480 150 M400 290 L590 300 M400 290 L210 300 M400 290 L400 460', 'M226 290 Q400 326 574 290', 'M266 232 A170 170 0 0 1 534 232'] },
+    { id: 'hamburguesa', titulo: 'La hamburguesa', cat: 'comida', rareza: 'especial', precio: { p: 2, d: 1 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 486, 240, 24), rc(206, 396, 388, 54, 24), rc(190, 358, 420, 44, 20),
+        p('M186 340 H614 V358 Q582 388 550 362 Q516 392 480 364 Q446 392 410 364 Q376 392 340 364 Q306 390 270 362 Q234 386 186 360 Z'),
+        p('M196 322 Q230 298 262 320 Q294 296 326 318 Q358 294 390 320 Q422 296 454 318 Q486 294 518 320 Q552 298 604 322 L594 346 H206 Z'),
+        p('M188 326 Q188 212 400 212 Q612 212 612 326 Z'), e(326, 268, 14, 8), e(408, 246, 14, 8), e(482, 274, 14, 8),
+      ],
+      lineas: ['M214 326 H586', 'M220 400 Q400 420 580 400 M204 440 Q400 458 596 440', 'M230 384 Q240 376 252 380 M540 380 Q552 374 564 382'] },
+    { id: 'frutilla', titulo: 'La frutilla', cat: 'comida', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'),
+        p('M400 486 C246 448 186 340 198 268 C210 202 320 200 400 242 C480 200 590 202 602 268 C614 340 554 448 400 486 Z'),
+        p('M400 244 C342 220 300 168 322 138 C344 152 368 150 380 128 C392 154 408 154 420 128 C432 150 456 152 478 138 C500 168 458 220 400 244 Z'),
+        e(334, 316, 9, 13), e(404, 302, 9, 13), e(470, 330, 9, 13), e(366, 386, 9, 13), e(436, 392, 9, 13), e(300, 372, 8, 12), e(500, 388, 8, 12),
+        c(650, 146, 34),
+      ],
+      lineas: ['M326 152 Q346 182 372 204 M474 152 Q454 182 428 204 M400 158 V230', 'M330 310 l-4 8 M466 324 l-4 8 M362 380 l-4 8', 'M642 134 l6 8 M658 138 l4 9', 'M400 242 Q372 268 360 296 M400 242 Q428 268 440 296'] },
+    { id: 'osito', titulo: 'El osito', cat: 'animales', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 512, 210, 24), c(302, 166, 46), c(498, 166, 46), c(302, 166, 22), c(498, 166, 22),
+        e(400, 392, 148, 130), e(400, 412, 84, 86), c(286, 470, 40), c(514, 470, 40),
+        c(400, 262, 116), e(400, 300, 56, 42), e(400, 286, 20, 14), c(354, 246, 12), c(446, 246, 12),
+      ],
+      lineas: ['M400 288 V304 M400 304 Q388 316 378 308 M400 304 Q412 316 422 308', 'M276 470 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 M504 470 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0', 'M262 488 a8 8 0 1 0 16 0 M490 488 a8 8 0 1 0 16 0 M298 488 a8 8 0 1 0 16 0 M526 488 a8 8 0 1 0 16 0'] },
+    { id: 'rana', titulo: 'La rana', cat: 'animales', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 484, 240, 34), e(400, 398, 156, 108), e(400, 440, 94, 58),
+        c(326, 268, 54), c(474, 268, 54), c(326, 270, 32), c(474, 270, 32), c(332, 273, 13), c(468, 273, 13),
+        c(296, 364, 17), c(504, 364, 17), c(246, 452, 42), c(554, 452, 42),
+      ],
+      lineas: ['M336 372 Q400 414 464 372', 'M312 352 l14 6 M488 352 l-14 6', 'M236 468 a10 10 0 1 0 20 0 M544 468 a10 10 0 1 0 20 0', 'M210 484 Q400 508 590 484'] },
+    { id: 'buho', titulo: 'El búho', cat: 'animales', rareza: 'raro', precio: { p: 0, d: 2 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(660, 110, 52), p(A.estrellaPuntos(130, 100, 34)), p(A.estrellaPuntos(250, 190, 22)),
+        rc(80, 470, 640, 26, 13), p('M250 160 L300 92 L336 150 Z'), p('M550 160 L500 92 L464 150 Z'),
+        e(400, 322, 154, 178), e(400, 372, 100, 124), e(254, 338, 42, 108), e(546, 338, 42, 108),
+        c(340, 270, 54), c(460, 270, 54), c(340, 270, 28), c(460, 270, 28), c(350, 274, 12), c(450, 274, 12),
+        p('M382 312 L418 312 L400 342 Z'), c(376, 506, 24), c(424, 506, 24),
+      ],
+      lineas: ['M306 216 l26 14 M494 216 l-26 14', 'M372 436 q8 10 16 0 M412 436 q8 10 16 0 M368 458 q10 10 20 0 M420 458 q10 10 20 0', 'M660 84 l10 12 M676 90 l8 12'] },
+    { id: 'tortuga', titulo: 'La tortuga', cat: 'animales', rareza: 'especial', precio: { p: 3, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), p('M0 460 Q200 440 400 456 T800 450 V560 H0 Z'), e(400, 440, 190, 26),
+        p('M210 430 Q210 200 400 200 Q590 200 590 430 Z'), c(330, 318, 36), c(470, 318, 36), c(400, 262, 28), c(400, 380, 24),
+        c(600, 356, 52), c(618, 340, 10), e(250, 458, 38, 24), e(330, 462, 38, 24), e(450, 462, 38, 24), e(522, 458, 34, 22),
+        p('M236 420 L180 446 L240 452 Z'),
+      ],
+      lineas: ['M234 430 Q240 240 400 218 Q560 240 566 430', 'M330 318 V352 M470 318 V352', 'M590 372 Q604 380 618 372', 'M262 470 l8 6 M272 478 l8 6 M342 474 l8 6 M352 482 l8 6'] },
+    { id: 'abeja', titulo: 'La abeja', cat: 'animales', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(660, 108, 56), e(150, 116, 76, 30), e(212, 130, 48, 22),
+        e(380, 310, 142, 94), rc(328, 228, 40, 164, 14), rc(418, 226, 40, 168, 14), c(524, 300, 52),
+        e(358, 204, 54, 34), e(438, 196, 46, 30), p('M258 332 L206 350 L262 352 Z'), c(550, 294, 10), c(492, 318, 14),
+      ],
+      lineas: ['M400 214 Q376 124 330 112 M500 250 Q520 150 556 132', 'M330 116 Q320 150 322 190 M556 136 Q540 170 540 200', 'M508 304 Q522 312 534 304 M500 330 Q514 340 528 330', 'M210 350 Q170 340 160 310 Q200 316 226 338 M200 356 Q160 366 140 392 Q186 392 214 364'] },
+    { id: 'arcoiris', titulo: 'El arcoíris', cat: 'naturaleza', rareza: 'raro', precio: { p: 2, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(670, 110, 56), e(150, 110, 70, 28), e(212, 126, 44, 20),
+        p('M110 470 A290 290 0 0 1 690 470 L650 470 A250 250 0 0 0 150 470 Z'),
+        p('M150 470 A250 250 0 0 1 650 470 L610 470 A210 210 0 0 0 190 470 Z'),
+        p('M190 470 A210 210 0 0 1 610 470 L570 470 A170 170 0 0 0 230 470 Z'),
+        p('M230 470 A170 170 0 0 1 570 470 L530 470 A130 130 0 0 0 270 470 Z'),
+        p('M270 470 A130 130 0 0 1 530 470 L490 470 A90 90 0 0 0 310 470 Z'),
+        p('M310 470 A90 90 0 0 1 490 470 L450 470 A50 50 0 0 0 350 470 Z'),
+        p('M56 474 Q56 436 100 436 Q112 404 150 414 Q180 402 196 436 Q232 442 228 474 Z'),
+        p('M572 474 Q568 446 600 440 Q614 410 644 420 Q676 408 690 440 Q730 446 726 474 Z'),
+        p('M0 500 Q200 476 400 494 T800 488 V560 H0 Z'),
+      ],
+      lineas: ['M198 470 a12 12 0 1 0 24 0 M214 462 a6 6 0 1 0 12 0 M668 470 a12 12 0 1 0 24 0 M672 460 a6 6 0 1 0 12 0', 'M86 512 q8 -10 16 0 M150 520 q8 -10 16 0 M600 514 q8 -10 16 0 M660 522 q8 -10 16 0'] },
+    { id: 'flor', titulo: 'La flor', cat: 'naturaleza', rareza: 'comun', precio: { p: 1, d: 0 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), e(400, 516, 170, 22), rc(388, 300, 24, 196, 12),
+        p('M400 420 Q300 380 250 430 Q300 470 400 448 Z'), p('M400 370 Q500 330 550 380 Q500 420 400 398 Z'),
+        c(318, 196, 52), c(400, 122, 52), c(482, 196, 52), c(452, 282, 52), c(348, 282, 52), c(400, 232, 44),
+        p('M286 500 H514 L486 560 H314 Z'),
+      ],
+      lineas: ['M372 222 Q380 240 370 252 M428 222 Q420 240 430 252', 'M362 500 H438 M356 520 H444', 'M330 432 Q350 420 372 424 M462 380 Q480 372 500 380'] },
+    { id: 'unicornio', titulo: 'El unicornio', cat: 'fantasia', rareza: 'mega', precio: { p: 2, d: 3 },
+      regiones: [
+        p('M0 0 H800 V560 H0 Z'), c(120, 120, 34), e(650, 440, 76, 28), e(596, 456, 50, 22),
+        c(300, 232, 64), c(500, 232, 64), c(400, 176, 70), p('M322 196 L276 96 L368 160 Z'), p('M478 196 L524 96 L432 160 Z'),
+        p('M366 196 L400 62 L434 196 Z'), e(400, 322, 116, 122), e(400, 404, 72, 56),
+        c(354, 308, 14), c(446, 308, 14), c(316, 356, 18), c(484, 356, 18),
+      ],
+      lineas: ['M380 176 L398 112 M400 186 L412 140', 'M400 384 Q390 394 382 388 M400 384 Q410 394 418 388', 'M312 140 l10 8 M500 140 l-10 8', 'M276 100 L290 128 M524 100 L510 128'] },
+  ];
+  PAGINAS.push(...NUEVOS);
+
+  // ---- categorías, colores y precios
+  const CATCOL = { animales: '#FF9A5C', comida: '#FF8FB8', naturaleza: '#5DC46B', fantasia: '#9B7BF0', vehiculos: '#58B4F0', lugares: '#F0A93B', fiesta: '#FF6FA5' };
+  const CATNOM = { todas: 'Todos', animales: 'Animales', comida: 'Comida', naturaleza: 'Naturaleza', fantasia: 'Fantasía', vehiculos: 'Vehículos', lugares: 'Lugares', fiesta: 'Fiesta' };
+  const CATS_ORDEN = ['todas', 'animales', 'comida', 'naturaleza', 'fantasia', 'vehiculos', 'lugares', 'fiesta'];
+  const catDe = pg => pg.cat || 'animales';
+  const colDe = pg => pg.color || CATCOL[catDe(pg)] || '#FF8FB8';
+  const precioDe = pg => pg.precio || { p: 0, d: 0 };
+  const abierto = pg => !!pg.gratis || E.desbloqueado('dibujo:' + pg.id);
+  function catsPresentes() {
+    const set = {}; PAGINAS.forEach(pg => { set[catDe(pg)] = true; });
+    return ['todas'].concat(CATS_ORDEN.slice(1).filter(c2 => set[c2]));
+  }
+
   const REGIONES_POR_ID = {}; PAGINAS.forEach(pg => { REGIONES_POR_ID[pg.id] = pg.regiones.length; });
 
   // ---------------------------------------------------------------- voz
@@ -130,8 +263,8 @@
   }
 
   // ---------------------------------------------------------------- estado
-  let raizRef = null, modo = 'galeria', idx = 0, colorSel = 0, paginaGal = 0;
-  const lector = () => CC.estado.lector || (CC.estado.lector = { nombre: '', leidos: [], mayus: false, medallas: [], pintadas: {}, voz: true });
+  let raizRef = null, modo = 'galeria', idx = 0, colorSel = 0, paginaGal = 0, catSel = 'todas', confirmar = null;
+  const lector = () => E.listo();
   const pintadas = () => lector().pintadas || (lector().pintadas = {});
   const vozActiva = () => lector().voz !== false;
   function decir(texto, op) { if (!vozActiva()) return; callar(); hablar(texto, op); }
@@ -140,9 +273,8 @@
     PAGINAS.forEach(pg => { const arr = m[pg.id]; if (Array.isArray(arr) && arr.length >= REGIONES_POR_ID[pg.id] && arr.slice(0, REGIONES_POR_ID[pg.id]).every(x => Number.isInteger(x) && x >= 0)) n++; });
     return n;
   }
-  const estrellas = () => (lector().leidos || []).length + (lector().medallas || []).length + completadas();
   const nombre = () => (lector().nombre || '').trim() || 'artista';
-  CC.Colorear = { estrellasPintadas: completadas };
+  CC.Colorear = { estrellasPintadas: completadas, paginas: PAGINAS, abierto, precioDe, catDe, colDe, nombreDeCat: cat => CATNOM[cat] || cat, vistaPrevia: (pg, w, h) => miniatura(pg, coloresDe(pg), w, h), contenido: pg => dibujo(pg, coloresDe(pg), false) };
 
   function coloresDe(pg) { const m = pintadas()[pg.id]; if (!Array.isArray(m)) return pg.regiones.map(() => -1); return pg.regiones.map((_, i) => (Number.isInteger(m[i]) && m[i] >= 0 && m[i] < PALETA.length ? m[i] : -1)); }
   function guardarColores(pg, arr) { pintadas()[pg.id] = arr; CC.guardar(); }
@@ -165,6 +297,9 @@
     (pg.lineas || []).forEach(d => { s += `<path d="${d}" fill="none" stroke="#2E2545" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`; });
     return s;
   }
+  function miniatura(pg, cols, w, h) {
+    return `<svg x="0" y="0" width="${w}" height="${h}" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="800" height="560" rx="40" fill="#FFF7E8"/>${dibujo(pg, cols, false)}</svg>`;
+  }
 
   function botonVoz(x, y) {
     const on = vozActiva();
@@ -174,41 +309,87 @@
       <text x="20" y="8" text-anchor="middle" font-size="25" font-weight="600" fill="${on ? '#FFFDF8' : '#9A7B55'}">Voz ${on ? 'sí' : 'no'}</text></g></g>`;
   }
 
+  // ---------------------------------------------------------------- galería / tienda de dibujos
+  function tarjeta(pg, i, cx, top) {
+    const cols = coloresDe(pg), ab = abierto(pg), llena = ab && cols.length > 0 && cols.every(x => x >= 0), empezada = ab && cols.some(x => x >= 0);
+    const pr = precioDe(pg), alcanza = E.puede(pr), R = E.RAREZAS[pg.rareza || 'comun'] || E.RAREZAS.comun;
+    let s = `<g class="cuento-card" data-accion="abrir" data-val="${i}" role="button" tabindex="0" aria-label="${ab ? 'Pintar ' + pg.titulo : 'Canjear ' + pg.titulo + ' por ' + E.textoPrecio(pr)}" transform="translate(${cx} ${top})">
+      <rect x="-158" y="5" width="316" height="288" rx="26" fill="#E4AEC6" opacity=".5"/>
+      <rect x="-158" y="0" width="316" height="284" rx="26" fill="#FFFDF8"/>
+      <path d="M-158 26 A26 26 0 0 1 -132 0 H132 A26 26 0 0 1 158 26 V40 H-158 Z" fill="${ab ? colDe(pg) : R.fondo}"/>
+      <text x="0" y="27" text-anchor="middle" font-size="${pg.titulo.length > 15 ? 17 : 20}" font-weight="700" fill="${ab ? '#FFFDF8' : R.color}">${pg.titulo}</text>
+      <g transform="translate(-100 48)">${miniatura(pg, ab ? cols : pg.regiones.map(() => -1), 200, 126)}</g>`;
+    if (ab) {
+      const fill = llena ? '#FFC83D' : empezada ? '#57A44A' : '#8A6BE0', labio = llena ? '#D69C14' : empezada ? '#3E8A33' : '#6648BF';
+      const txt = llena ? '¡Completo!' : empezada ? 'Seguir pintando' : 'Pintar', tc = llena ? C.tinta : '#FFFDF8';
+      s += `<g transform="translate(0 221)"><rect x="-92" y="-17" width="184" height="46" rx="23" fill="${labio}"/><rect x="-92" y="-22" width="184" height="44" rx="22" fill="${fill}" stroke="#FFFDF8" stroke-width="4"/><text x="0" y="8" text-anchor="middle" font-size="${llena ? 23 : 21}" font-weight="600" fill="${tc}">${txt}</text></g>
+        <text x="${llena ? -14 : 0}" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#9A7B55">${pg.gratis ? 'Dibujo gratis' : 'Desbloqueado'}</text>`;
+      if (llena) s += `<g transform="translate(122 224)"><circle r="19" fill="#FFF7E8" stroke="#FFC83D" stroke-width="4"/>${E.estrellaSVG('p', 0, 0, 11)}</g>`;
+    } else {
+      if (!alcanza) s += `<g transform="translate(0 112)" opacity=".95"><circle r="29" fill="#FFFDF8" stroke="#C9C2D8" stroke-width="4"/><rect x="-12" y="-5" width="24" height="20" rx="5" fill="#C9C2D8"/><path d="M-7 -5 V-12 Q-7 -21 0 -21 Q7 -21 7 -12 V-5" stroke="#C9C2D8" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+      s += E.rarezaSVG(0, 194, pg.rareza || 'comun', 13);
+      s += E.precioSVG(0, 219, pr, 20, C.tinta);
+      s += `<g transform="translate(0 249)"><rect x="-86" y="-15" width="172" height="40" rx="20" fill="${alcanza ? '#D69C14' : '#BDB6CE'}"/><rect x="-86" y="-20" width="172" height="38" rx="19" fill="${alcanza ? '#FFC83D' : '#E6E1EF'}" stroke="#FFFDF8" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="${alcanza ? 22 : 17}" font-weight="700" fill="${alcanza ? C.tinta : '#716A8C'}">${alcanza ? 'Canjear' : 'Faltan estrellas'}</text></g>`;
+    }
+    return s + '</g>';
+  }
+
   function vistaGaleria() {
-    const est = estrellas(), totalPag = Math.max(1, Math.ceil(PAGINAS.length / POR_PAGINA));
+    const cats = catsPresentes();
+    if (cats.indexOf(catSel) < 0) catSel = 'todas';
+    const lista = PAGINAS.map((pg, i) => ({ pg, i })).filter(o => catSel === 'todas' || catDe(o.pg) === catSel);
+    const totalPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
     paginaGal = Math.max(0, Math.min(totalPag - 1, paginaGal));
-    const xs = [292, 632, 972, 1312];
     let s = `<rect width="1600" height="900" fill="#FFF3F8"/>
       <g opacity=".55">${Array.from({ length: 16 }, (_, k) => { const a = (k * 22.5 - 90) * Math.PI / 180, w = 0.1; return `<path d="M800 430 L${(800 + Math.cos(a - w) * 1200).toFixed(0)} ${(430 + Math.sin(a - w) * 1200).toFixed(0)} L${(800 + Math.cos(a + w) * 1200).toFixed(0)} ${(430 + Math.sin(a + w) * 1200).toFixed(0)} Z" fill="#FFE1EE"/>`; }).join('')}</g>
-      <text x="800" y="118" text-anchor="middle" font-size="60" font-weight="700" fill="#E36C98" stroke="#FFFDF8" stroke-width="13" stroke-linejoin="round" paint-order="stroke">Rincón de colorear</text>
-      <text x="800" y="158" text-anchor="middle" font-size="25" font-weight="500" fill="${C.tinta}" opacity=".75">Ganá estrellas leyendo, jugando y pintando tus dibujos</text>
-      <g transform="translate(800 800)"><rect x="-130" y="-28" width="260" height="56" rx="28" fill="#D9C4A3"/><rect x="-130" y="-34" width="260" height="56" rx="28" fill="#FFFDF8"/>${A.estrella(-88, -6, 17, '#FFC83D')}<text x="18" y="4" text-anchor="middle" font-size="28" font-weight="600" fill="${C.tinta}">${est} ${est === 1 ? 'estrella' : 'estrellas'}</text></g>`;
-    if (totalPag > 1) {
-      s += `<g data-accion="pag" data-val="-1" role="button" tabindex="0" aria-label="Dibujos anteriores" transform="translate(60 440)"><g class="btn-cuerpo"><circle cy="6" r="36" fill="#D9A9BE"/><circle r="36" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -17, -17, 34, '#E36C98')}</g></g>
-        <g data-accion="pag" data-val="1" role="button" tabindex="0" aria-label="Más dibujos" transform="translate(1540 440)"><g class="btn-cuerpo"><circle cy="6" r="36" fill="#D9A9BE"/><circle r="36" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/><g transform="rotate(180)">${A.iconoSVG('flecha', -17, -17, 34, '#E36C98')}</g></g></g>`;
-      for (let k = 0; k < totalPag; k++) {
-        s += `<g data-accion="pag" data-val="${k}" role="button" tabindex="0" aria-label="Página ${k + 1} de dibujos" transform="translate(${800 + (k - (totalPag - 1) / 2) * 44} 724)"><circle r="${k === paginaGal ? 13 : 10}" fill="${k === paginaGal ? '#E36C98' : '#F3C6D8'}" stroke="#FFFDF8" stroke-width="4"/></g>`;
-      }
-    }
-    PAGINAS.slice(paginaGal * POR_PAGINA, paginaGal * POR_PAGINA + POR_PAGINA).forEach((pg, k) => {
-      const i = paginaGal * POR_PAGINA + k, cx = xs[k], abierta = est >= pg.costo, cols = coloresDe(pg), empezada = cols.some(x => x >= 0), llena = completadas() > 0 && cols.length > 0 && cols.every(x => x >= 0);
-      s += `<g class="cuento-card" data-accion="abrir" data-val="${i}" role="button" tabindex="0" aria-label="${abierta ? 'Pintar ' + pg.titulo : pg.titulo + ' (bloqueado)'}" transform="translate(${cx} 206)">
-        <rect x="-164" y="-4" width="328" height="490" rx="36" fill="#E9B8CC" opacity=".55"/><rect x="-164" y="-10" width="328" height="486" rx="36" fill="#FFFDF8"/>
-        <rect x="-164" y="-10" width="328" height="70" rx="36" fill="#FF8FB8"/><rect x="-164" y="34" width="328" height="26" fill="#FF8FB8"/>
-        <text x="0" y="35" text-anchor="middle" font-size="${pg.titulo.length > 16 ? 23 : 27}" font-weight="700" fill="#FFFDF8">${pg.titulo}</text>
-        <g transform="translate(-146 86)"><svg x="0" y="0" width="292" height="212" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="800" height="560" rx="60" fill="#FFF7E8"/>${dibujo(pg, cols, false)}</svg></g>
-        <g transform="translate(0 366)"><rect x="-98" y="-22" width="196" height="52" rx="26" fill="${!abierta ? '#B9B2CC' : llena ? '#FFC83D' : empezada ? '#57A44A' : '#8A6BE0'}"/><text x="0" y="11" text-anchor="middle" font-size="25" font-weight="600" fill="${!abierta || llena ? C.tinta : '#FFFDF8'}">${!abierta ? 'Bloqueado' : llena ? '¡Completo!' : empezada ? 'Seguir pintando' : 'Pintar'}</text></g>
-        ${!abierta ? `<g transform="translate(0 420)"><rect x="-126" y="-22" width="252" height="44" rx="22" fill="#FFF1D9"/>${A.estrella(-100, -1, 13, '#FFC83D')}<text x="16" y="7" text-anchor="middle" font-size="22" font-weight="600" fill="#9A7B55">Necesitás ${pg.costo} ${pg.costo === 1 ? 'estrella' : 'estrellas'}</text></g>` : `<text x="0" y="432" text-anchor="middle" font-size="19" font-weight="500" fill="${C.tinta}" opacity=".6">${pg.costo === 0 ? 'Dibujo gratis' : 'Desbloqueado con ' + pg.costo + ' ' + (pg.costo === 1 ? 'estrella' : 'estrellas')}${llena ? ' · +1 estrella' : ''}</text>`}
-        ${!abierta ? `<g transform="translate(0 180)" opacity=".92"><circle r="44" fill="#FFFDF8" stroke="#B9B2CC" stroke-width="5"/><rect x="-18" y="-8" width="36" height="30" rx="7" fill="#B9B2CC"/><path d="M-11 -8 V-18 Q-11 -30 0 -30 Q11 -30 11 -18 V-8" stroke="#B9B2CC" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="0" cy="7" r="5" fill="#FFFDF8"/></g>` : ''}
-        ${llena ? `<g transform="translate(140 372)"><circle r="23" fill="#FFF7E8" stroke="#FFC83D" stroke-width="5"/>${A.estrella(0, 0, 14, '#FFC83D')}</g>` : ''}
-      </g>`;
+      <text x="800" y="58" text-anchor="middle" font-size="46" font-weight="700" fill="#E36C98" stroke="#FFFDF8" stroke-width="11" stroke-linejoin="round" paint-order="stroke">Rincón de colorear</text>
+      <text x="800" y="90" text-anchor="middle" font-size="20" font-weight="500" fill="${C.tinta}" opacity=".75">Ganá estrellas plateadas y doradas, y canjealas por dibujos nuevos</text>`;
+    // chips de categorías
+    const anchos = cats.map(c2 => Math.max(70, Math.round((CATNOM[c2] || c2).length * 12.5 + 34)));
+    let total = anchos.reduce((a2, b2) => a2 + b2 + 10, -10), cx = 800 - total / 2;
+    cats.forEach((c2, k) => {
+      const w = anchos[k], act = c2 === catSel;
+      s += `<g data-accion="cat" data-val="${c2}" role="button" tabindex="0" aria-label="Categoría ${CATNOM[c2] || c2}" transform="translate(${(cx + w / 2).toFixed(1)} 122)"><g class="btn-cuerpo">
+        <rect x="${-w / 2}" y="-14" width="${w}" height="36" rx="18" fill="${act ? '#D94E86' : '#E0CBA7'}"/>
+        <rect x="${-w / 2}" y="-18" width="${w}" height="34" rx="17" fill="${act ? '#FF6FA5' : '#FFFDF8'}" ${act ? '' : 'stroke="#FFFDF8" stroke-width="3"'}/>
+        <text x="0" y="5" text-anchor="middle" font-size="19" font-weight="700" fill="${act ? '#FFFDF8' : '#7A5F52'}">${CATNOM[c2] || c2}</text></g></g>`;
+      cx += w + 10;
     });
-    s += `<g data-accion="atras" role="button" tabindex="0" aria-label="Volver a los cuentos" transform="translate(78 78)"><g class="btn-cuerpo"><circle cy="6" r="44" fill="#C8432F"/><circle r="44" fill="#FF6B57" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -25, -25, 50, '#FFFDF8')}</g></g>`;
+    // tarjetas
+    const xs = [292, 632, 972, 1312];
+    lista.slice(paginaGal * POR_PAGINA, paginaGal * POR_PAGINA + POR_PAGINA).forEach((o, k) => {
+      s += tarjeta(o.pg, o.i, xs[k % 4], k < 4 ? 152 : 456);
+    });
+    if (totalPag > 1) {
+      s += `<g data-accion="pag" data-val="-1" role="button" tabindex="0" aria-label="Dibujos anteriores" transform="translate(62 446)"><g class="btn-cuerpo"><circle cy="6" r="34" fill="#D9A9BE"/><circle r="34" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -16, -16, 32, '#E36C98')}</g></g>
+        <g data-accion="pag" data-val="1" role="button" tabindex="0" aria-label="Más dibujos" transform="translate(1538 446)"><g class="btn-cuerpo"><circle cy="6" r="34" fill="#D9A9BE"/><circle r="34" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="5"/><g transform="rotate(180)">${A.iconoSVG('flecha', -16, -16, 32, '#E36C98')}</g></g></g>`;
+    }
+    s += `<text x="800" y="790" text-anchor="middle" font-size="22" font-weight="600" fill="#9A7B55">Página ${paginaGal + 1} de ${totalPag} · ${lista.length} dibujos</text>
+      ${E.pildora(800, 832, { fondo: '#FFFDF8' })}
+      <g data-accion="atras" role="button" tabindex="0" aria-label="Volver a los cuentos" transform="translate(78 78)"><g class="btn-cuerpo"><circle cy="6" r="40" fill="#C8432F"/><circle r="40" fill="#FF6B57" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -22, -22, 44, '#FFFDF8')}</g></g>`;
     return s;
   }
 
+  function modalHTML() {
+    if (!confirmar) return '';
+    const pg = PAGINAS[confirmar.idx], pr = precioDe(pg);
+    if (!pg) return '';
+    return `<g class="col-modal" transform="translate(800 450)">
+      <rect x="-900" y="-500" width="1800" height="1000" fill="#1E1830" opacity=".45" data-accion="no-canjear"/>
+      <rect x="-250" y="-198" width="500" height="396" rx="36" fill="#D9B8C8"/>
+      <rect x="-250" y="-204" width="500" height="396" rx="36" fill="#FFFDF8"/>
+      <g transform="translate(-136 -188)">${miniatura(pg, coloresDe(pg), 272, 152)}</g>
+      <text x="0" y="-8" text-anchor="middle" font-size="26" font-weight="700" fill="${C.tinta}">¿Canjear “${pg.titulo}”?</text>
+      ${E.rarezaSVG(0, 18, pg.rareza || 'comun', 14)}
+      ${E.precioSVG(0, 54, pr, 24, C.tinta)}
+      <g data-accion="si-canjear" role="button" tabindex="0" aria-label="Sí, canjear" transform="translate(-112 126)"><g class="btn-cuerpo"><rect x="-90" y="-14" width="180" height="54" rx="27" fill="#57A44A"/><rect x="-90" y="-20" width="180" height="52" rx="26" fill="#74C365" stroke="#FFFDF8" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFDF8">Sí, canjear</text></g></g>
+      <g data-accion="no-canjear" role="button" tabindex="0" aria-label="Mejor no" transform="translate(112 126)"><g class="btn-cuerpo"><rect x="-90" y="-14" width="180" height="54" rx="27" fill="#B9B2CC"/><rect x="-90" y="-20" width="180" height="52" rx="26" fill="#E6E1EF" stroke="#FFFDF8" stroke-width="5"/><text x="0" y="13" text-anchor="middle" font-size="24" font-weight="700" fill="#5B5480">Mejor no</text></g></g>
+      <text x="0" y="176" text-anchor="middle" font-size="15" font-weight="600" fill="#9A7B55">Tenés ${E.saldo().p} plateadas y ${E.saldo().d} doradas</text>
+    </g>`;
+  }
+
   function vistaPintar() {
-    const pg = PAGINAS[idx], cols = coloresDe(pg), n = pg.regiones.length, hechas = cols.filter(x => x >= 0).length, llena = hechas === n;
+    const pg = PAGINAS[idx], cols = coloresDe(pg), n = pg.regiones.length, hechas = cols.filter(x => x >= 0).length;
     let s = `<rect width="1600" height="900" fill="#FFF3F8"/>
       <rect x="50" y="140" width="1064" height="682" rx="46" fill="#E9D9BC" transform="translate(0 8)"/><rect x="50" y="132" width="1064" height="682" rx="46" fill="#FFFDF8"/>
       <g transform="translate(182 180) scale(1.04)">${dibujo(pg, cols, true)}</g>
@@ -223,6 +404,7 @@
       <g data-accion="borrar" role="button" tabindex="0" aria-label="Borrar los colores" transform="translate(1345 672)"><g class="btn-cuerpo"><rect x="-130" y="-22" width="260" height="60" rx="30" fill="#D9C4A3"/><rect x="-130" y="-28" width="260" height="58" rx="29" fill="#FFF1D9" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('basura', -104, -13, 28, C.tinta)}<text x="16" y="2" text-anchor="middle" font-size="27" font-weight="600" fill="${C.tinta}">Borrar todo</text></g></g>
       <g data-accion="galeria" role="button" tabindex="0" aria-label="Elegir otro dibujo" transform="translate(1345 744)"><g class="btn-cuerpo"><rect x="-130" y="-22" width="260" height="60" rx="30" fill="#6648BF"/><rect x="-130" y="-28" width="260" height="58" rx="29" fill="#8A6BE0" stroke="#FFFDF8" stroke-width="5"/><text x="0" y="2" text-anchor="middle" font-size="27" font-weight="600" fill="#FFFDF8">Otro dibujo</text></g></g>
       <rect x="150" y="66" width="330" height="46" rx="23" fill="#FFFDF8"/><text x="315" y="97" text-anchor="middle" font-size="23" font-weight="600" fill="${C.tinta}">Pintado: ${hechas} de ${n} zonas</text>
+      ${E.pildora(760, 89, { fondo: '#FFFDF8' })}
       ${botonVoz(1090, 78)}
       <g data-accion="galeria" role="button" tabindex="0" aria-label="Volver a los dibujos" transform="translate(78 78)"><g class="btn-cuerpo"><circle cy="6" r="40" fill="#C8432F"/><circle r="40" fill="#FF6B57" stroke="#FFFDF8" stroke-width="5"/>${A.iconoSVG('flecha', -22, -22, 44, '#FFFDF8')}</g></g>`;
     return s;
@@ -230,7 +412,7 @@
 
   function pintar() {
     const v = raizRef && raizRef.querySelector('#col-vista');
-    if (v) v.innerHTML = modo === 'galeria' ? vistaGaleria() : vistaPintar();
+    if (v) v.innerHTML = modo === 'galeria' ? vistaGaleria() + modalHTML() : vistaPintar();
   }
 
   function pintarRegion(i) {
@@ -245,20 +427,40 @@
     raizRef.querySelectorAll('#col-vista text').forEach(t => { if (/^Pintado:/.test(t.textContent)) t.textContent = `Pintado: ${despues} de ${pg.regiones.length} zonas`; });
     if (despues > antes && despues === pg.regiones.length) {
       S.exito(); S.yupi(); Fx.confeti(560, 320, 60); Fx.estrellitas(560, 360, 14);
-      const frase = `¡Quedó hermoso, ${nombre()}! Ganaste una estrella`;
-      Fx.burbuja(800, 300, frase, { fs: 32, dur: 2600 });
+      const c2 = completadas();
+      const frase = `¡Quedó hermoso, ${nombre()}! Ganaste 1 plateada` + (c2 % 5 === 0 ? ' y 1 dorada' : '');
+      Fx.burbuja(800, 300, frase, { fs: 31, dur: 2600 });
       decir(frase);
     }
   }
 
+  function confirmarCanje() {
+    if (!confirmar) return;
+    const i = confirmar.idx, pg = PAGINAS[i]; confirmar = null;
+    if (!pg) { pintar(); return; }
+    if (E.canjear('dibujo:' + pg.id, precioDe(pg))) {
+      S.exito(); S.yupi(); Fx.confeti(800, 300, 50); Fx.estrellitas(800, 300, 12);
+      const frase = `¡Desbloqueaste “${pg.titulo}”!`;
+      Fx.burbuja(800, 250, frase, { fs: 30, dur: 1900 });
+      decir(frase);
+    } else S.nada();
+    pintar();
+  }
+
   CC.registrar('colorear', {
     montar(raiz) {
-      raizRef = raiz; modo = 'galeria'; idx = 0; colorSel = 0; paginaGal = 0;
+      raizRef = raiz; modo = 'galeria'; idx = 0; colorSel = 0; paginaGal = 0; catSel = 'todas'; confirmar = null;
       CC.fondo('#FFF3F8');
       raiz.innerHTML = `<g class="escena-colorear"><g id="col-vista"></g>${CC.htmlGrano(0.4)}${CC.htmlControles({ menu: false })}</g>`;
       pintar();
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
+        if (confirmar) {
+          const bm = CC.cerca(e, '[data-accion]'), am = bm && bm.getAttribute('data-accion');
+          if (am === 'si-canjear') confirmarCanje();
+          else if (am === 'no-canjear') { confirmar = null; S.tap(); pintar(); }
+          return;
+        }
         if (modo === 'pintar') {
           const reg = CC.cerca(e, '[data-region]');
           if (reg) { pintarRegion(Number(reg.getAttribute('data-region'))); return; }
@@ -267,16 +469,19 @@
         const a = acc.getAttribute('data-accion'), val = acc.getAttribute('data-val');
         if (a === 'abrir') {
           const i = Number(val), pg = PAGINAS[i];
-          if (estrellas() < pg.costo) {
+          if (!pg) return;
+          if (abierto(pg)) { idx = i; modo = 'pintar'; S.pop(1.1); callar(); pintar(); decir(`${pg.titulo}. ¡A pintar!`); return; }
+          const pr = precioDe(pg);
+          if (E.puede(pr)) { confirmar = { idx: i }; S.tap(); pintar(); }
+          else {
             S.nada();
-            const falta = pg.costo - estrellas(), txt = `Necesitás ${pg.costo} ${pg.costo === 1 ? 'estrella' : 'estrellas'}: leé un cuento o jugá`;
-            Fx.burbuja(800, 250, txt, { fs: 27, dur: 2000 });
-            if (vozActiva()) decir(falta === 1 ? 'Te falta una estrella. Leé un cuento o jugá un minijuego' : `Te faltan ${falta} estrellas. Leé un cuento o jugá un minijuego`);
-            return;
+            const falta = E.textoFalta(pr);
+            Fx.burbuja(800, 250, `Faltan ${falta} para “${pg.titulo}”`, { fs: 28, dur: 2000 });
+            if (vozActiva()) decir(`Te faltan ${falta}. Leé un cuento, jugá un minijuego o pintá dibujos`);
           }
-          idx = i; modo = 'pintar'; S.pop(1.1); callar(); pintar();
-          decir(`${pg.titulo}. ¡A pintar!`);
-        } else if (a === 'color') {
+          return;
+        } else if (a === 'cat') { catSel = val || 'todas'; paginaGal = 0; S.tap(); pintar(); }
+        else if (a === 'color') {
           colorSel = Number(val); S.nota(TONOS[colorSel] || 660, 0.26, 0.18); callar(); pintar();
           if (vozActiva()) decir(NOMBRES[colorSel], { rate: 0.85, pitch: 1.2 });
         } else if (a === 'voz') {
@@ -287,12 +492,12 @@
           if (vozActiva()) decir(estaba > completadas() ? 'Todo borrado. Esta estrella vuelve cuando termines de pintar' : 'Todo borrado');
         } else if (a === 'galeria') { callar(); S.tap(); modo = 'galeria'; pintar(); }
         else if (a === 'pag') {
-          const totalPag = Math.max(1, Math.ceil(PAGINAS.length / POR_PAGINA));
+          const lista = PAGINAS.filter(pg => catSel === 'todas' || catDe(pg) === catSel), totalPag = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
           paginaGal = ((paginaGal + Number(val)) % totalPag + totalPag) % totalPag; S.tap(); pintar();
         } else if (a === 'atras') { callar(); S.tap(); CC.ir('cuentos', { x: 78, y: 78, color: '#FFF3DC' }); }
       });
       S.musica('cajita');
     },
-    desmontar() { callar(); raizRef = null; modo = 'galeria'; },
+    desmontar() { callar(); raizRef = null; modo = 'galeria'; confirmar = null; },
   });
 })();
