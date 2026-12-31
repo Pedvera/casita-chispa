@@ -511,7 +511,7 @@
             <rect x="${(cx - cw / 2).toFixed(1)}" y="735" width="${cw}" height="118" rx="24" fill="${sel ? '#FFE08A' : '#FFE9C9'}" stroke="${sel ? '#D69C14' : '#F3DDBB'}" stroke-width="4"/>
             ${chibi}
             <text x="${(cx + 42).toFixed(1)}" y="778" text-anchor="middle" font-size="13" font-weight="700" fill="${m.color || '#D94E86'}">${m.grupoNombre}</text>
-            <text x="${(cx + 42).toFixed(1)}" y="808" text-anchor="middle" font-size="${m.nombre.length > 7 ? 19 : 22}" font-weight="700" fill="${A.COLORES.tinta}">${m.nombre}</text>
+            <text x="${(cx + 42).toFixed(1)}" y="808" text-anchor="middle" font-size="${m.nombre.length > 9 ? 16 : m.nombre.length > 7 ? 19 : 22}" font-weight="700" fill="${A.COLORES.tinta}">${m.nombre}</text>
             <text x="${(cx + 42).toFixed(1)}" y="832" text-anchor="middle" font-size="13" font-weight="600" fill="#9A7B55">${sel ? '¡Puesto!' : 'Tocar para usar'}</text>
           </g>`;
         });
