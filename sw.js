@@ -1,9 +1,9 @@
 /* Casita Chispa — service worker: guarda el juego en el celular para jugar sin conexión */
-const CACHE = 'violeta-world-v5.8';
+const CACHE = 'violeta-world-v5.9';
 const ARCHIVOS = [
   './', './index.html', './manifest.webmanifest',
   './css/estilo.css', './css/fredoka.css',
-  './js/arte.js', './js/muebles.js', './js/sonido.js', './js/juego.js', './js/estrellas.js',
+  './js/arte.js', './js/muebles.js', './js/sonido.js', './js/juego.js', './js/estrellas.js', './js/kpop.js',
   './js/escenas/cuentos.js', './js/escenas/minijuegos.js', './js/escenas/colorear.js', './js/escenas/tienda.js', './js/escenas/inicio.js', './js/escenas/barrio-iso.js', './js/escenas/barrio.js', './js/escenas/salon.js', './js/escenas/heladeria.js', './js/escenas/casa.js',
   './iconos/icono-192.png', './iconos/icono-512.png', './iconos/icono-maskable-512.png', './iconos/apple-touch-icon.png',
 ];

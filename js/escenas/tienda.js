@@ -62,6 +62,15 @@
     { id: 'mascota:pinguino', nombre: 'Pingüino', rareza: 'comun', precio: { p: 0, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('pinguino', 2.5, 500) },
   ];
 
+  // ---- Personajes K-Pop: caricaturas originales definidas en js/kpop.js (se aplican desde el Vestidor → Grupos)
+  function kpopSVG(m) {
+    const s = 1.04, col = m.color || '#FF6FA5';
+    return `<circle cx="400" cy="286" r="238" fill="#FFF1D2"/>` +
+      `<circle cx="400" cy="286" r="214" fill="none" stroke="${col}" stroke-width="10" stroke-dasharray="4 20" stroke-linecap="round"/>` +
+      `<ellipse cx="400" cy="514" rx="200" ry="20" fill="#F0DAB2"/>` +
+      A.personaje(m.cfg, { x: 400 - 120 * s, y: 58, escala: s, sombra: false });
+  }
+
   const SECCIONES = [
     { id: 'dibujos', nombre: 'Dibujos', col: '#FF6FA5', col2: '#D94E86', msg: '' },
     { id: 'ropas', nombre: 'Ropas', col: '#8A6BE0', col2: '#6648BF', msg: 'Muy pronto: ropas, peinados y accesorios nuevos para canjear' },
@@ -79,6 +88,15 @@
         id: 'dibujo:' + pg.id, tipo: 'dibujo', ref: pg, nombre: pg.titulo, rareza: pg.rareza || 'comun', precio: COL.precioDe(pg),
         preview: () => COL.contenido(pg), abierto: () => COL.abierto(pg),
       }));
+    }
+    if (id === 'kpop') {
+      // Los personajes salen de CC.Kpop (js/kpop.js), agrupados por grupo; también se pueden sumar ítems a mano en CATALOGO.kpop.
+      const k = (CC.Kpop && CC.Kpop.miembros) ? CC.Kpop.miembros().map(m => ({
+        id: m.id, tipo: 'kpop', ref: m, nombre: m.nombre, grupo: m.grupo, grupoNombre: m.grupoNombre, color: m.color,
+        rareza: m.rareza, precio: m.precio, preview: () => kpopSVG(m), abierto: () => E.desbloqueado(m.id),
+      })) : [];
+      const extra = (CATALOGO.kpop || []).map(it => Object.assign({}, it, { tipo: 'kpop', preview: it.dibujo, abierto: () => E.desbloqueado(it.id) }));
+      return k.concat(extra);
     }
     return (CATALOGO[id] || []).map(it => Object.assign({}, it, { tipo: id, preview: it.dibujo, abierto: () => E.desbloqueado(it.id) }));
   }

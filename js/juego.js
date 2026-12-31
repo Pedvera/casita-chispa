@@ -373,6 +373,7 @@
     { id: 'extras', nombre: 'Extras', icono: 'corona' },
     { id: 'ropa', nombre: 'Ropa', icono: 'gancho' },
     { id: 'piel', nombre: 'Piel', icono: 'gota' },
+    { id: 'grupos', nombre: 'Grupos', icono: 'estrella' },
   ];
   const ICONO_ROPA = {
     camiseta: (c) => `<path d="M-24 -24 L-12 -34 Q0 -22 12 -34 L24 -24 L16 -8 L10 -12 L12 30 L-12 30 L-10 -12 L-16 -8 Z" fill="${c.base}"/>${A.estrella(0, 10, 8, '#FFF7E8')}`,
@@ -393,16 +394,17 @@
     s += `<rect x="36" y="722" width="1528" height="170" rx="50" fill="#E3CEAA"/>`;
     s += `<rect x="36" y="714" width="1528" height="170" rx="50" fill="#FFF8EA"/>`;
     s += `<rect x="62" y="734" width="1476" height="130" rx="38" fill="none" stroke="#F1E3CC" stroke-width="4"/>`;
-    // Pestañas
+    // Pestañas (con 7 o más se achican apenas para entrar antes del botón de azar)
+    const nTabs = tabs.length, anchoTab = nTabs > 6 ? 148 : 164, paso = nTabs > 6 ? 154 : 172;
     tabs.forEach((t, i) => {
       const activa = t.id === estadoEd.tab;
-      const x = 58 + i * 172;
+      const x = 58 + i * paso;
       s += `<g class="pestana ${activa ? 'activa' : ''}" data-tab="${t.id}" role="tab" aria-selected="${activa}" tabindex="0" aria-label="${t.nombre}" transform="translate(${x} 660)">
         <g class="btn-cuerpo">
-          <rect x="0" y="6" width="164" height="52" rx="26" fill="${activa ? '#D69C14' : '#E0CBA7'}"/>
-          <rect x="0" y="0" width="164" height="52" rx="26" fill="${activa ? '#FFC83D' : '#FFF1D9'}"/>
-          ${A.iconoSVG(t.icono, 22, 12, 28, A.COLORES.tinta)}
-          <text x="58" y="35" font-size="24" font-weight="600" fill="${A.COLORES.tinta}">${t.nombre}</text>
+          <rect x="0" y="6" width="${anchoTab}" height="52" rx="26" fill="${activa ? '#D69C14' : '#E0CBA7'}"/>
+          <rect x="0" y="0" width="${anchoTab}" height="52" rx="26" fill="${activa ? '#FFC83D' : '#FFF1D9'}"/>
+          ${A.iconoSVG(t.icono, nTabs > 6 ? 15 : 22, 12, 28, A.COLORES.tinta)}
+          <text x="${nTabs > 6 ? 48 : 58}" y="35" font-size="${nTabs > 6 ? 22 : 24}" font-weight="600" fill="${A.COLORES.tinta}">${t.nombre}</text>
         </g>
       </g>`;
     });
@@ -487,6 +489,38 @@
             <path d="M-17 -12 Q-9 -23 5 -24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45"/>
           </g></g>`;
       });
+    } else if (tab === 'grupos') {
+      // Looks de K-Pop desbloqueados en la Tienda: al tocar uno se copia al personaje actual.
+      const K = CC.Kpop;
+      const des = (K && K.miembros) ? K.miembros().filter(m => Est.desbloqueado(m.id)) : [];
+      if (!des.length) {
+        s += `<g transform="translate(800 ${cy})"><circle cx="-650" cy="-30" r="32" fill="#FFE9C9"/>${A.iconoSVG('estrella', -669, -49, 38, '#D69C14')}
+          <text x="-596" y="-20" text-anchor="start" font-size="26" font-weight="600" fill="${A.COLORES.tinta}">Canjeá personajes de K-Pop en la Tienda de Estrellas</text>
+          <text x="-596" y="14" text-anchor="start" font-size="20" font-weight="500" fill="#9A7B55">y elegilos acá para copiar su look</text></g>`;
+      } else {
+        const POR = 6, totalPag = Math.max(1, Math.ceil(des.length / POR));
+        if (!(estadoEd.gruposPag >= 0) || estadoEd.gruposPag >= totalPag) estadoEd.gruposPag = 0;
+        const pag = estadoEd.gruposPag, vis = des.slice(pag * POR, pag * POR + POR);
+        const cw = 184, gapG = 8, pitch = cw + gapG, escG = 0.255;
+        const x0 = 800 - ((vis.length - 1) * pitch) / 2;
+        vis.forEach((m, k) => {
+          const c = m.cfg, cx = x0 + k * pitch;
+          const sel = cfg.piel === c.piel && cfg.pelo === c.pelo && cfg.colorPelo === c.colorPelo && cfg.ropa === c.ropa && cfg.estiloRopa === c.estiloRopa && (cfg.extra || 'ninguno') === c.extra && (cfg.cara || 'feliz') === c.cara;
+          const chibi = A.personaje(c, { x: cx - 48 - 120 * escG, y: 738, escala: escG, sombra: false });
+          s += `<g class="opcion ${sel ? 'sel' : ''}" data-op="look" data-val="${m.id}" role="button" tabindex="0" aria-label="Look de ${m.nombre} (${m.grupoNombre})">
+            <rect x="${(cx - cw / 2).toFixed(1)}" y="735" width="${cw}" height="118" rx="24" fill="${sel ? '#FFE08A' : '#FFE9C9'}" stroke="${sel ? '#D69C14' : '#F3DDBB'}" stroke-width="4"/>
+            ${chibi}
+            <text x="${(cx + 42).toFixed(1)}" y="778" text-anchor="middle" font-size="13" font-weight="700" fill="${m.color || '#D94E86'}">${m.grupoNombre}</text>
+            <text x="${(cx + 42).toFixed(1)}" y="808" text-anchor="middle" font-size="${m.nombre.length > 7 ? 19 : 22}" font-weight="700" fill="${A.COLORES.tinta}">${m.nombre}</text>
+            <text x="${(cx + 42).toFixed(1)}" y="832" text-anchor="middle" font-size="13" font-weight="600" fill="#9A7B55">${sel ? '¡Puesto!' : 'Tocar para usar'}</text>
+          </g>`;
+        });
+        if (totalPag > 1) {
+          s += `<g data-op="grupos-pag" data-val="-1" role="button" tabindex="0" aria-label="Looks anteriores" transform="translate(122 794)"><g class="btn-cuerpo"><circle r="26" fill="${pag > 0 ? '#FFFDF8' : '#F1E3CC'}"/>${A.iconoSVG('flecha', -14, -14, 28, pag > 0 ? '#8A6BE0' : '#CBB9A0')}</g></g>
+            <g data-op="grupos-pag" data-val="1" role="button" tabindex="0" aria-label="Más looks" transform="translate(1478 794)"><g class="btn-cuerpo"><circle r="26" fill="${pag < totalPag - 1 ? '#FFFDF8' : '#F1E3CC'}"/><g transform="rotate(180)">${A.iconoSVG('flecha', -14, -14, 28, pag < totalPag - 1 ? '#8A6BE0' : '#CBB9A0')}</g></g></g>
+            <text x="800" y="729" text-anchor="middle" font-size="15" font-weight="600" fill="#9A7B55">${pag + 1} / ${totalPag}</text>`;
+        }
+      }
     }
     grupo.innerHTML = s;
   }
@@ -507,6 +541,24 @@
         if (btn && grupo.contains(btn)) {
           const campo = btn.getAttribute('data-op');
           const val = btn.getAttribute('data-val');
+          if (campo === 'grupos-pag') {
+            const ms = (CC.Kpop && CC.Kpop.miembros) ? CC.Kpop.miembros() : [];
+            const des = ms.filter(m => CC.Estrellas ? CC.Estrellas.desbloqueado(m.id) : true);
+            const total = Math.max(1, Math.ceil(des.length / 6));
+            estadoEd.gruposPag = Math.max(0, Math.min(total - 1, (estadoEd.gruposPag || 0) + Number(val)));
+            CC.Sonido.tap();
+            dibujar();
+            return;
+          }
+          if (campo === 'look') {
+            const m = CC.Kpop && CC.Kpop.porId(val);
+            if (m && m.cfg) {
+              const c = m.cfg;
+              op.cambiar({ piel: c.piel, pelo: c.pelo, colorPelo: c.colorPelo, ropa: c.ropa, estiloRopa: c.estiloRopa, extra: c.extra, cara: c.cara });
+              dibujar();
+            }
+            return;
+          }
           const cambios = {};
           if (campo === 'estiloRopa') cambios[campo] = A.ESTILOS_ROPA[Number(val)];
           else if (campo === 'extra') cambios[campo] = A.EXTRAS[Number(val)];
