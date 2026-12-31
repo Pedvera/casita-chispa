@@ -6,6 +6,8 @@
   const esperar = CC.util.esperar;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ITEMS = M.ITEMS, PACKS = M.PACKS, ORDEN = M.ORDEN;
+  // Mascotas que se canjean en la Tienda: no se muestran en el catálogo de Mi Casa hasta tenerlas.
+  const MASCOTAS_NUEVAS = ['panda', 'zorro', 'dinoBebe', 'unicornio', 'koala', 'pinguino'];
 
   const ANCHO = 3200, MAX_PISOS = 6;
   const camMax = () => Math.max(500, ANCHO - Math.min(2400, CC.anchoVisible || 1600));
@@ -305,7 +307,8 @@
       s += `<rect x="952" y="664" width="376" height="52" rx="26" fill="#CFE8D2"/><rect x="952" y="658" width="376" height="52" rx="26" fill="#E9F8E7"/>
         ${A.iconoSVG('sol', 974, 672, 26, '#3E9A4E')}<text x="1108" y="691" text-anchor="middle" font-size="22" font-weight="600" fill="#3E7A4A">Patio al aire libre</text>`;
     }
-    const ids = ORDEN[packActual] || [];
+    // Las mascotas nuevas solo aparecen en el catálogo si ya se canjearon en la Tienda de Estrellas.
+    const ids = (ORDEN[packActual] || []).filter(id => packActual !== 'mascotas' || MASCOTAS_NUEVAS.indexOf(id) < 0 || (CC.Estrellas && CC.Estrellas.desbloqueado('mascota:' + id)));
     const n = ids.length, esp = n > 14 ? 86 : n > 12 ? 94 : 104, r = n > 14 ? 35 : n > 12 ? 39 : 42, tam = n > 14 ? 64 : 76;
     const inicio = 800 - ((n - 1) * esp) / 2;
     ids.forEach((id, i) => {
@@ -442,6 +445,12 @@
       case 'conejo': S.salto(); S.pop(1.5); fx.burbuja(cx + 26, cy - 190 * e, '¡Boing!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 120 * e, 5); break;
       case 'pecera': S.burbujas(); fx.estrellitas(cx, cy - 150 * e, 8, ['#9FE0FF', '#FFFDF8', '#5AB8F0']); break;
       case 'comedero': S.crunch(); fx.corazones(cx, cy - 60 * e, 3); break;
+      case 'panda': S.pop(1.3); fx.corazones(cx, cy - 150 * e, 4); fx.burbuja(cx + 26, cy - 196 * e, '¡Hola!', { fs: 28, dur: 1100 }); break;
+      case 'koala': S.pop(1.3); fx.corazones(cx, cy - 140 * e, 4); break;
+      case 'zorro': S.ladrido(); S.pop(1.2); fx.corazones(cx, cy - 130 * e, 4); break;
+      case 'dinoBebe': S.grunido(); S.pop(1.3); fx.burbuja(cx + 26, cy - 186 * e, '¡Rawr!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 110 * e, 5); break;
+      case 'unicornio': S.magia(); fx.estrellitas(cx, cy - 160 * e, 10, ['#FFE45C', '#FF8FB8', '#B9A2F2', '#7FE0FF']); fx.corazones(cx, cy - 180 * e, 3); break;
+      case 'pinguino': S.salto(); S.pop(1.4); fx.estrellitas(cx, cy - 120 * e, 6, ['#9FE0FF', '#FFFDF8']); break;
       case 'torta': S.yupi(); S.exito(); fx.confeti(cx, cy - 190 * e, 46); fx.burbuja(cx + 30, cy - 250 * e, '¡Feliz cumple!', { fs: 30, dur: 1500 }); break;
       case 'globos': S.boing(); fx.corazones(cx, cy - 200 * e, 5); fx.estrellitas(cx, cy - 170 * e, 5); break;
       case 'pinata': S.yupi(); S.chispa(); fx.confeti(cx, cy - 190 * e, 54); fx.estrellitas(cx, cy - 160 * e, 14, ['#FFC83D', '#FF8FB8', '#2EC4B6', '#8A6BE0', '#FF6B57']); break;

@@ -45,6 +45,23 @@
       dibujo: () => personaSVG({ pelo: 9, colorPelo: 6, ropa: 2, estiloRopa: 'vestido', extra: 'flor', cara: 'feliz' }) },
   ];
 
+  // ---- Mascotas nuevas (arte original en js/muebles.js; en Mi Casa aparecen solo al canjearlas)
+  function mascotaSVG(id, escala, baseY) {
+    const M = CC.Muebles;
+    let arte = '';
+    try { arte = (M && M.ARTE && M.ARTE[id]) ? M.ARTE[id]({}) : ''; } catch (err) { arte = ''; }
+    return `<circle cx="400" cy="284" r="238" fill="#FFF1D2"/><ellipse cx="400" cy="514" rx="196" ry="20" fill="#F0DAB2"/>` +
+      `<g transform="translate(400 ${baseY || 500}) scale(${escala || 2.3})">${arte}</g>`;
+  }
+  CATALOGO.mascotas = [
+    { id: 'mascota:panda', nombre: 'Panda', rareza: 'especial', precio: { p: 2, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('panda', 2.4, 502) },
+    { id: 'mascota:zorro', nombre: 'Zorro', rareza: 'raro', precio: { p: 2, d: 0 }, categoria: 'Mascota', dibujo: () => mascotaSVG('zorro', 2.2, 500) },
+    { id: 'mascota:dinoBebe', nombre: 'Dino bebé', rareza: 'raro', precio: { p: 0, d: 2 }, categoria: 'Mascota', dibujo: () => mascotaSVG('dinoBebe', 2.3, 498) },
+    { id: 'mascota:unicornio', nombre: 'Unicornio', rareza: 'mega', precio: { p: 3, d: 2 }, categoria: 'Mascota', dibujo: () => mascotaSVG('unicornio', 2.15, 508) },
+    { id: 'mascota:koala', nombre: 'Koala', rareza: 'raro', precio: { p: 1, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('koala', 2.4, 502) },
+    { id: 'mascota:pinguino', nombre: 'Pingüino', rareza: 'comun', precio: { p: 0, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('pinguino', 2.5, 500) },
+  ];
+
   const SECCIONES = [
     { id: 'dibujos', nombre: 'Dibujos', col: '#FF6FA5', col2: '#D94E86', msg: '' },
     { id: 'ropas', nombre: 'Ropas', col: '#8A6BE0', col2: '#6648BF', msg: 'Muy pronto: ropas, peinados y accesorios nuevos para canjear' },
@@ -148,7 +165,7 @@
     if (E.canjear(it.id, it.precio || { p: 0, d: 0 })) {
       S.exito(); S.yupi(); Fx.confeti(800, 300, 50); Fx.estrellitas(800, 300, 12);
       const frase = `¡Canjeaste “${it.nombre}”!`;
-      Fx.burbuja(800, 250, frase + (it.tipo === 'kpop' || it.tipo === 'ropas' ? ' Ya podés usarlo en el Vestidor' : it.tipo === 'dibujo' ? ' Ya podés pintarlo' : ''), { fs: 28, dur: 2200 });
+      Fx.burbuja(800, 250, frase + (it.tipo === 'kpop' || it.tipo === 'ropas' ? ' Ya podés usarlo en el Vestidor' : it.tipo === 'dibujo' ? ' Ya podés pintarlo' : it.tipo === 'mascotas' ? ' Ya podés ponerlo en Mi Casa' : ''), { fs: 28, dur: 2200 });
     } else S.nada();
     pintar();
   }
@@ -177,7 +194,7 @@
           const items = itemsDe(sec), it = items[Number(val)]; if (!it) return;
           if (it.abierto()) {
             if (it.tipo === 'dibujo') { S.pop(1.1); CC.ir('colorear', { x: 800, y: 450, color: '#FFF3F8' }); }
-            else { S.tap(); Fx.burbuja(800, 250, it.tipo === 'kpop' ? '¡Ya es tuyo! Usalo en el Vestidor → Grupos' : it.tipo === 'ropas' ? '¡Ya es tuyo! Usalo en el Vestidor' : '¡Ya es tuyo!', { fs: 28, dur: 1600 }); }
+            else { S.tap(); Fx.burbuja(800, 250, it.tipo === 'kpop' ? '¡Ya es tuyo! Usalo en el Vestidor → Grupos' : it.tipo === 'ropas' ? '¡Ya es tuyo! Usalo en el Vestidor' : it.tipo === 'mascotas' ? '¡Ya es tuyo! Ponelo en Mi Casa' : '¡Ya es tuyo!', { fs: 28, dur: 1600 }); }
             return;
           }
           if (E.puede(it.precio)) { confirmar = { item: it }; S.tap(); pintar(); }
