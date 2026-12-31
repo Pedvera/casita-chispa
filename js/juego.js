@@ -518,7 +518,7 @@
         if (totalPag > 1) {
           s += `<g data-op="grupos-pag" data-val="-1" role="button" tabindex="0" aria-label="Looks anteriores" transform="translate(122 794)"><g class="btn-cuerpo"><circle r="26" fill="${pag > 0 ? '#FFFDF8' : '#F1E3CC'}"/>${A.iconoSVG('flecha', -14, -14, 28, pag > 0 ? '#8A6BE0' : '#CBB9A0')}</g></g>
             <g data-op="grupos-pag" data-val="1" role="button" tabindex="0" aria-label="Más looks" transform="translate(1478 794)"><g class="btn-cuerpo"><circle r="26" fill="${pag < totalPag - 1 ? '#FFFDF8' : '#F1E3CC'}"/><g transform="rotate(180)">${A.iconoSVG('flecha', -14, -14, 28, pag < totalPag - 1 ? '#8A6BE0' : '#CBB9A0')}</g></g></g>
-            <text x="800" y="729" text-anchor="middle" font-size="15" font-weight="600" fill="#9A7B55">${pag + 1} / ${totalPag}</text>`;
+            <text x="1418" y="802" text-anchor="middle" font-size="17" font-weight="700" fill="#9A7B55">${pag + 1}/${totalPag}</text>`;
         }
       }
     }
