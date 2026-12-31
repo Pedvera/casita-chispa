@@ -6,6 +6,8 @@ Un mundo de juegos para niños y niñas de 3 a 8 años, inspirado en el estilo d
 
 Todo el arte es original, dibujado con SVG y animado con código. No se usó ningún recurso, sprite ni personaje de Toca Boca.
 
+**El mundo es un diorama isométrico redondo** (estilo de los mapas de Toca Life World, pero dando la vuelta sin fin): fondo de ciudad y colinas con parallax, calle con autos que circulan, 15 edificios grandes con carteles, vecinos y mascotas paseando, pájaros y mariposas, y un **minimapa circular** para viajar a cualquier edificio. Todo funciona **100 % sin conexión**.
+
 - **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Violeta's World.bat` (Windows + Edge/Chrome).
 - **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión. La app Android y su workflow de compilación están en el repo (ver “APK Android” más abajo).
 
@@ -21,6 +23,11 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Cuentos: biblioteca](capturas/19-cuentos-biblioteca.png) | ![Cuentos: lector con voz](capturas/20-cuentos-lector.png) |
 | ![Minijuegos de lectura](capturas/23-minijuegos-silaba.png) | ![Rincón de colorear](capturas/27-colorear-mas-dibujos.png) |
 | ![Barrio: Centro Comercial y Tienda](capturas/43-barrio-centro-tienda.png) | ![Barrio: Comida rápida y fuente](capturas/44-barrio-comida-fuente.png) |
+| ![Inicio: Violeta's World](capturas/45-inicio-violetas-world.png) | ![Fondo estilo Toca: skyline y colinas](capturas/47-barrio-fondo-toca.png) |
+| ![Calle con autos, faroles y flores](capturas/49-barrio-calle-autos.png) | ![Edificios grandes: Escuela, Hospital y Súper](capturas/51-barrio-escuela-hospital-super.png) |
+| ![Banco, Gasolinera y Minimercado](capturas/53-barrio-banco-gasolinera-minimercado.png) | ![Tienda de ropa y Comida rápida](capturas/54-barrio-tienda-comida.png) |
+| ![Minimapa circular y viaje](capturas/55-minimapa-circular-viaje.png) | ![Vecinos y mascotas paseando](capturas/57-barrio-ambiente-vecinos.png) |
+| ![Barrio Violeta terminado](capturas/59-barrio-final-etapa6.png) | ![Barrio con nieve](capturas/60-barrio-nieve-etapa6.png) |
 
 ---
 
@@ -28,7 +35,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### En la PC
 
-- **Doble clic en `Jugar Violeta's World.bat`**: abre el juego en una ventana sin pestañas (modo app de Edge/Chrome). Se cierra con `Alt + F4`.
+- **Doble clic en `Jugar Violeta's World.bat`** (o en el acceso directo **Violeta's World** del escritorio): abre el juego en una ventana sin pestañas (modo app de Edge/Chrome). Se cierra con `Alt + F4`.
 - También podés abrir directamente `index.html` con doble clic.
 - Arriba a la derecha: botón de **pantalla completa** y botón de **sonido** (activa o silencia todo).
 - En el celular o tablet, el juego pide girar el teléfono (se juega en horizontal).
@@ -44,11 +51,15 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 - Al abrir el juego aparece el nombre **Violeta's World**, los cuatro personajes y dos botones grandes: **¡Jugar!** (entra al barrio) y **Cuentos** (abre el modo de lectura: cuentos con voz, minijuegos y el rincón de colorear).
 
-### El Barrio: un mundo para recorrer
+### El Barrio: un mundo redondo estilo Toca Life World
 
-- El barrio es **más ancho que la pantalla y da vueltas** (se repite sin fin): deslizalo arrastrando el fondo, con la **rueda del mouse**, con las **flechas** de arriba o acercando el mouse a los bordes. Abajo hay puntitos que indican en qué parte del barrio estás.
-- El barrio ahora es **el doble de largo (9600 px)** y tiene **15 edificios** para entrar: **Mi Casa**, **Salón Mágico**, **Heladería** y **12 edificios editables** (Escuela, Hospital, Supermercado, Biblioteca, Comisaría, **Banco**, **Gasolinera**, **Minimercado**, **Almacén**, **Centro Comercial**, **Tienda de ropa** y **Comida rápida**); además hay árboles, flores, faroles y una plaza con fuente al final.
-- **Día/noche y clima también en el mundo:** arriba están los botones de **luna/sol** y de **clima** (sol → lluvia → nieve). De noche aparece la luna con estrellas y el barrio se ilumina con tonos nocturnos; con lluvia caen gotas y con nieve caen copos y se pone blanco el suelo. Se guarda junto con el resto del juego.
+- **Redondo y deslizable:** el barrio mide **9600 px** y **da la vuelta sin fin** (después de Comida rápida y la fuente volvés a Mi Casa). Se recorre deslizando el fondo con el dedo o el mouse, con la **rueda**, con las **flechas** de arriba o acercando el mouse a los bordes. Un cartel abajo a la izquierda dice **“Barrio Violeta · Mundo redondo · 15 lugares”**.
+- **Fondo de diorama:** cielo con degradado, **skyline de ciudad** de torres pastel con ventanitas y **colinas verdes** con arbolitos y casitas, en dos capas que se mueven más lento que las casas (**parallax**).
+- **Calle y plaza:** vereda crema, asfalto azulado con **línea blanca central** y **16 pasos peatonales**, **4 autos** de colores que circulan en los dos sentidos (dan la vuelta completa al mundo), **3 estanques con patitos**, 6 canteros con flores, 6 bancos, 14 faroles y flores por todos lados.
+- **15 edificios para entrar:** **Mi Casa**, **Salón Mágico**, **Heladería** y **12 edificios editables** (Escuela, Hospital, Supermercado, Biblioteca, Comisaría, **Banco**, **Gasolinera**, **Minimercado**, **Almacén**, **Centro Comercial**, **Tienda de ropa** y **Comida rápida**). Todos son **grandes** (escala 1.15–1.16) y tienen carteles legibles de frente, toldos, canteros, macetas, vidrieras y detalles en el techo, además de su placa con el nombre.
+- **Minimapa circular (abajo a la derecha):** un anillo con **15 puntos de colores** (uno por edificio), la casita al centro y un marcador oscuro que gira según dónde estás mirando. Tocá un punto y la cámara **viaja** hasta ese edificio por el camino más corto dando la vuelta; el botón de mapa (al lado) lo muestra u oculta (se guarda).
+- **Ambiente vivo:** 6 vecinos y mascotas (niña, niño con gorra, señora, abuelo, perrito y gatito) pasean por la vereda frente a las casas, 4 pájaros aletean en el cielo y 4 mariposas revolotean sobre las flores.
+- **Día/noche y clima también en el mundo:** arriba están los botones de **luna/sol** y de **clima** (sol → lluvia → nieve). De noche la luna y las estrellas reemplazan al fondo lejano y el barrio se ilumina con tonos nocturnos; con lluvia caen gotas y con nieve caen copos y se pone blanco el suelo. Se guarda junto con el resto del juego.
 - **Entrar a un edificio:** al tocar una casita, primero se **acerca con una animación de zoom** y recién ahí se entra.
 - Los cuatro personajes (junto a Mi Casa) abren el **Vestidor** al tocarlos; el gatito también responde.
 
@@ -72,7 +83,7 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 ### Edificios editables del barrio (12)
 
 - Todos se entran desde el barrio con zoom + transición y usan el mismo motor que Mi Casa: **Jugar / Diseñar**, cámara, muebles arrastrables, fondo a elegir, clima, día/noche y **guardado propio** por edificio. En modo Diseñar se suman los paquetes Muebles, Fiesta y el paquete del edificio.
-- Cada uno viene con su interior pre-armado, su fachada isométrica en el barrio y su propio paquete de muebles (61 objetos en total):
+- Cada uno viene con su interior pre-armado, su fachada isométrica grande en el barrio y su propio paquete de muebles (76 objetos en total):
   - **Escuela** (7): pizarrón, cartelera, reloj, pupitre (con asiento), globo terráqueo, pila de libros y mochila.
   - **Hospital** (6): cruz, botiquín, camilla (con asiento), sillas de espera, mesita con remedios y osito de peluche.
   - **Supermercado** (6): góndola, caja registradora, changuito, exhibidor de frutas, heladera de bebidas y canasta.
@@ -139,9 +150,10 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 ## Para adultos: notas técnicas
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
-- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche y clima) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `violeta-world-v4.0`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
-- **Cámara y mundo**: el barrio (`barrio-iso.js` + `barrio.js`) es un mundo isométrico de 9600 px (múltiplo de 1600 para que las ondas cierren en la vuelta) que se repite tres veces para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso y también se usa para los 12 edificios editables (`params.edificio`). El estado de la casa y de cada edificio (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`); los edificios nuevos se agregan solos a los guardados viejos.
+- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche, clima y minimapa visible) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz). El APK de Android no declara ningún permiso.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `violeta-world-v4.7`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **Cámara y mundo**: el barrio (`barrio-iso.js` + `barrio.js`) es un mundo isométrico de **9600 px** (múltiplo de 1600 para que las ondas cierren en la vuelta) que se repite tres veces (`.mundo-copia`) para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso y también se usa para los 12 edificios editables (`params.edificio`). El estado de la casa y de cada edificio (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`); los edificios nuevos y los campos nuevos del mundo (`mapa`) se agregan solos a los guardados viejos.
+- **Fondo, calle y ambiente (Etapa 6)**: `barrio-iso.js` dibuja el skyline (`skyline()`), las colinas (`colinas()`) y todo el mundo (`html()`: vereda, asfalto, pasos peatonales, plaza, edificios y fuente). En `barrio.js`, `aplicarCam()` mueve las 3 copias del mundo y las capas de parallax (`.capa-lejos` a 0.18× y `.capa-medio` a 0.42×, período 1600 px). Los autos, vecinos, mascotas, pájaros y mariposas son grupos SVG que viajan de -110 a 9700 px con animaciones CSS (`ambienteViaja` / `ambienteVuelve` en `css/estilo.css`): como las 3 copias están sincronizadas, el viaje se ve continuo al dar la vuelta. Los edificios usan `k` (escala 1.15–1.16) en `edif()`/`bld()` y carteles "de frente" (`cartel()`/`cartelEn()` con la matriz inversa de cada cara) para que los textos queden siempre derechos. El **minimapa circular** está en `barrio.js` (`MAPA` con la posición de los 15 edificios, `minimapaHTML()`, `viajarA()` y el botón de mapa); el marcador de la cámara y el punto más cercano se actualizan en `aplicarCam()`.
 - **Voz**: los cuentos, los minijuegos y el rincón de colorear usan `speechSynthesis` con la voz en español que tenga el dispositivo (si no hay, el juego sigue funcionando sin voz).
 - **Archivos**:
   - `index.html`, `css/estilo.css`, `css/fredoka.css`
@@ -149,7 +161,7 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
   - `js/escenas/inicio.js`, `cuentos.js`, `minijuegos.js`, `colorear.js`, `barrio-iso.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
   - `sw.js`, `manifest.webmanifest`, `iconos/` (incluye `casita-chispa.ico` para el acceso directo de Windows), `capturas/`, `CHECKLIST.md` (registro del avance por etapas)
   - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
-- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); edificios nuevos: paquete en `muebles.js`, interior en `edificiosPorDefecto()` y fachada `iso...()` en `js/escenas/barrio-iso.js`; cuentos en `js/escenas/cuentos.js`; dibujos para colorear en `js/escenas/colorear.js`; frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
+- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); edificios nuevos: paquete en `muebles.js`, interior en `edificiosPorDefecto()`, fachada `iso...()` con `k` y carteles con `cartel()` en `js/escenas/barrio-iso.js`, y sumar el edificio a `MAPA` en `barrio.js` para que aparezca en el minimapa; cuentos en `js/escenas/cuentos.js`; dibujos para colorear en `js/escenas/colorear.js`; frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
 - **Pantallas estiradas o 4:3**: el escenario adapta su `viewBox` al tamaño real de la ventana (agrega margen visible a los costados en celulares anchos o arriba/abajo en pantallas 4:3), así el fondo, la noche, la lluvia y la nieve cubren toda la pantalla sin franjas negras; la cámara de la casa y del barrio calcula sus límites según el ancho visible para no mostrar zonas vacías. Las franjas extra se pintan con el color de fondo de cada escena (`CC.fondo`).
 - **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
 
