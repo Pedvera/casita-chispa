@@ -473,7 +473,7 @@
           <text x="0" y="8" text-anchor="middle" font-size="23" font-weight="500" fill="${C.tinta}">Deslizá el barrio para recorrerlo</text>
           <g transform="rotate(180 211 1)">${A.iconoSVG('flecha', 198, -12, 26, C.tinta)}</g>
         </g>
-        <g transform="translate(800 830)"><circle class="punto-mapa" cx="-26" cy="0" r="6" fill="#FF6B57"/><circle class="punto-mapa" cx="0" cy="0" r="6" fill="#D9C4A3"/><circle class="punto-mapa" cx="26" cy="0" r="6" fill="#D9C4A3"/></g>
+        <g transform="translate(88 178)"><circle class="punto-mapa" cx="0" cy="0" r="6" fill="#FF6B57"/><circle class="punto-mapa" cx="26" cy="0" r="6" fill="#D9C4A3"/><circle class="punto-mapa" cx="52" cy="0" r="6" fill="#D9C4A3"/></g>
         ${CC.htmlGrano(0.5)}
         ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
         ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}

@@ -384,3 +384,14 @@ body {
   }
   .btn-cuerpo, .edificio .edificio-in { transition: none !important; }
 }
+
+/* Violeta's World — autos que circulan por la calle del barrio (dan la vuelta al mundo de 9600 px) */
+.auto-viaja { animation: autoViaja 52s linear infinite; }
+.auto-izq { animation-name: autoVuelve; }
+.auto-a { animation-duration: 52s; animation-delay: -7s; }
+.auto-b { animation-duration: 68s; animation-delay: -35s; }
+.auto-c { animation-duration: 58s; animation-delay: -15s; }
+.auto-d { animation-duration: 74s; animation-delay: -50s; }
+@keyframes autoViaja { from { transform: translateX(-180px); } to { transform: translateX(9780px); } }
+@keyframes autoVuelve { from { transform: translateX(9780px); } to { transform: translateX(-180px); } }
+@media (prefers-reduced-motion: reduce) { .auto-viaja { animation: none; transform: translateX(1400px); } .auto-izq { transform: translateX(800px); } }
