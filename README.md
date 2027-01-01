@@ -8,6 +8,8 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 **El mundo es un diorama isométrico redondo** (estilo de los mapas de Toca Life World, pero dando la vuelta sin fin): fondo de ciudad y colinas con parallax, calle con autos que circulan, 15 edificios grandes con carteles, vecinos y mascotas paseando, pájaros y mariposas, y un **minimapa circular** para viajar a cualquier edificio. Todo funciona **100 % sin conexión**.
 
+**Etapa 7 — Estrellas y Tienda:** el juego ahora tiene **estrellas plateadas y doradas** que se ganan leyendo cuentos, completando minijuegos y pintando dibujos, y una **Tienda de Estrellas** con 5 rarezas (común, raro, especial, súper y mega cool) para canjear por **106 dibujos para colorear**, **ropas, accesorios y peinados nuevos**, **10 mascotas** y **62 personajes de K-Pop** de 12 grupos (KATSEYE, BLACKPINK, NewJeans, LE SSERAFIM, ITZY, IVE, aespa, TWICE, BABYMONSTER, BTS, Stray Kids y TXT) para usar en el Vestidor → Grupos.
+
 - **En la PC:** funciona **100 % sin conexión** con solo abrir `index.html` o `Jugar Violeta's World.bat` (Windows + Edge/Chrome).
 - **En el celular:** se puede jugar desde el link de GitHub Pages, instalar como app (PWA) y jugar sin conexión. La app Android y su workflow de compilación están en el repo (ver “APK Android” más abajo).
 
@@ -28,6 +30,10 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 | ![Banco, Gasolinera y Minimercado](capturas/53-barrio-banco-gasolinera-minimercado.png) | ![Tienda de ropa y Comida rápida](capturas/54-barrio-tienda-comida.png) |
 | ![Minimapa circular y viaje](capturas/55-minimapa-circular-viaje.png) | ![Vecinos y mascotas paseando](capturas/57-barrio-ambiente-vecinos.png) |
 | ![Barrio Violeta terminado](capturas/59-barrio-final-etapa6.png) | ![Barrio con nieve](capturas/60-barrio-nieve-etapa6.png) |
+| ![Tienda de Estrellas](capturas/62-tienda-estrellas.png) | ![Ropas y mascotas nuevas](capturas/87-ropas-mascotas-lote2.png) |
+| ![Tienda K-Pop: BTS y Stray Kids](capturas/85-tienda-kpop-bts.png) | ![Vestidor: Grupos de K-Pop](capturas/86-vestidor-grupos-bts.png) |
+| ![Rincón de colorear: galería de Música](capturas/74-colorear-musica-galeria.png) | ![Mi Casa: 18 mascotas en dos filas](capturas/88-casa-mascotas-18.png) |
+| ![Tienda: grupo KATSEYE](capturas/81-tienda-kpop-katseye.png) | ![Vestidor: ropa nueva](capturas/78-vestidor-ropa-nueva.png) |
 
 ---
 
@@ -65,11 +71,13 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### Vestidor (y Salón Mágico)
 
-- **Pelo** (8 peinados), **Color** (8 colores), **Caras** (6 expresiones).
-- **Extras** (12): corona, lazo, flor, gafas, gafas de corazón, orejas de gato, estrellas, unicornio, **gorro navideño, gorro de bruja y antifaz**.
-- **Ropa**: 6 estilos (**camiseta, vestido, overol, pijama, superhéroe y brujita**) y 8 colores.
+- **Pelo** (10 peinados: 8 originales + **coleta alta** y **ondas**), **Color de pelo** (8 colores), **Caras** (6 expresiones).
+- **Extras** (15): los 12 originales (corona, lazo, flor, gafas, gafas de sol, orejas de gato, estrellas, unicornio, gorro navideño, gorro de bruja y antifaz) + **auriculares**, **vincha** y **corona de flores**.
+- **Ropa**: 10 estilos (**camiseta, vestido, overol, pijama, superhéroe, brujita** + **conjunto deportivo, chaqueta de brillos, vestido de princesa y traje de astronauta**) y 12 colores (los 8 originales + **fucsia neón, dorado, plateado y negro**).
+- **Grupos** (pestaña nueva): muestra los personajes de K-Pop que ya canjeaste en la Tienda, de 6 en 6 (con flechas si hay más); al tocar uno se copia su look completo (piel, pelo, color, ropa, estilo, extra y cara) al personaje actual y queda marcado “¡Puesto!”. Si todavía no canjeaste ninguno, te invita a la Tienda de Estrellas.
 - **Piel**: 6 tonos.
-- El dado violeta hace un cambio al azar. Todo se guarda solo y se mantiene en todas las escenas.
+- El dado violeta hace un cambio al azar. Todo se guarda solo y se mantiene en todas las escenas (Vestidor y Salón Mágico comparten el mismo editor).
+- **Bloqueo:** las piezas nuevas (estilos, extras, colores y peinados) **no aparecen en el Vestidor hasta que las canjeás** en la Tienda → Ropas; las originales están siempre. Las mascotas nuevas tampoco aparecen en el catálogo de Mi Casa hasta canjearlas.
 
 ### Salón Mágico
 
@@ -115,20 +123,37 @@ Todo el arte es original, dibujado con SVG y animado con código. No se usó nin
 
 ### Rincón de colorear (con voz y sonidos)
 
-- Se entra desde **Cuentos → Colorear**. Hay **8 dibujos** en 2 páginas: El gatito (gratis), Mi casa (1 estrella), Helado gigante (2), Torta de cumpleaños (3), La mariposa (2), Cohete espacial (2), Pez en el mar (2) y El castillo (2).
+- Se entra desde **Cuentos → Colorear** (o desde **Tienda → Dibujos**). Hay **106 dibujos** en 14 páginas de 8, con chips de categoría: **Todos, Animales, Comida, Naturaleza, Fantasía, Vehículos, Lugares, Fiesta, Música y Deportes**.
+- Los **8 dibujos originales son gratis para siempre** (El gatito, Mi casa, Helado gigante, Torta de cumpleaños, La mariposa, Cohete espacial, Pez en el mar y El castillo). Los otros **98 se canjean con estrellas** (solo plateadas, solo doradas o mezcla, según su rareza): al tocar uno bloqueado se abre un cartel con su rareza, su precio y el saldo; si alcanza se canjea y si no avisa “Faltan X plateadas / doradas”.
 - Se pinta tocando las zonas con el color elegido (12 colores). Cada color tiene su **nombre en voz alta** y su **nota musical**; al abrir un dibujo la voz dice su nombre, y al completarlo dice el premio. El botón **Voz sí / Voz no** prende o apaga la voz (se guarda).
-- Al completar un dibujo se gana **+1 estrella**; las estrellas se ganan leyendo cuentos, completando minijuegos y pintando. El avance de cada dibujo se guarda solo (tarjeta “Seguir pintando” / “¡Completo!” con la miniatura pintada) y **Borrar todo** lo reinicia.
+- Al completar un dibujo se gana **+1 estrella plateada** (y **+1 dorada extra cada 5 dibujos completados**). El avance de cada dibujo se guarda solo (tarjeta “Seguir pintando” / “¡Completo!” con la miniatura pintada) y **Borrar todo** lo reinicia.
+
+### Estrellas plateadas y doradas, y Tienda de Estrellas (Etapa 7)
+
+- **Dos estrellas:** **plateadas** y **doradas**. Se ganan solas con el progreso (en los guardados viejos se acreditan retroactivamente):
+  - cada **cuento leído**: 1 plateada + 1 dorada;
+  - cada **medalla de minijuego**: 2 plateadas + 1 dorada;
+  - cada **dibujo completado**: 1 plateada, y 1 dorada extra cada 5 dibujos completados.
+- La **píldora** con las dos estrellas y el saldo aparece en la biblioteca de Cuentos, en el Rincón de colorear y en la Tienda.
+- **Tienda de Estrellas** (desde Cuentos → **Tienda**): 4 secciones — **Dibujos**, **Ropas**, **Mascotas** y **K-Pop** — con 8 tarjetas por página y flechas para recorrer.
+  - **Rarezas y precios:** común (1 estrella), raro (2), especial (3), súper (4) y **mega cool** (5). Cada artículo pide solo estrellas plateadas, solo doradas o una mezcla de las dos (por ejemplo 2 plateadas + 1 dorada); hay variedad de los tres tipos, también entre los mega cool (algunos piden solo 5 doradas).
+  - Al tocar un artículo se abre un **cartel de confirmación** con su rareza, su precio y tu saldo; “Sí, canjear” descuenta las estrellas y lo desbloquea (queda guardado). Si no alcanza, la tarjeta dice “Faltan estrellas” y aparece el aviso “Faltan X plateadas / doradas”. Si ya es tuyo, dice “Ya es tuyo” (o “Pintar” en los dibujos).
+- **Qué se puede canjear (183 artículos):**
+  - **98 dibujos** para colorear (más los 8 gratis = 106): animales, comida, naturaleza, fantasía, vehículos, lugares, fiesta, música y deportes.
+  - **13 ropas, accesorios y peinados:** conjunto deportivo, chaqueta de brillos, vestido de princesa, traje de astronauta, auriculares, vincha, corona de flores, colores fucsia neón, dorado, plateado y negro, y peinados coleta alta y ondas.
+  - **10 mascotas:** panda, zorro, dino bebé, unicornio, koala, pingüino, erizo, búho, tortuga y dragón bebé (algunas solo con doradas; el dragón bebé es mega cool de 5 doradas). Se agregan al catálogo **Mascotas** de Mi Casa cuando las canjeás.
+  - **62 personajes de K-Pop** de 12 grupos: KATSEYE (6), BLACKPINK (4), NewJeans (5), LE SSERAFIM (5), ITZY (5), IVE (6), aespa (4), TWICE (5), BABYMONSTER (5), BTS (7), Stray Kids (5) y TXT (5). Son **caricaturas originales** hechas con las piezas del Vestidor (sin fotos ni logos oficiales; los nombres de grupos e integrantes son solo texto) y se aplican desde **Vestidor → Grupos**.
 
 ### Mi Casa: casa ancha con patio, ascensor, clima y constructor
 
 La casa es **más ancha que la pantalla**: se recorre arrastrando el fondo, con la rueda del mouse, con las flechas de arriba, con el mouse en los bordes o (en pantallas táctiles) deslizando. Hay una **puerta al patio** y un **ascensor** al final de la casa (también se puede usar el botón + para crear pisos).
 
 - Botón **Diseñar** (arriba al centro) entra al constructor; **Jugar** vuelve al modo de juego. Todo se guarda automáticamente.
-- **Catálogo** con 6 paquetes y **55 objetos**:
+- **Catálogo** con paquetes de muebles (Muebles, Navidad, Halloween, Mascotas, Fiesta, Patio y los de cada edificio; 141 objetos en total):
   - **Muebles (17):** sillón, cama, mesa de galletas, mesa ratona, silla, sillón chico, tele con mueble, **ascensor**, **puerta al patio**, heladera, cocina, lámpara, planta con flores, radio, estante, alfombra y ventana.
   - **Navidad (8):** árbol, chimenea, Papá Noel, muñeco de nieve, regalos, trineo, corona navideña y guirnalda de luces.
   - **Halloween (8):** calabaza, fantasma, lápida, escoba mágica, gato negro, telaraña, caldero y monstruo.
-  - **Mascotas (8):** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero.
+  - **Mascotas (18):** casita de perro, perrito, gatito, conejito, pecera, rascador, cama de mascota y comedero + **10 mascotas para canjear en la Tienda** (panda, zorro, dino bebé, unicornio, koala, pingüino, erizo, búho, tortuga y dragón bebé) que aparecen en el catálogo solo cuando las tenés. Con más de 16 mascotas el catálogo se acomoda en dos filas.
   - **Fiesta (7):** torta, globos, piñata, banderines, parlante, hamburguesa y refresco.
   - **Patio (7):** hamaca, pileta con patito, parrilla, mesa con sombrilla, reposera, columpio y farol de jardín.
 - Tocá un objeto del catálogo y aparece; en modo Diseñar, tocá un mueble para **moverlo** y usar la barra de arriba: **duplicar, dar vuelta, agrandar, achicar y borrar**.
@@ -136,7 +161,7 @@ La casa es **más ancha que la pantalla**: se recorre arrastrando el fondo, con 
 - **Varios pisos y ascensor:** con **+** agregás hasta **6 pisos** interiores y con los botones numerados cambiás de piso. El **ascensor** (tocándolo en modo Jugar) abre sus puertas y te lleva al piso siguiente. El tacho rojo quita un piso interior vacío. Cada piso tiene su fondo (Crema, Menta, Rosa, Lila o Cielo), sus muebles y sus personajes.
 - **Clima y día/noche:** el botón de **luna/sol** cambia de día a noche y el botón de **clima** alterna entre **sol, lluvia y nieve**. En el patio se ve llover o nevar de verdad; en el interior el clima se asoma por la ventana.
 - **Caminar:** cuando arrastrás a un personaje, mueve las piernas y los brazos como si caminara.
-- **En modo Jugar**: los personajes se sientan en sillones, sillas, camas, hamacas y reposeras; tocá a alguien sentado para que se baje. Tocá los muebles: la tele cambia de canal, la **radio o el parlante** prenden música y van rotando entre **4 ritmos** (fiesta, rock, circo y musiquita) hasta apagarse; la lámpara, el farol y la chimenea se prenden; la planta florece; el árbol y las guirnaldas se iluminan; la calabaza brilla; el fantasma asusta; Papá Noel saluda; la mesa da galletas; la torta y la piñata tiran confeti; la pileta salpica; el columpio se hamaca; las mascotas hacen su sonido… y más.
+- **En modo Jugar**: los personajes se sientan en sillones, sillas, camas, hamacas y reposeras; tocá a alguien sentado para que se baje. Tocá los muebles: la tele cambia de canal, la **radio o el parlante** prenden música y van rotando entre **4 ritmos** (fiesta, rock, circo y musiquita) hasta apagarse; la lámpara, el farol y la chimenea se prenden; la planta florece; el árbol y las guirnaldas se iluminan; la calabaza brilla; el fantasma asusta; Papá Noel saluda; la mesa da galletas; la torta y la piñata tiran confeti; la pileta salpica; el columpio se hamaca; las mascotas hacen su sonido (las nuevas saludan, ululan, caminan lentito o echan chispitas)… y más.
 
 ### Para reiniciar los personajes
 
@@ -150,18 +175,19 @@ Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro 
 ## Para adultos: notas técnicas
 
 - **Sin conexión**: no hay `fetch` a servicios externos, ni fuentes remotas, ni imágenes externas. La fuente *Fredoka* (SIL OFL) está incrustada en `css/fredoka.css`; los sonidos y la música se sintetizan con WebAudio; el arte es SVG generado por código.
-- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche, clima y minimapa visible) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz). El APK de Android no declara ningún permiso.
-- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `violeta-world-v4.7`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
+- **Privacidad**: sin analíticas, cuentas, anuncios ni red. Se guarda en `localStorage` (clave `casita-chispa-v1`) el aspecto de los personajes, el estado de silencio, la casa armada (pisos, muebles y personajes), los 12 edificios editables, el mundo (día/noche, clima y minimapa visible) y el modo lector (nombre, cuentos leídos, medallas, dibujos pintados, MAYÚSCULA/minúscula y voz) y, de la Etapa 7, las estrellas gastadas (`gastos`) y los artículos canjeados (`desbloqueos`). El APK de Android no declara ningún permiso.
+- **PWA**: `manifest.webmanifest` + `sw.js` (service worker con caché `violeta-world-v5.12`) permiten instalar el juego y jugarlo sin conexión desde el celular. Si agregás archivos nuevos, sumalos a `ARCHIVOS` en `sw.js` y cambiá el nombre de `CACHE`.
 - **Cámara y mundo**: el barrio (`barrio-iso.js` + `barrio.js`) es un mundo isométrico de **9600 px** (múltiplo de 1600 para que las ondas cierren en la vuelta) que se repite tres veces (`.mundo-copia`) para dar la vuelta sin cortes; la casa (`casa.js`) usa una cámara de 3200 px por piso y también se usa para los 12 edificios editables (`params.edificio`). El estado de la casa y de cada edificio (pisos, patio, muebles, personajes, clima y día/noche) se normaliza en `js/muebles.js` (`normalizarCasa`); los edificios nuevos y los campos nuevos del mundo (`mapa`) se agregan solos a los guardados viejos.
 - **Fondo, calle y ambiente (Etapa 6)**: `barrio-iso.js` dibuja el skyline (`skyline()`), las colinas (`colinas()`) y todo el mundo (`html()`: vereda, asfalto, pasos peatonales, plaza, edificios y fuente). En `barrio.js`, `aplicarCam()` mueve las 3 copias del mundo y las capas de parallax (`.capa-lejos` a 0.18× y `.capa-medio` a 0.42×, período 1600 px). Los autos, vecinos, mascotas, pájaros y mariposas son grupos SVG que viajan de -110 a 9700 px con animaciones CSS (`ambienteViaja` / `ambienteVuelve` en `css/estilo.css`): como las 3 copias están sincronizadas, el viaje se ve continuo al dar la vuelta. Los edificios usan `k` (escala 1.15–1.16) en `edif()`/`bld()` y carteles "de frente" (`cartel()`/`cartelEn()` con la matriz inversa de cada cara) para que los textos queden siempre derechos. El **minimapa circular** está en `barrio.js` (`MAPA` con la posición de los 15 edificios, `minimapaHTML()`, `viajarA()` y el botón de mapa); el marcador de la cámara y el punto más cercano se actualizan en `aplicarCam()`.
+- **Estrellas, Tienda y K-Pop (Etapa 7)**: `js/estrellas.js` (`CC.Estrellas`) calcula las estrellas ganadas desde el progreso del lector (`ganadas()`: cuentos leídos, medallas y dibujos completados; así los guardados viejos las reciben retroactivas), el saldo (`saldo()`), los canjes (`gastar`, `canjear`), las rarezas (`RAREZAS`: común 1, raro 2, especial 3, súper 4, mega cool 5) y dibuja estrellas, precios, píldoras y etiquetas de rareza; `CC.Estrellas.ropaDesbloqueada(id)` dice si una pieza del Vestidor está disponible (las originales siempre; las nuevas solo si están en `lector.desbloqueos`). `js/kpop.js` (`CC.Kpop`) define los 12 grupos y sus 62 looks como `cfg` del Vestidor (piel, pelo, colorPelo, ropa, estiloRopa, extra, cara). `js/escenas/tienda.js` arma las 4 secciones: los dibujos salen de `CC.Colorear.paginas` sin los gratis, las ropas y mascotas de `CC.Tienda.catalogo` y K-Pop de `CC.Kpop`, todas con el mismo cartel de canje. En `js/escenas/colorear.js` cada dibujo es `{ id, titulo, cat, rareza, precio, regiones, lineas }` (6–24 regiones, la primera el fondo); la galería paginada de 8 en 8 muestra chips por categoría en dos filas. En `js/arte.js` están los estilos, extras, colores y peinados nuevos (los originales quedan al principio de cada lista para no romper guardados viejos). En `js/muebles.js` están las 10 mascotas nuevas; `casa.js` filtra `ORDEN.mascotas` con `MASCOTAS_NUEVAS` para mostrarlas solo si están canjeadas y acomoda el catálogo en dos filas cuando hay más de 16 objetos. En `juego.js` el editor (`CC.Editor`) tiene 7 pestañas (con **Grupos**), filtra pelo, color, extras y ropa con `ropaDesbloqueada` y en Grupos aplica el `cfg` del look elegido.
 - **Voz**: los cuentos, los minijuegos y el rincón de colorear usan `speechSynthesis` con la voz en español que tenga el dispositivo (si no hay, el juego sigue funcionando sin voz).
 - **Archivos**:
   - `index.html`, `css/estilo.css`, `css/fredoka.css`
-  - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 131 objetos en 18 paquetes y estado de la casa y edificios), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos)
-  - `js/escenas/inicio.js`, `cuentos.js`, `minijuegos.js`, `colorear.js`, `barrio-iso.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
+  - `js/arte.js` (personajes, ropa, accesorios, iconos), `js/muebles.js` (catálogo de 141 objetos en 18 paquetes y estado de la casa y edificios), `js/sonido.js` (efectos y melodías), `js/juego.js` (estado, guardado, editor, transiciones, efectos), `js/estrellas.js` (estrellas plateadas y doradas, rarezas, precios y canjes), `js/kpop.js` (12 grupos de K-Pop con 62 looks originales)
+  - `js/escenas/inicio.js`, `cuentos.js`, `minijuegos.js`, `colorear.js`, `tienda.js`, `barrio-iso.js`, `barrio.js`, `salon.js`, `heladeria.js`, `casa.js`
   - `sw.js`, `manifest.webmanifest`, `iconos/` (incluye `casita-chispa.ico` para el acceso directo de Windows), `capturas/`, `CHECKLIST.md` (registro del avance por etapas)
   - `android/` (app WebView offline) y `.github/workflows/apk.yml` (compila el APK en GitHub Actions y lo publica en Releases)
-- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); edificios nuevos: paquete en `muebles.js`, interior en `edificiosPorDefecto()`, fachada `iso...()` con `k` y carteles con `cartel()` en `js/escenas/barrio-iso.js`, y sumar el edificio a `MAPA` en `barrio.js` para que aparezca en el minimapa; cuentos en `js/escenas/cuentos.js`; dibujos para colorear en `js/escenas/colorear.js`; frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
+- **Cómo modificar**: colores/peinados/ropa en `js/arte.js`; muebles nuevos en `js/muebles.js` (agregar arte en `ARTE`, definición en `LISTA` y el id en el paquete); edificios nuevos: paquete en `muebles.js`, interior en `edificiosPorDefecto()`, fachada `iso...()` con `k` y carteles con `cartel()` en `js/escenas/barrio-iso.js`, y sumar el edificio a `MAPA` en `barrio.js` para que aparezca en el minimapa; cuentos en `js/escenas/cuentos.js`; dibujos para colorear en `js/escenas/colorear.js` (agregar al final de `NUEVOS`); ropa nueva en `js/arte.js` + su ítem en `CC.Tienda.catalogo.ropas` (`js/escenas/tienda.js`) y su icono en `ICONO_ROPA` (`js/juego.js`); mascotas nuevas en `js/muebles.js` (`ARTE`, `LISTA` y `MASCOTAS_NUEVAS` en `casa.js`) + su ítem en `CC.Tienda.catalogo.mascotas`; grupos de K-Pop en `js/kpop.js`; rarezas y precios en `js/estrellas.js` (`RAREZAS`); frases en `Fx.burbuja`; sabores en `js/escenas/heladeria.js`; música en `js/sonido.js` (`TEMAS`).
 - **Pantallas estiradas o 4:3**: el escenario adapta su `viewBox` al tamaño real de la ventana (agrega margen visible a los costados en celulares anchos o arriba/abajo en pantallas 4:3), así el fondo, la noche, la lluvia y la nieve cubren toda la pantalla sin franjas negras; la cámara de la casa y del barrio calcula sus límites según el ancho visible para no mostrar zonas vacías. Las franjas extra se pintan con el color de fondo de cada escena (`CC.fondo`).
 - **Compatibilidad**: probado en Edge 159 de escritorio (1600×900, 1920×1080, 1024×768, 844×390) y en resolución de celular horizontal. Debería funcionar en Chrome/Edge/Firefox/Safari recientes.
 
