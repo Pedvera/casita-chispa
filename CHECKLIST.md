@@ -17,7 +17,7 @@ Pedido (31/12 noche – 1/1): personajes estilo Toca Boca bien definidos y mejor
 - [x] Docs (README, LEEME, GUIA_DE_ARTE) y capturas nuevas de la Etapa 8.
 
 ### Notas para el agente (Etapa 8)
-- Repo local `E:/proyectos/casita-chispa`, push a `main` → Pages (~1 min). Subir `CACHE` en `sw.js` en cada publicación: ahora es `violeta-world-v5.19`.
+- Repo local `E:/proyectos/casita-chispa`, push a `main` → Pages (~1 min). Subir `CACHE` en `sw.js` en cada publicación: ahora es `violeta-world-v5.20`.
 - **Poses** (`js/arte.js` → `figuraSVG`): `sentado` (cadera en y=0, piernas colgando), `acostado` (cabeza a la derecha, espalda en y=0, ojos cerrados), `apoyado` (brazos hacia adelante apoyados), `peluqueria` (capa del Salón Mágico). El pelo de atrás se dibuja antes de la ropa.
 - **Usos de muebles**: en `LISTA` (`js/muebles.js`) cada mueble usable lleva `uso: { tipo: 'sentar'|'acostar'|'hamaca'|'apoyar', n, sep, dx, dy, esc, capa, flip, balanceo }`; se dibujan según `usoDe`/`posDeUso` en `casa.js`.
 - **Interiores por defecto**: `fila(prefijo, [[t, x, y, esc?, flip?], …])` + `enMueble(idx, x, y, items, t, xMueble, slot)` en `js/muebles.js`; el fondo de cada edificio está en `FONDO_TEMA` (`casa.js`) y en `fondo` de cada `*Defecto()`.
