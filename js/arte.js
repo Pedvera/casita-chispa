@@ -85,10 +85,10 @@
   // Los 8 primeros peinados, estilos, extras y colores de pelo son originales; los agregados al final se canjean.
   const ESTILOS_PELO = ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas', 'coletaAlta', 'ondas'];
   const NOMBRES_PELO = ['Bob', 'Coletas', 'Moño', 'Rizos', 'Corto', 'Largo', 'Chongos', 'Trenzas', 'Coleta alta', 'Ondas'];
-  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita', 'deportivo', 'chaqueta'];
-  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol', 'Pijama', 'Superhéroe', 'Brujita', 'Deportivo', 'Chaqueta'];
-  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz', 'auriculares', 'vincha'];
-  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio', 'Gorro navideño', 'Gorro de bruja', 'Antifaz', 'Auriculares', 'Vincha'];
+  const ESTILOS_ROPA = ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita', 'deportivo', 'chaqueta', 'princesa', 'astronauta'];
+  const NOMBRES_ROPA = ['Camiseta', 'Vestido', 'Overol', 'Pijama', 'Superhéroe', 'Brujita', 'Deportivo', 'Chaqueta', 'Princesa', 'Astronauta'];
+  const EXTRAS = ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz', 'auriculares', 'vincha', 'coronaFlores'];
+  const NOMBRES_EXTRAS = ['Ninguno', 'Corona', 'Lazo', 'Flor', 'Gafas', 'Gafas de sol', 'Orejas de gato', 'Estrellas', 'Unicornio', 'Gorro navideño', 'Gorro de bruja', 'Antifaz', 'Auriculares', 'Vincha', 'Corona de flores'];
   const CARAS = ['feliz', 'risa', 'guino', 'sorpresa', 'lengua', 'enamorado'];
   const NOMBRES_CARAS = ['Feliz', 'Risa', 'Guiño', 'Sorpresa', 'Lengua', 'Enamorada'];
 
@@ -327,6 +327,16 @@
         ${estrella(120, 56, 8, '#FFE08A')}
         <circle cx="74" cy="86" r="5" fill="#FFF7E8"/><circle cx="166" cy="86" r="5" fill="#FFF7E8"/>
       </g>`,
+    coronaFlores: () => {
+      const fl = (x, y, r, col, cen) => [0, 72, 144, 216, 288].map(a => `<ellipse cx="${x}" cy="${(y - r * 0.72).toFixed(1)}" rx="${(r * 0.5).toFixed(1)}" ry="${(r * 0.72).toFixed(1)}" fill="${col}" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${(r * 0.36).toFixed(1)}" fill="${cen}"/>`;
+      return `<g>
+        <path d="M42 104 Q120 22 198 104" stroke="#74C365" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M60 86 Q74 70 92 64 M148 64 Q166 70 180 86" stroke="#57A44A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="72" cy="84" rx="10" ry="6" fill="#9FDB92" transform="rotate(-40 72 84)"/>
+        <ellipse cx="170" cy="84" rx="10" ry="6" fill="#9FDB92" transform="rotate(40 170 84)"/>
+        ${fl(46, 94, 15, '#FF8FB8', '#FFC83D')}${fl(82, 62, 16, '#FFF7E8', '#FFC83D')}${fl(120, 46, 19, '#FF9F43', '#FFE08A')}${fl(158, 62, 16, '#FF8FB8', '#FFC83D')}${fl(194, 94, 15, '#FFF1B8', '#FFC83D')}
+      </g>`;
+    },
   };
   function A_estrella_inline(cx, cy, R, fill) {
     let d = '';
@@ -469,7 +479,7 @@
         ${manga(170, 212, 184, 250)}${brazo(184, 250, 150, 308, 146, 312)}`;
     }
     // parado
-    if (estiloRopa === 'vestido') {
+    if (estiloRopa === 'vestido' || estiloRopa === 'princesa') {
       return `
         <g class="brazo brazo-izq"><circle cx="64" cy="218" r="23" fill="${ropa.base}"/>${brazo(58, 236, 46, 288, 44, 296)}</g>
         <g class="brazo brazo-der"><circle cx="176" cy="218" r="23" fill="${ropa.base}"/>${brazo(182, 236, 194, 288, 196, 296)}</g>`;
@@ -545,6 +555,32 @@
         <path d="M112 244 V314 M128 244 V314" stroke="${ropa.luz}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
         <circle cx="116" cy="262" r="4.5" fill="#FFF7E8"/><circle cx="124" cy="262" r="4.5" fill="#FFF7E8"/>
         ${estrella(86, 248, 11, '#FFF1B8')}${estrella(154, 272, 13, '#FFF1B8')}${estrella(88, 292, 8, '#FFF7E8')}${estrella(150, 226, 8, '#FFF7E8')}`;
+    } else if (estiloRopa === 'princesa') {
+      cuerpo = `
+        <path d="M66 206 C66 192 80 186 98 186 L142 186 C160 186 174 192 174 206 L166 250 L74 250 Z" fill="${ropa.base}"/>
+        <path d="M100 190 Q120 214 140 190" stroke="${ropa.sombra}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M104 192 L112 236 M136 192 L128 236" stroke="${ropa.luz}" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <path d="M74 248 H166 C182 282 206 320 220 356 C194 376 152 384 120 380 C88 384 46 376 20 356 C34 320 58 282 74 248 Z" fill="${ropa.base}"/>
+        <path d="M74 248 H166 C178 274 190 300 200 328 C160 346 80 346 40 328 C50 300 62 274 74 248 Z" fill="${ropa.luz}"/>
+        <path d="M40 328 C80 346 160 346 200 328 C205 338 210 347 215 356 C176 372 64 372 25 356 Z" fill="${ropa.luz}" opacity=".9"/>
+        <path d="M22 356 C64 372 176 372 218 356 L224 368 C194 386 146 394 120 390 C94 394 46 386 16 368 Z" fill="${ropa.sombra}" opacity=".65"/>
+        <path d="M74 250 H166" stroke="#FFC83D" stroke-width="9" stroke-linecap="round"/>
+        ${corazon(120, 226, 11, '#FFE08A')}
+        ${estrella(70, 336, 10, '#FFF7E8', 'opacity=".9"')}${estrella(120, 356, 12, '#FFF7E8', 'opacity=".9"')}${estrella(170, 336, 10, '#FFF7E8', 'opacity=".9"')}${estrella(96, 306, 7, '#FFF7E8', 'opacity=".8"')}${estrella(146, 306, 7, '#FFF7E8', 'opacity=".8"')}`;
+    } else if (estiloRopa === 'astronauta') {
+      cuerpo = `
+        <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L180 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="#FFFDF8"/>
+        <path d="M60 286 C90 296 150 296 180 286 L181 300 C181 310 173 316 162 316 L78 316 C67 316 59 310 60 300 Z" fill="#E0E6F0"/>
+        <path d="M100 190 Q120 212 140 190" stroke="${ropa.base}" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <rect x="86" y="222" width="68" height="46" rx="13" fill="${ropa.base}"/>
+        <rect x="94" y="230" width="24" height="13" rx="6" fill="${ropa.luz}"/>
+        <rect x="94" y="248" width="34" height="9" rx="4" fill="${ropa.sombra}" opacity=".7"/>
+        <circle cx="138" cy="236" r="6" fill="#FF6B57"/><circle cx="138" cy="253" r="6" fill="#FFC83D"/>
+        <rect x="60" y="286" width="120" height="20" rx="8" fill="${ropa.sombra}"/>
+        <rect x="106" y="281" width="28" height="30" rx="8" fill="#FFC83D"/>
+        <rect x="113" y="288" width="14" height="16" rx="4" fill="${ropa.luz}"/>
+        ${estrella(164, 222, 11, '#FFC83D', 'stroke="#FFF7E8" stroke-width="3" stroke-linejoin="round"')}
+        <path d="M78 250 L68 250 M78 262 L68 262" stroke="${ropa.sombra}" stroke-width="4" stroke-linecap="round"/>`;
     } else {
       cuerpo = `
         <path d="M64 208 C64 194 78 188 96 188 L144 188 C162 188 176 194 176 208 L182 300 C183 310 175 316 164 316 L76 316 C65 316 57 310 58 300 Z" fill="${ropa.base}"/>
@@ -574,6 +610,13 @@
     if (estiloRopa === 'chaqueta') {
       return `<path d="M${x1} 300 L${x2} 372" stroke="${ropa.sombra}" stroke-width="36" stroke-linecap="round"/><path d="M${x2} 370 L${x2} 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>${shoe}`;
     }
+    if (estiloRopa === 'princesa') {
+      return `<path d="M${x1} 310 L${x2} 384" stroke="${piel.base}" stroke-width="30" stroke-linecap="round" fill="none"/>${shoe}`;
+    }
+    if (estiloRopa === 'astronauta') {
+      const bx1 = izq ? 90 : 138, bx2 = izq ? 86 : 142;
+      return `<path d="M${x1} 300 L${x2} 372" stroke="#FFFDF8" stroke-width="36" stroke-linecap="round"/><path d="M${x2} 354 L${x2} 372" stroke="${ropa.base}" stroke-width="37" stroke-linecap="round"/><circle cx="${bx2}" cy="366" r="5" fill="#FFC83D"/><path d="M${x2} 376 L${x2} 386" stroke="#E0E6F0" stroke-width="28" stroke-linecap="round"/>${shoe}`;
+    }
     return `<path d="M${x1} 310 L${x2} 384" stroke="${piel.base}" stroke-width="30" stroke-linecap="round" fill="none"/>${shoe}`;
   }
 
@@ -598,6 +641,12 @@
       s += `<path d="M98 300 L96 372" stroke="${col}" stroke-width="36" stroke-linecap="round"/><path d="M142 300 L144 372" stroke="${col}" stroke-width="36" stroke-linecap="round"/>`;
       if (estiloRopa === 'deportivo') s += `<path d="M86 308 L84 364 M156 308 L158 364" stroke="${ropa.luz}" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
       s += `<path d="M96 370 L96 386 M144 370 L144 386" stroke="${piel.base}" stroke-width="28" stroke-linecap="round"/>`;
+    } else if (estiloRopa === 'princesa') {
+      s += pierna(98, 96) + pierna(142, 144);
+    } else if (estiloRopa === 'astronauta') {
+      s += `<path d="M98 300 L96 372" stroke="#FFFDF8" stroke-width="36" stroke-linecap="round"/><path d="M142 300 L144 372" stroke="#FFFDF8" stroke-width="36" stroke-linecap="round"/>`;
+      s += `<path d="M96 356 L96 372 M144 356 L144 372" stroke="${ropa.base}" stroke-width="37" stroke-linecap="round"/>`;
+      s += `<circle cx="96" cy="366" r="5" fill="#FFC83D"/><circle cx="144" cy="366" r="5" fill="#FFC83D"/>`;
     } else {
       s += pierna(98, 96) + pierna(142, 144);
       s += `<path d="M74 300 L162 300 C168 300 170 304 170 310 L168 326 C168 334 160 338 152 338 L126 338 C122 338 120 334 120 330 L118 326 L116 330 C116 334 114 338 110 338 L84 338 C76 338 68 334 68 326 L66 310 C66 304 68 300 74 300 Z" fill="${ropa.sombra}"/>`;
@@ -609,7 +658,9 @@
     const estiloRopa = cfg.estiloRopa || 'camiseta';
     const estiloPelo = ESTILOS_PELO[cfg.pelo] || 'bob';
     const capaExtra = (estiloRopa === 'superheroe' || estiloRopa === 'brujita')
-      ? `<g class="capa-extra"><path d="M80 196 C34 228 8 304 16 380 C56 390 98 358 110 296 Z" fill="${ropa.sombra}"/><path d="M160 196 C206 228 232 304 224 380 C184 390 142 358 130 296 Z" fill="${ropa.sombra}"/></g>` : '';
+      ? `<g class="capa-extra"><path d="M80 196 C34 228 8 304 16 380 C56 390 98 358 110 296 Z" fill="${ropa.sombra}"/><path d="M160 196 C206 228 232 304 224 380 C184 390 142 358 130 296 Z" fill="${ropa.sombra}"/></g>`
+      : estiloRopa === 'astronauta'
+        ? `<g class="capa-extra"><rect x="50" y="196" width="140" height="112" rx="24" fill="${ropa.sombra}"/><rect x="66" y="208" width="108" height="24" rx="10" fill="${ropa.base}"/><circle cx="70" cy="270" r="9" fill="${ropa.luz}"/><circle cx="170" cy="270" r="9" fill="${ropa.luz}"/></g>` : '';
     return `
       <g class="pelo-atras">${peloAtras(cfg)}</g>
       ${capaExtra}

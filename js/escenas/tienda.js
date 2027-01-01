@@ -43,6 +43,13 @@
       dibujo: () => personaSVG({ pelo: 8, colorPelo: 4, ropa: 4, estiloRopa: 'vestido', extra: 'ninguno', cara: 'risa' }) },
     { id: 'ropa:pelo:ondas', nombre: 'Peinado ondas', rareza: 'especial', precio: { p: 2, d: 1 }, categoria: 'Peinado',
       dibujo: () => personaSVG({ pelo: 9, colorPelo: 6, ropa: 2, estiloRopa: 'vestido', extra: 'flor', cara: 'feliz' }) },
+    // lote 2
+    { id: 'ropa:estilo:princesa', nombre: 'Vestido de princesa', rareza: 'super', precio: { p: 3, d: 1 }, categoria: 'Estilo',
+      dibujo: () => personaSVG({ estiloRopa: 'princesa', ropa: 5, pelo: 9, colorPelo: 3, extra: 'corona', cara: 'feliz' }) },
+    { id: 'ropa:estilo:astronauta', nombre: 'Traje de astronauta', rareza: 'mega', precio: { p: 2, d: 3 }, categoria: 'Estilo',
+      dibujo: () => personaSVG({ estiloRopa: 'astronauta', ropa: 4, pelo: 8, colorPelo: 0, extra: 'ninguno', cara: 'risa' }) },
+    { id: 'ropa:extra:coronaFlores', nombre: 'Corona de flores', rareza: 'raro', precio: { p: 0, d: 2 }, categoria: 'Accesorio',
+      dibujo: () => cabezaMiniSVG({ piel: 1, pelo: 5, colorPelo: 1, extra: 'coronaFlores', cara: 'feliz' }) },
   ];
 
   // ---- Mascotas nuevas (arte original en js/muebles.js; en Mi Casa aparecen solo al canjearlas)
@@ -60,6 +67,11 @@
     { id: 'mascota:unicornio', nombre: 'Unicornio', rareza: 'mega', precio: { p: 3, d: 2 }, categoria: 'Mascota', dibujo: () => mascotaSVG('unicornio', 2.15, 508) },
     { id: 'mascota:koala', nombre: 'Koala', rareza: 'raro', precio: { p: 1, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('koala', 2.4, 502) },
     { id: 'mascota:pinguino', nombre: 'Pingüino', rareza: 'comun', precio: { p: 0, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('pinguino', 2.5, 500) },
+    // lote 2
+    { id: 'mascota:erizo', nombre: 'Erizo', rareza: 'comun', precio: { p: 1, d: 0 }, categoria: 'Mascota', dibujo: () => mascotaSVG('erizo', 2.7, 500) },
+    { id: 'mascota:buho', nombre: 'Búho', rareza: 'raro', precio: { p: 0, d: 2 }, categoria: 'Mascota', dibujo: () => mascotaSVG('buho', 2.6, 502) },
+    { id: 'mascota:tortuga', nombre: 'Tortuga', rareza: 'especial', precio: { p: 2, d: 1 }, categoria: 'Mascota', dibujo: () => mascotaSVG('tortuga', 2.5, 500) },
+    { id: 'mascota:dragonBebe', nombre: 'Dragón bebé', rareza: 'mega', precio: { p: 0, d: 5 }, categoria: 'Mascota', dibujo: () => mascotaSVG('dragonBebe', 2.3, 500) },
   ];
 
   // ---- Personajes K-Pop: caricaturas originales definidas en js/kpop.js (se aplican desde el Vestidor → Grupos)

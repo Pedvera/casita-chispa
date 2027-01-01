@@ -1129,6 +1129,65 @@
       <path d="M-36 -52 Q0 -40 36 -52 L38 -38 Q0 -26 -38 -38 Z" fill="#E8505B"/>
       <path d="M-38 -38 Q-46 -30 -38 -22 Q-32 -32 -34 -40 Z" fill="#E8505B"/>
       <path d="M-40 -36 L-44 -26 M-22 -32 L-24 -20 M0 -30 L0 -18 M22 -32 L24 -20 M40 -36 L44 -26" stroke="#FFD45C" stroke-width="4" stroke-linecap="round"/>`,
+    erizo: () => `${sombra(56, 9, 4)}
+      <ellipse cx="-22" cy="-4" rx="15" ry="8" fill="#F2B880"/><ellipse cx="22" cy="-4" rx="15" ry="8" fill="#F2B880"/>
+      <path d="M-58 -8 Q-68 -46 -54 -72 L-48 -96 L-32 -80 L-24 -108 L-6 -88 L6 -114 L20 -90 L36 -108 L42 -84 L58 -94 L54 -66 Q68 -44 58 -8 Z" fill="#9A6440"/>
+      <path d="M-38 -70 L-32 -80 L-24 -66 M-14 -80 L-6 -88 L2 -74 M14 -84 L20 -90 L30 -76 M40 -78 L42 -84 L52 -74" stroke="#7C4F32" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
+        <ellipse cx="0" cy="-42" rx="40" ry="38" fill="#FFE3C2"/>
+        <ellipse cx="0" cy="-32" rx="25" ry="23" fill="#FFF3E2" opacity=".7"/>
+        <circle cx="-15" cy="-50" r="6.4" fill="#2B2233"/><circle cx="15" cy="-50" r="6.4" fill="#2B2233"/><circle cx="-17" cy="-52" r="2.3" fill="#fff"/><circle cx="13" cy="-52" r="2.3" fill="#fff"/>
+        <ellipse cx="0" cy="-38" rx="13" ry="10" fill="#FFD3B0"/>
+        <circle cx="0" cy="-42" r="6" fill="#3B2A2A"/><circle cx="-2" cy="-44" r="2" fill="#fff" opacity=".7"/>
+        <path d="M0 -36 V-31 M0 -31 Q-7 -26 -11 -31 M0 -31 Q7 -26 11 -31" stroke="#7A4B3B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-28" cy="-38" rx="8" ry="5.5" fill="#FF9FBC" opacity=".5"/><ellipse cx="28" cy="-38" rx="8" ry="5.5" fill="#FF9FBC" opacity=".5"/>
+      </g>`,
+    buho: () => `${sombra(46, 9, 4)}
+      <path d="M-44 -96 L-58 -142 L-24 -120 Z" fill="#8A6242" stroke="#8A6242" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M44 -96 L58 -142 L24 -120 Z" fill="#8A6242" stroke="#8A6242" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-64" rx="48" ry="62" fill="#A6784E"/>
+      <ellipse cx="-48" cy="-62" rx="16" ry="38" fill="#8A6242" transform="rotate(10 -48 -62)"/><ellipse cx="48" cy="-62" rx="16" ry="38" fill="#8A6242" transform="rotate(-10 48 -62)"/>
+      <ellipse cx="0" cy="-56" rx="29" ry="40" fill="#FFE9CF"/>
+      <path d="M-16 -50 q6 8 12 0 M-6 -38 q6 8 12 0 M-22 -30 q6 8 12 0 M8 -30 q6 8 12 0 M-12 -18 q6 8 12 0 M-4 -62 q6 8 12 0" stroke="#E0B98A" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
+        <circle cx="-20" cy="-100" r="21" fill="#FFFDF8" stroke="#FFE08A" stroke-width="5"/><circle cx="20" cy="-100" r="21" fill="#FFFDF8" stroke="#FFE08A" stroke-width="5"/>
+        <circle cx="-19" cy="-100" r="9.5" fill="#2B2233"/><circle cx="21" cy="-100" r="9.5" fill="#2B2233"/>
+        <circle cx="-22" cy="-103" r="3.2" fill="#fff"/><circle cx="18" cy="-103" r="3.2" fill="#fff"/>
+        <path d="M-9 -86 L9 -86 L0 -68 Z" fill="#FF9F43" stroke="#E07C22" stroke-width="2.6" stroke-linejoin="round"/>
+        <ellipse cx="-34" cy="-82" rx="7" ry="5" fill="#FF9FBC" opacity=".45"/><ellipse cx="34" cy="-82" rx="7" ry="5" fill="#FF9FBC" opacity=".45"/>
+      </g>
+      <ellipse cx="-14" cy="-5" rx="11" ry="6" fill="#FF9F43"/><ellipse cx="14" cy="-5" rx="11" ry="6" fill="#FF9F43"/>`,
+    tortuga: () => `${sombra(60, 10, 4)}
+      <ellipse cx="-46" cy="-6" rx="17" ry="9" fill="#8FD47E"/><ellipse cx="46" cy="-6" rx="17" ry="9" fill="#8FD47E"/>
+      <path d="M-68 -32 Q-78 -94 -34 -118 Q0 -130 34 -118 Q78 -94 68 -32 Q0 -16 -68 -32 Z" fill="#57A44A"/>
+      <path d="M-50 -58 Q-56 -90 -24 -104 Q0 -110 24 -104 Q56 -90 50 -58 Q0 -44 -50 -58 Z" fill="#74C365"/>
+      <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
+        <ellipse cx="0" cy="-44" rx="34" ry="30" fill="#8FD47E"/>
+        <ellipse cx="0" cy="-34" rx="22" ry="18" fill="#DFF3C8"/>
+        <circle cx="-13" cy="-52" r="6.2" fill="#2B2233"/><circle cx="13" cy="-52" r="6.2" fill="#2B2233"/><circle cx="-15" cy="-54" r="2.2" fill="#fff"/><circle cx="11" cy="-54" r="2.2" fill="#fff"/>
+        <path d="M-9 -39 Q0 -31 9 -39" stroke="#4E8A44" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-25" cy="-40" rx="7" ry="5" fill="#FF9FBC" opacity=".5"/><ellipse cx="25" cy="-40" rx="7" ry="5" fill="#FF9FBC" opacity=".5"/>
+      </g>`,
+    dragonBebe: () => `${sombra(52, 9, 4)}
+      <path d="M30 -12 Q84 -10 96 -52 Q70 -40 44 -44 Z" fill="#FF8A5B"/>
+      <path d="M88 -46 Q100 -58 94 -74 Q82 -62 88 -46 Z" fill="#FFC83D"/>
+      <ellipse cx="-42" cy="-72" rx="22" ry="34" fill="#FFB37A" transform="rotate(-28 -42 -72)"/><ellipse cx="42" cy="-72" rx="22" ry="34" fill="#FFB37A" transform="rotate(28 42 -72)"/>
+      <path d="M-52 -86 Q-64 -78 -58 -64 M52 -86 Q64 -78 58 -64" stroke="#FF7A45" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="-26" cy="-8" rx="19" ry="10" fill="#FF8A5B"/><ellipse cx="26" cy="-8" rx="19" ry="10" fill="#FF8A5B"/>
+      <path d="M-26 -2 h9 M-28 1 h9 M17 -2 h9 M19 1 h9" stroke="#FFF1B8" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-56" rx="46" ry="52" fill="#FF8A5B"/>
+      <ellipse cx="0" cy="-50" rx="26" ry="34" fill="#FFE0C2"/>
+      <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
+        <path d="M-28 -126 L-38 -164 L-10 -134 Z" fill="#FFF1B8" stroke="#E8CE86" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M28 -126 L38 -164 L10 -134 Z" fill="#FFF1B8" stroke="#E8CE86" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="-104" rx="48" ry="42" fill="#FF9B6E"/>
+        <ellipse cx="-19" cy="-110" rx="13" ry="15" fill="#FFFDF8"/><ellipse cx="19" cy="-110" rx="13" ry="15" fill="#FFFDF8"/>
+        <circle cx="-18" cy="-108" r="7" fill="#2B2233"/><circle cx="20" cy="-108" r="7" fill="#2B2233"/><circle cx="-20" cy="-111" r="2.5" fill="#fff"/><circle cx="18" cy="-111" r="2.5" fill="#fff"/>
+        <ellipse cx="0" cy="-86" rx="20" ry="14" fill="#FFE0C2"/>
+        <circle cx="-6" cy="-90" r="2.4" fill="#C9623A"/><circle cx="6" cy="-90" r="2.4" fill="#C9623A"/>
+        <path d="M-10 -80 Q0 -72 10 -80" stroke="#C9623A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-34" cy="-92" rx="8" ry="5.5" fill="#FF6B6B" opacity=".4"/><ellipse cx="34" cy="-92" rx="8" ry="5.5" fill="#FF6B6B" opacity=".4"/>
+      </g>`,
   };
 
   // ---------------------------------------------------------------- definiciones
@@ -1186,6 +1245,10 @@
     D('unicornio', 'Unicornio', 'mascotas', 150, 216, 'piso', { accion: 'unicornio' }),
     D('koala', 'Koala', 'mascotas', 150, 180, 'piso', { accion: 'koala' }),
     D('pinguino', 'Pingüino', 'mascotas', 140, 166, 'piso', { accion: 'pinguino' }),
+    D('erizo', 'Erizo', 'mascotas', 136, 124, 'piso', { accion: 'erizo' }),
+    D('buho', 'Búho', 'mascotas', 132, 150, 'piso', { accion: 'buho' }),
+    D('tortuga', 'Tortuga', 'mascotas', 150, 140, 'piso', { accion: 'tortuga' }),
+    D('dragonBebe', 'Dragón bebé', 'mascotas', 150, 176, 'piso', { accion: 'dragonBebe' }),
     // fiesta
     D('torta', 'Torta', 'fiesta', 190, 244, 'piso', { accion: 'torta' }),
     D('globos', 'Globos', 'fiesta', 180, 276, 'piso', { accion: 'globos' }),

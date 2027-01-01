@@ -7,7 +7,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ITEMS = M.ITEMS, PACKS = M.PACKS, ORDEN = M.ORDEN;
   // Mascotas que se canjean en la Tienda: no se muestran en el catálogo de Mi Casa hasta tenerlas.
-  const MASCOTAS_NUEVAS = ['panda', 'zorro', 'dinoBebe', 'unicornio', 'koala', 'pinguino'];
+  const MASCOTAS_NUEVAS = ['panda', 'zorro', 'dinoBebe', 'unicornio', 'koala', 'pinguino', 'erizo', 'buho', 'tortuga', 'dragonBebe'];
 
   const ANCHO = 3200, MAX_PISOS = 6;
   const camMax = () => Math.max(500, ANCHO - Math.min(2400, CC.anchoVisible || 1600));
@@ -309,13 +309,28 @@
     }
     // Las mascotas nuevas solo aparecen en el catálogo si ya se canjearon en la Tienda de Estrellas.
     const ids = (ORDEN[packActual] || []).filter(id => packActual !== 'mascotas' || MASCOTAS_NUEVAS.indexOf(id) < 0 || (CC.Estrellas && CC.Estrellas.desbloqueado('mascota:' + id)));
-    const n = ids.length, esp = n > 14 ? 86 : n > 12 ? 94 : 104, r = n > 14 ? 35 : n > 12 ? 39 : 42, tam = n > 14 ? 64 : 76;
-    const inicio = 800 - ((n - 1) * esp) / 2;
-    ids.forEach((id, i) => {
-      const def = ITEMS[id];
-      s += `<g class="opcion" data-accion="add" data-val="${id}" role="button" tabindex="0" aria-label="Agregar ${def.nombre}" transform="translate(${(inicio + i * esp).toFixed(1)} 800)">
-        <g class="btn-cuerpo"><circle r="${r}" fill="#FFE9C9"/>${vistaItem(def, tam)}</g></g>`;
-    });
+    const n = ids.length;
+    if (n > 16) {
+      // Con muchos objetos (p. ej. todas las mascotas) el catálogo se acomoda en dos filas.
+      const mitad = Math.ceil(n / 2), filas = [ids.slice(0, mitad), ids.slice(mitad)];
+      const r = 28, tam = 50, esp = Math.min(148, Math.floor(1380 / Math.max(1, mitad)));
+      filas.forEach((fila, f) => {
+        const inicio = 800 - ((fila.length - 1) * esp) / 2;
+        fila.forEach((id, i) => {
+          const def = ITEMS[id];
+          s += `<g class="opcion" data-accion="add" data-val="${id}" role="button" tabindex="0" aria-label="Agregar ${def.nombre}" transform="translate(${(inicio + i * esp).toFixed(1)} ${f === 0 ? 772 : 830})">
+            <g class="btn-cuerpo"><circle r="${r}" fill="#FFE9C9"/>${vistaItem(def, tam)}</g></g>`;
+        });
+      });
+    } else {
+      const esp = n > 14 ? 86 : n > 12 ? 94 : 104, r = n > 14 ? 35 : n > 12 ? 39 : 42, tam = n > 14 ? 64 : 76;
+      const inicio = 800 - ((n - 1) * esp) / 2;
+      ids.forEach((id, i) => {
+        const def = ITEMS[id];
+        s += `<g class="opcion" data-accion="add" data-val="${id}" role="button" tabindex="0" aria-label="Agregar ${def.nombre}" transform="translate(${(inicio + i * esp).toFixed(1)} 800)">
+          <g class="btn-cuerpo"><circle r="${r}" fill="#FFE9C9"/>${vistaItem(def, tam)}</g></g>`;
+      });
+    }
     cont.innerHTML = s;
   }
   function pintarAccionesSel() {
@@ -451,6 +466,10 @@
       case 'dinoBebe': S.grunido(); S.pop(1.3); fx.burbuja(cx + 26, cy - 186 * e, '¡Rawr!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 110 * e, 5); break;
       case 'unicornio': S.magia(); fx.estrellitas(cx, cy - 160 * e, 10, ['#FFE45C', '#FF8FB8', '#B9A2F2', '#7FE0FF']); fx.corazones(cx, cy - 180 * e, 3); break;
       case 'pinguino': S.salto(); S.pop(1.4); fx.estrellitas(cx, cy - 120 * e, 6, ['#9FE0FF', '#FFFDF8']); break;
+      case 'erizo': S.pop(1.35); fx.corazones(cx, cy - 110 * e, 4); break;
+      case 'buho': S.buu(); fx.burbuja(cx + 26, cy - 172 * e, '¡Uu-uu!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 110 * e, 5); break;
+      case 'tortuga': S.salto(); S.pop(1.2); fx.corazones(cx, cy - 130 * e, 4); fx.burbuja(cx + 26, cy - 152 * e, '¡Lenta pero segura!', { fs: 23, dur: 1300 }); break;
+      case 'dragonBebe': S.grunido(); S.pop(1.3); fx.burbuja(cx + 30, cy - 186 * e, '¡Fiuu!', { fs: 28, dur: 1100 }); fx.estrellitas(cx, cy - 130 * e, 8, ['#FFC83D', '#FF8A5B', '#FFF1B8']); break;
       case 'torta': S.yupi(); S.exito(); fx.confeti(cx, cy - 190 * e, 46); fx.burbuja(cx + 30, cy - 250 * e, '¡Feliz cumple!', { fs: 30, dur: 1500 }); break;
       case 'globos': S.boing(); fx.corazones(cx, cy - 200 * e, 5); fx.estrellitas(cx, cy - 170 * e, 5); break;
       case 'pinata': S.yupi(); S.chispa(); fx.confeti(cx, cy - 190 * e, 54); fx.estrellitas(cx, cy - 160 * e, 14, ['#FFC83D', '#FF8FB8', '#2EC4B6', '#8A6BE0', '#FF6B57']); break;
