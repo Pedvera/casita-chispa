@@ -257,6 +257,7 @@ body {
 .escena-casa.modo-diseno .item-casa { cursor: grab; }
 .item-casa.arrastrando { cursor: grabbing; }
 .item-casa.sel { filter: drop-shadow(0 0 4px #FFFDF8) drop-shadow(0 0 12px #FFC83D); }
+.item-casa.destino-uso { filter: drop-shadow(0 0 5px #FFFDF8) drop-shadow(0 0 15px #FFC83D); }
 .item-casa .sombra-lampara { fill: #FFC83D; transition: fill .3s ease; }
 .item-casa .bombilla { fill: #FFE9A8; transition: fill .3s ease; }
 .item-lampara.item-on .sombra-lampara { fill: #FFE08A; }

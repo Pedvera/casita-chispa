@@ -116,13 +116,17 @@
       <circle cx="7.5" cy="8.5" r="3.8" fill="#FFFFFF" opacity=".92"/>
     </g>`;
   }
-  function caraLocal(cfg, pi, hc) {
-    const cara = cfg.cara || 'feliz';
+  function caraLocal(cfg, pi, hc, op = {}) {
+    const cara = op.dormido ? 'dormido' : (cfg.cara || 'feliz');
     const y0 = -424;
     const browCol = PELOS[hc].sombra;
     const brow = (dy = 0, wide = 0) => `<path d="M${-60 - wide} ${y0 - 36 + dy} Q-46 ${y0 - 47 + dy} ${-32 - wide} ${y0 - 39 + dy}" fill="none" stroke="${browCol}" stroke-width="6.5" stroke-linecap="round" opacity=".75"/><path d="M${32 + wide} ${y0 - 39 + dy} Q46 ${y0 - 47 + dy} ${60 + wide} ${y0 - 36 + dy}" fill="none" stroke="${browCol}" stroke-width="6.5" stroke-linecap="round" opacity=".75"/>`;
     let ojos, boca, cejas = brow(), rubor = 1;
-    if (cara === 'risa') {
+    if (cara === 'dormido') {
+      ojos = ojo(-44, y0 + 4, 'cerrado', pi) + ojo(44, y0 + 4, 'cerrado', pi);
+      boca = `<path d="M-13 ${y0 + 46} Q0 ${y0 + 60} 13 ${y0 + 46}" fill="none" stroke="#7A3F52" stroke-width="7" stroke-linecap="round"/>`;
+      cejas = brow(-10, 2);
+    } else if (cara === 'risa') {
       ojos = ojo(-44, y0, 'cerrado', pi) + ojo(44, y0, 'cerrado', pi);
       boca = `<path d="M-27 ${y0 + 36} Q0 ${y0 + 48} 27 ${y0 + 36} Q22 ${y0 + 78} 0 ${y0 + 80} Q-22 ${y0 + 78} -27 ${y0 + 36} Z" fill="#6C2A40"/><path d="M-12 ${y0 + 68} Q0 ${y0 + 54} 12 ${y0 + 68} Q6 ${y0 + 79} 0 ${y0 + 80} Q-6 ${y0 + 79} -12 ${y0 + 68} Z" fill="#FF8A9E"/>`;
       cejas = brow(-8, 2);
@@ -258,15 +262,15 @@
     return '';
   }
 
-  function cabezaLocal(cfg) {
+  function cabezaLocal(cfg, op = {}) {
     const pi = (cfg.piel | 0) % 6, hc = (cfg.colorPelo | 0) % PELOS.length;
     const hair = HAIR[ESTILOS_PELO[cfg.pelo] || 'bob'] || HAIR.bob;
-    return `<g class="pelo-atras">${hair.atras(hc)}</g>
+    return `${op.sinAtras ? '' : `<g class="pelo-atras">${hair.atras(hc)}</g>`}
       <circle cx="-124" cy="-420" r="24" fill="${sk(pi)}"/><circle cx="-127" cy="-420" r="11" fill="${PIELES[pi].sombra}" opacity=".5"/>
       <circle cx="124" cy="-420" r="24" fill="${sk(pi)}"/><circle cx="127" cy="-420" r="11" fill="${PIELES[pi].sombra}" opacity=".5"/>
       <ellipse cx="0" cy="-422" rx="124" ry="116" fill="${sk(pi)}"/>
       <ellipse cx="-58" cy="-470" rx="40" ry="22" fill="#FFFFFF" opacity=".16" transform="rotate(-24 -58 -470)"/>
-      ${caraLocal(cfg, pi, hc)}
+      ${caraLocal(cfg, pi, hc, op)}
       <g class="pelo-frente">${hair.frente(hc)}</g>
       ${extraLocal(cfg.extra)}`;
   }
@@ -405,6 +409,81 @@
     return s;
   }
 
+  // ---- poses especiales: sentado en sillas/sillones, acostado en la cama y apoyado en un mostrador ----
+  // sentado: la cadera queda en y=0 (el asiento) y las piernas cuelgan por debajo (y positiva)
+  function figuraSentado(cfg, pi, estilo, RS, rk) {
+    const C = cl(rk), piel = sk(pi);
+    const hc = (cfg.colorPelo | 0) % PELOS.length;
+    const hair = HAIR[ESTILOS_PELO[cfg.pelo] || 'bob'] || HAIR.bob;
+    const falda = estilo === 'vestido' || estilo === 'princesa' || estilo === 'brujita';
+    const pant = estilo === 'overol' || estilo === 'pijama' || estilo === 'deportivo' || estilo === 'superheroe' || estilo === 'astronauta';
+    const colP = estilo === 'astronauta' ? '#F2F5FA' : C;
+    const sh = falda ? 0 : ((estilo === 'camiseta' || estilo === 'overol') ? 1 : 2);
+    const sf = estilo === 'overol' ? RS.luz : (estilo === 'astronauta' ? '#F4F7FB' : C);
+    const pierna = side => {
+      const x = side * 50, f = pant ? colP : piel;
+      let t = `<path d="M${x} 6 L${x + side * 6} 130" fill="none" stroke="${f}" stroke-width="54" stroke-linecap="round"/>`;
+      if (pant) t += `<path d="M${x + side * 19} 24 L${x + side * 25} 116" fill="none" stroke="${estilo === 'astronauta' ? '#DCE3EE' : RS.luz}" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
+      t += `<rect x="${x + side * 6 - 27}" y="114" width="54" height="24" rx="12" fill="#FFFDF8"/><path d="M${x + side * 6 - 27} 126 H${x + side * 6 + 27}" stroke="#E4DEEC" stroke-width="5" opacity=".7"/>`;
+      t += `<g transform="translate(${x + side * 8} 146) scale(0.94)${side > 0 ? ' scale(-1 1)' : ''}">${calzado(rk)}</g>`;
+      return t;
+    };
+    const muslo = side => `<ellipse cx="${side * 52}" cy="-6" rx="40" ry="38" fill="${pant ? colP : piel}"/>`;
+    const faldaSent = falda ? `<path d="M-82 -188 C-116 -130 -144 -44 -134 8 C-108 48 108 48 134 8 C144 -44 116 -130 82 -188 Z" fill="${estilo === 'brujita' ? RS.sombra : C}"/>
+        <path d="M-110 -18 C-72 0 72 0 110 -18" fill="none" stroke="${RS.luz}" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+        <path d="M-134 8 C-108 46 108 46 134 8 L136 22 C108 62 -108 62 -136 22 Z" fill="${RS.sombra}" opacity=".5"/>` : '';
+    const cadera = pant ? `<ellipse cx="0" cy="-88" rx="92" ry="52" fill="${colP}"/>` : '';
+    const tronco = torsoPara(estilo, pi, RS, rk);
+    const bI = [-96, -256, -120, -196, -70, -56], bD = [96, -256, 120, -196, 70, -56];
+    const brazos = `<g class="brazo-izq">${brazo(bI[0], bI[1], bI[2], bI[3], bI[4], bI[5], pi, sh, sf)}</g><g class="brazo-der">${brazo(bD[0], bD[1], bD[2], bD[3], bD[4], bD[5], pi, sh, sf)}</g>`;
+    const cuello = `<rect x="-24" y="-326" width="48" height="44" rx="18" fill="${PIELES[pi].sombra}"/>`;
+    return `<g class="pelo-atras">${hair.atras(hc)}</g>
+      <g class="pierna-izq">${pierna(-1)}</g><g class="pierna-der">${pierna(1)}</g>
+      ${muslo(-1)}${muslo(1)}
+      ${cadera}${tronco}${faldaSent}
+      <path d="M-74 -150 C-60 -140 -66 -110 -88 -74 M74 -150 C60 -140 66 -110 88 -74" fill="none" stroke="${RS.sombra}" stroke-width="9" stroke-linecap="round" opacity=".28"/>
+      ${brazos}${cuello}<g class="cabeza">${cabezaLocal(cfg, { sinAtras: true })}</g>
+      ${mano(bI[4], bI[5], pi)}${mano(bD[4], bD[5], pi)}`;
+  }
+  // acostado: boca arriba, cabeza a la derecha (x=+250) y pies a la izquierda; la espalda apoya en y=0
+  function figuraAcostado(cfg, pi, estilo, RS, rk) {
+    const C = cl(rk), piel = sk(pi);
+    const hc = (cfg.colorPelo | 0) % PELOS.length;
+    const hair = HAIR[ESTILOS_PELO[cfg.pelo] || 'bob'] || HAIR.bob;
+    const falda = estilo === 'vestido' || estilo === 'princesa' || estilo === 'brujita';
+    const pant = !falda && estilo !== 'camiseta';
+    const colTorso = estilo === 'brujita' ? RS.sombra : (estilo === 'astronauta' ? '#F4F7FB' : C);
+    const colP = estilo === 'astronauta' ? '#F2F5FA' : C;
+    const sh = falda ? 0 : ((estilo === 'camiseta' || estilo === 'overol') ? 1 : 2);
+    const sf = estilo === 'overol' ? RS.luz : (estilo === 'astronauta' ? '#F4F7FB' : C);
+    const pierna = (y, col) => {
+      let t = `<path d="M-40 ${y} L-268 ${y - 4}" fill="none" stroke="${col}" stroke-width="54" stroke-linecap="round"/>`;
+      if (pant) t += `<path d="M-80 ${y - 16} L-240 ${y - 20}" fill="none" stroke="${estilo === 'astronauta' ? '#DCE3EE' : RS.luz}" stroke-width="8" stroke-linecap="round" opacity=".65"/>`;
+      else t += `<rect x="-274" y="${y + 2}" width="26" height="50" rx="12" fill="#FFFDF8" transform="rotate(4 -261 ${y + 27})"/>`;
+      t += `<g transform="translate(-306 ${y + 8}) rotate(-84) scale(0.92)">${calzado(rk)}</g>`;
+      return t;
+    };
+    const colPierna = pant ? colP : piel;
+    let s = `<g class="pelo-atras" transform="translate(250 296) rotate(-70 0 -422)">${hair.atras(hc)}</g>`;
+    s += `<g class="brazo-izq">${brazo(120, -74, 40, -38, -24, -56, pi, sh, sf)}</g>${mano(-24, -56, pi)}`;
+    s += `<g class="pierna-izq">${pierna(-84, colPierna)}</g><g class="pierna-der">${pierna(-42, colPierna)}</g>`;
+    if (falda) s += `<path d="M60 -152 C-30 -158 -140 -142 -190 -118 C-206 -100 -204 -66 -186 -46 C-140 -30 -40 -24 30 -30 C56 -34 70 -52 72 -80 Z" fill="${estilo === 'brujita' ? RS.sombra : C}"/>`;
+    s += `<rect x="-50" y="-152" width="204" height="152" rx="62" fill="${colTorso}"/>`;
+    if (estilo === 'camiseta') s += star(56, -86, 26, '#FFF7E8');
+    else if (estilo === 'chaqueta') s += `<path d="M60 -150 V-4" fill="none" stroke="${RS.sombra}" stroke-width="10" stroke-linecap="round" opacity=".7"/><path d="M38 -140 V-14" fill="none" stroke="#FFF7E8" stroke-width="6" stroke-dasharray="10 12" stroke-linecap="round"/>${star(84, -100, 15, '#FFE08A')}`;
+    else if (estilo === 'deportivo') s += `<path d="M-6 -150 V-2" fill="none" stroke="${RS.sombra}" stroke-width="14" opacity=".8"/><path d="M16 -118 H128" fill="none" stroke="${RS.luz}" stroke-width="8" stroke-linecap="round" opacity=".85"/>${star(70, -70, 18, '#FFF7E8')}`;
+    else if (estilo === 'pijama') s += `<path d="M-4 -140 H130" fill="none" stroke="${RS.luz}" stroke-width="8" stroke-linecap="round" opacity=".85"/><circle cx="24" cy="-72" r="7" fill="#FFF7E8"/><circle cx="56" cy="-72" r="7" fill="#FFF7E8"/><circle cx="88" cy="-72" r="7" fill="#FFF7E8"/>`;
+    else if (estilo === 'superheroe') s += `<path d="M-14 -150 V-2" fill="none" stroke="#FFD45C" stroke-width="16"/><rect x="28" y="-120" width="44" height="48" rx="12" fill="#FFF7E8"/>${star(50, -96, 16, '#FFD45C')}`;
+    else if (estilo === 'astronauta') s += `<rect x="34" y="-126" width="86" height="58" rx="15" fill="${C}"/><circle cx="58" cy="-98" r="8" fill="#FF6B57"/><circle cx="82" cy="-98" r="8" fill="#FFD45C"/>`;
+    else if (estilo === 'brujita') s += `<path d="M-10 -152 V-2" fill="none" stroke="#FFD45C" stroke-width="14"/>${star(64, -96, 20, '#FFE08A')}`;
+    if (falda) s += `<path d="M60 -150 C-20 -152 -120 -138 -176 -112 M-190 -118 C-206 -100 -204 -66 -186 -46" fill="none" stroke="${RS.luz}" stroke-width="9" stroke-linecap="round" opacity=".65"/>`;
+    else s += `<path d="M-30 -136 H120" fill="none" stroke="${RS.luz}" stroke-width="10" stroke-linecap="round" opacity=".55"/><path d="M-40 -14 H118" fill="none" stroke="${RS.sombra}" stroke-width="10" stroke-linecap="round" opacity=".4"/>`;
+    s += `<g class="brazo-der">${brazo(110, -142, 58, -186, 12, -128, pi, sh, sf)}</g>${mano(12, -128, pi)}`;
+    s += `<rect x="112" y="-158" width="52" height="40" rx="18" fill="${PIELES[pi].sombra}"/>`;
+    s += `<g class="cabeza" transform="translate(250 296)">${cabezaLocal(cfg, { sinAtras: true, dormido: true })}</g>`;
+    return s;
+  }
+
   function figuraSVG(cfg, op) {
     op = op || {};
     const pi = (cfg.piel | 0) % 6;
@@ -416,7 +495,9 @@
     const cabeza = `<g class="cabeza">${cabezaLocal(cfg)}</g>`;
     const cuello = `<rect x="-24" y="-326" width="48" height="44" rx="18" fill="${PIELES[pi].sombra}"/>`;
 
-    if (pose === 'sentado') {
+    if (pose === 'sentado') return figuraSentado(cfg, pi, estilo, RS, rk);
+    if (pose === 'acostado') return figuraAcostado(cfg, pi, estilo, RS, rk);
+    if (pose === 'peluqueria') {
       const puntos = [[-70, -270, 12], [0, -282, 10], [70, -268, 13], [-84, -206, 12], [86, -204, 12], [0, -220, 10], [-40, -150, 10], [40, -148, 10], [-20, -96, 9], [30, -70, 8], [-64, -102, 8]];
       const sh = esVestido || estilo === 'brujita' ? 0 : (estilo === 'camiseta' || estilo === 'overol' ? 1 : 2);
       const sf = estilo === 'overol' ? RS.luz : (estilo === 'astronauta' ? '#F4F7FB' : cl(rk));
@@ -437,6 +518,7 @@
     else if (pose === 'cadera') { bI[2] = -136; bI[3] = -226; bI[4] = -104; bI[5] = -184; }
     else if (pose === 'bailando') { bI[2] = -164; bI[3] = -318; bI[4] = -196; bI[5] = -382; bD[2] = 164; bD[3] = -318; bD[4] = 196; bD[5] = -382; }
     else if (pose === 'sosteniendo') { bI[2] = -114; bI[3] = -210; bI[4] = -80; bI[5] = -196; bD[2] = 114; bD[3] = -210; bD[4] = 80; bD[5] = -196; }
+    else if (pose === 'apoyado') { bI[2] = -126; bI[3] = -200; bI[4] = -72; bI[5] = -164; bD[2] = 126; bD[3] = -200; bD[4] = 72; bD[5] = -164; }
     const sinManga = esVestido || estilo === 'brujita';
     const mangaCorta = (estilo === 'camiseta' || estilo === 'overol');
     const sh = sinManga ? 0 : (mangaCorta ? 1 : 2);
@@ -491,7 +573,8 @@
     if (op.extra !== undefined) cfgD.extra = op.extra;
     if (op.pelo !== undefined) cfgD.pelo = op.pelo;
     if (op.cara !== undefined) cfgD.cara = op.cara;
-    const sombra = (op.sombra === false || pose === 'sentado') ? '' : `<ellipse cx="120" cy="411" rx="86" ry="15" fill="#1E1830" opacity=".16"/>`;
+    const sinSombra = op.sombra === false || ['sentado', 'peluqueria', 'acostado', 'apoyado'].indexOf(pose) >= 0;
+    const sombra = sinSombra ? '' : `<ellipse cx="120" cy="411" rx="86" ry="15" fill="#1E1830" opacity=".16"/>`;
     return `<g class="${clases.join(' ')}" transform="translate(${x} ${y}) scale(${s})" ${op.attrs || ''}>${sombra}<g class="cuerpo"><g transform="translate(120 414) scale(0.66)">${figuraSVG(cfgD, { pose })}</g></g></g>`;
   }
   function mini(cfg, op = {}) {

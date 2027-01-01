@@ -173,39 +173,57 @@
     });
     cont.innerHTML = s;
   }
+  // Uso de un mueble: sentarse (sentar), acostarse (acostar), hamacarse (hamaca) o apoyarse (apoyar)
+  function usoDe(def) { return def && def.uso ? def.uso : null; }
+  function posDeUso(c, porU) {
+    if (!c.sentado) return null;
+    const it = porU[c.sentado.uid], def = it && ITEMS[it.t], u = usoDe(def);
+    if (!it || !u) { c.sentado = null; return null; }
+    const n = u.n || 1, slot = clamp(c.sentado.slot | 0, 0, n - 1);
+    const ei = it.esc || 1, fl = it.flip < 0 ? -1 : 1, raiz = Math.sqrt(ei);
+    const dx = (u.dx || 0) + (n > 1 ? (slot - (n - 1) / 2) * (u.sep || 0) : 0);
+    let pose = 'sentado', esc = (u.esc || 0.8) * raiz, flipU = 1, capa = u.capa || 'frente';
+    if (u.tipo === 'acostar') { pose = 'acostado'; esc = (u.esc || 0.7) * raiz; flipU = (u.flip ? -1 : 1) * fl; }
+    else if (u.tipo === 'apoyar') { pose = 'apoyado'; esc = (u.esc || 0.8) * raiz; capa = 'atras'; }
+    return { x: it.x + dx * ei * fl, y: it.y + (u.dy || 0) * ei, esc, pose, sombra: false, sentado: true, capa, balanceo: u.balanceo || null, flipU };
+  }
   function pintarPersonajes() {
     const cont = raizRef && raizRef.querySelector('#personajes-casa');
+    const contAtras = raizRef && raizRef.querySelector('#personajes-atras');
     if (!cont) return;
     posRuntime = {};
+    if (contAtras) contAtras.innerHTML = '';
     if (modo === 'diseno') { cont.innerHTML = ''; return; }
     const p = piso(), porU = {};
     p.items.forEach(it => { porU[it.uid] = it; });
     const lista = [];
     p.personajes.forEach(c => {
       if (!c || !CC.estado.crew[c.idx]) return;
-      let pos = { x: c.x, y: c.y, esc: escalaDe(c.y), sombra: true, sentado: false };
-      if (c.sentado) {
-        const it = porU[c.sentado.uid], def = it && ITEMS[it.t];
-        if (it && def && def.asiento) {
-          const a = def.asiento, n = a.n || 1, slot = clamp(c.sentado.slot | 0, 0, n - 1);
-          const ei = it.esc || 1, fl = it.flip < 0 ? -1 : 1;
-          const dx = (a.dx + (n > 1 ? (slot - (n - 1) / 2) * a.sep : 0)) * ei * fl;
-          pos = { x: it.x + dx, y: it.y + a.dy * ei, esc: 0.8 * Math.sqrt(ei), sombra: false, sentado: true };
-        } else { c.sentado = null; }
-      }
+      let pos = { x: c.x, y: c.y, esc: escalaDe(c.y), sombra: true, sentado: false, pose: 'parado', capa: 'frente' };
+      const up = posDeUso(c, porU);
+      if (up) pos = up;
       posRuntime[c.idx] = pos;
       lista.push({ c, pos });
     });
     lista.sort((a, b) => a.pos.y - b.pos.y);
     const radio = radioActivo();
-    cont.innerHTML = lista.map(({ c, pos }) => {
+    const htmlDe = ({ c, pos }) => {
       const cfg = CC.estado.crew[c.idx], esc = pos.esc;
       const cara = c.caraTemp || cfg.cara || 'feliz';
-      const clases = (c.salta ? 'salta' : 'respira') + (radio && !c.comiendo ? ' baila' : '') + (c.caminando ? ' camina' : '');
-      const pj = A.personaje(cfg, { x: -120 * esc, y: -414 * esc, escala: esc, pose: 'parado', cara, sombra: pos.sombra, clase: clases, attrs: `style="--retraso:${(-c.idx * 0.4).toFixed(2)}s"` });
+      const dePie = pos.pose === 'parado';
+      const clases = (c.salta ? 'salta' : (dePie ? 'respira' : '')) + (radio && !c.comiendo && dePie ? ' baila' : '') + (c.caminando ? ' camina' : '');
+      const pj = A.personaje(cfg, { x: -120 * esc, y: -414 * esc, escala: esc, pose: pos.pose, cara, sombra: pos.sombra, clase: clases, attrs: `style="--retraso:${(-c.idx * 0.4).toFixed(2)}s"` });
       const comida = `<g class="pj-comida" transform="translate(${(76 * esc).toFixed(1)} ${(-124 * esc).toFixed(1)})" pointer-events="none"></g>`;
-      return `<g class="pj-casa${radio && !c.comiendo ? ' baila' : ''}${c.caminando ? ' caminando' : ''}" data-pj="${c.idx}" role="button" tabindex="0" aria-label="Jugar con ${cfg.nombre}" transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})">${pj}${comida}</g>`;
-    }).join('');
+      let interior = pj + comida;
+      if (pos.flipU < 0) interior = `<g transform="scale(-1 1)">${interior}</g>`;
+      if (pos.balanceo) {
+        const a = pos.balanceo.amp || 5, pv = pos.balanceo.pivot || -120, dur = pos.balanceo.dur || 2.6;
+        interior = `<g><animateTransform attributeName="transform" type="rotate" values="${-a} 0 ${pv};${a} 0 ${pv};${-a} 0 ${pv}" dur="${dur}s" repeatCount="indefinite"/>${interior}</g>`;
+      }
+      return `<g class="pj-casa${radio && !c.comiendo && dePie ? ' baila' : ''}${c.caminando ? ' caminando' : ''}${pos.sentado ? ' en-uso' : ''}" data-pj="${c.idx}" role="button" tabindex="0" aria-label="Jugar con ${cfg.nombre}" transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})">${interior}</g>`;
+    };
+    cont.innerHTML = lista.filter(o => o.pos.capa !== 'atras').map(htmlDe).join('');
+    if (contAtras) contAtras.innerHTML = lista.filter(o => o.pos.capa === 'atras').map(htmlDe).join('');
   }
   function wrapperDe(idx) { return raizRef && raizRef.querySelector(`.pj-casa[data-pj="${idx}"]`); }
 
@@ -605,7 +623,7 @@
       const rp = posRuntime[c.idx] || { x: c.x, y: c.y };
       fx.corazones(rp.x, rp.y - 300, 4);
       esperar(660, () => { if (c.saltaTurno === st && p.personajes.includes(c) && !c.comiendo) { c.salta = false; c.caraTemp = null; pintarPersonajes(); } });
-    } else if (pos.y < 772 && intentarSentar(c, pos)) {
+    } else if (intentarUsar(c, pos)) {
       guardar(); pintarPersonajes();
     } else {
       c.x = clamp(c.x, X_MIN, X_MAX); c.y = clamp(c.y, Y_MIN, Y_MAX);
@@ -613,22 +631,36 @@
       guardar(); pintarPersonajes();
     }
   }
-  function intentarSentar(c, pos) {
+  // mueble con uso (asiento, cama, hamaca, mostrador…) que está debajo del punto pos
+  function itemUsoEn(pos) {
     const p = piso();
     let mejor = null, mejorArea = Infinity;
     p.items.forEach(it => {
-      const def = ITEMS[it.t];
-      if (!def || !def.asiento || def.capa !== 'piso') return;
-      const e = it.esc || 1, hw = def.ancho * e / 2 + 24;
-      const top = it.y - Math.min(def.alto * e * 0.85, 250 * e) - 30;
+      const def = ITEMS[it.t], u = usoDe(def);
+      if (!u || def.capa !== 'piso') return;
+      const e = it.esc || 1, hw = def.ancho * e / 2 + 34;
+      const top = it.y - Math.min(def.alto * e * 0.95, 340 * e) - 24;
       if (pos.x >= it.x - hw && pos.x <= it.x + hw && pos.y >= top && pos.y <= it.y + 46) {
         const area = def.ancho * e;
         if (area < mejorArea) { mejorArea = area; mejor = it; }
       }
     });
+    return mejor;
+  }
+  function marcarDestino(it) {
+    const uid = it ? it.uid : null;
+    if (marcarDestino.uid === uid) return;
+    marcarDestino.uid = uid;
+    if (!raizRef) return;
+    raizRef.querySelectorAll('.item-casa.destino-uso').forEach(el => el.classList.remove('destino-uso'));
+    if (uid) { const el = itemEl(uid); if (el) el.classList.add('destino-uso'); }
+  }
+  function intentarUsar(c, pos) {
+    const p = piso();
+    const mejor = itemUsoEn(pos);
     if (!mejor) return false;
-    const def = ITEMS[mejor.t], as = def.asiento, n = as.n || 1, ei = mejor.esc || 1, fl = mejor.flip < 0 ? -1 : 1;
-    const xSlot = s => mejor.x + (as.dx + (n > 1 ? (s - (n - 1) / 2) * as.sep : 0)) * ei * fl;
+    const def = ITEMS[mejor.t], u = def.uso, n = u.n || 1, ei = mejor.esc || 1, fl = mejor.flip < 0 ? -1 : 1;
+    const xSlot = s => mejor.x + ((u.dx || 0) + (n > 1 ? (s - (n - 1) / 2) * (u.sep || 0) : 0)) * ei * fl;
     const ocupados = {};
     p.personajes.forEach(o => { if (o !== c && o.sentado && o.sentado.uid === mejor.uid) ocupados[o.sentado.slot] = o; });
     let slot = -1, mejorD = 1e9;
@@ -638,9 +670,24 @@
       const oc = ocupados[slot];
       if (oc) { oc.sentado = null; oc.x = clamp(mejor.x + (slot === 0 ? -1 : 1) * def.ancho * 0.32, X_MIN, X_MAX); oc.y = Math.min(880, mejor.y + 64); fx.polvo(oc.x, oc.y, 4); }
     }
-    c.sentado = { uid: mejor.uid, slot }; c.salta = false; c.caraTemp = null;
-    S.boing(); S.pop(1.1);
-    fx.corazones(xSlot(slot), mejor.y - def.alto * ei * 0.55, 3); fx.estrellitas(xSlot(slot), mejor.y - def.alto * ei * 0.5, 5);
+    c.sentado = { uid: mejor.uid, slot }; c.salta = false; c.caraTemp = null; c.comiendo = false;
+    const tipo = u.tipo || 'sentar';
+    const cx = xSlot(slot), alto = def.alto * ei;
+    if (tipo === 'acostar') {
+      S.nom(); S.pop(1.1);
+      fx.burbuja(cx + 40, mejor.y - alto * 0.72 - 20, 'Zzz…', { fs: 28, dur: 1600 });
+      fx.corazones(cx, mejor.y - alto * 0.55, 3);
+    } else if (tipo === 'hamaca') {
+      S.boing(); S.pop(1.15);
+      fx.burbuja(cx + 30, mejor.y - alto * 0.74, '¡Hamaca!', { fs: 26, dur: 1300 });
+      fx.corazones(cx, mejor.y - alto * 0.5, 3);
+    } else if (tipo === 'apoyar') {
+      S.pop(1.05); S.quien();
+      fx.burbuja(cx + 40, mejor.y - alto * 0.72, ['¡Hola!', '¡Buenas!', '¡Qué lindo!'][Math.floor(Math.random() * 3)], { fs: 26, dur: 1300 });
+    } else {
+      S.boing(); S.pop(1.1);
+      fx.corazones(cx, mejor.y - alto * 0.55, 3); fx.estrellitas(cx, mejor.y - alto * 0.5, 5);
+    }
     return true;
   }
   function togglePersonaje(i) {
@@ -727,7 +774,7 @@
     }
     if (a.play && (it.t === 'hamburguesa' || it.t === 'refresco')) {
       const p = piso(); let mejor = null, md = 1e9;
-      p.personajes.forEach(c => { const rp = posRuntime[c.idx]; if (!rp || c.comiendo) return; const d = Math.hypot(pos.x - rp.x, (pos.y - (rp.y - 235 * rp.esc)) * 1.15); if (d < md) { md = d; mejor = c; } });
+      p.personajes.forEach(c => { const rp = posRuntime[c.idx]; if (!rp || c.comiendo || c.sentado) return; const d = Math.hypot(pos.x - rp.x, (pos.y - (rp.y - 235 * rp.esc)) * 1.15); if (d < md) { md = d; mejor = c; } });
       if (mejor && md < 210) { alimentarDeItem(mejor, it); return; }
     }
     guardar(); S.boing(); if (!a.play) S.clic();
@@ -870,6 +917,7 @@
       c.y = clamp(pos.y - arrastre.dy + 140, 650, Y_MAX);
       const el = wrapperDe(c.idx);
       if (el) el.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);
+      marcarDestino(itemUsoEn(pos));
     } else if (arrastre.tipo === 'item') {
       const it = porUid(arrastre.uid); if (it) moverItem(it, pos);
     }
@@ -877,6 +925,7 @@
   function alSoltar(e) {
     if (!arrastre) return;
     const a = arrastre; arrastre = null;
+    marcarDestino(null);
     const p = CC.punto(e), pos = { x: p.x + camX, y: p.y };
     if (a.tipo === 'pj') soltarPj(a, pos);
     else if (a.tipo === 'item') soltarItem(a, pos);
@@ -899,7 +948,7 @@
       raiz.innerHTML = `
       <g class="escena-casa${c.noche ? ' casa-noche' : ''}${(c.clima || 0) === 1 ? ' clima-lluvia' : (c.clima || 0) === 2 ? ' clima-nieve' : ''}">
         <g class="zona-juego">
-          <g class="camara"><g id="fondo-casa"></g><g id="items-casa"></g></g>
+          <g class="camara"><g id="fondo-casa"></g><g id="personajes-atras"></g><g id="items-casa"></g></g>
           <rect id="filtro-noche" x="-600" y="-350" width="2800" height="1600" fill="#1B1F4A" opacity="0" pointer-events="none"/>
           <g class="camara"><g id="luces-casa" pointer-events="none"></g><g id="personajes-casa"></g></g>
           <defs>

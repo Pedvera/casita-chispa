@@ -14,7 +14,7 @@
   function cfgActual() { return CC.estado.crew[idxCliente]; }
 
   function charHTML(cfg, extraClase = '') {
-    return A.personaje(cfg, { x: CHAR_X, y: CY, escala: ESC, pose: 'sentado', sombra: false, clase: ('respira ' + extraClase).trim() });
+    return A.personaje(cfg, { x: CHAR_X, y: CY, escala: ESC, pose: 'peluqueria', sombra: false, clase: ('respira ' + extraClase).trim() });
   }
 
   function chipsHTML() {
