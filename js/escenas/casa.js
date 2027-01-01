@@ -200,14 +200,16 @@
     let pose = 'sentado', esc = (u.esc || 0.8) * raiz, flipU = 1, capa = u.capa || 'frente';
     if (u.tipo === 'acostar') { pose = 'acostado'; esc = (u.esc || 0.7) * raiz; flipU = (u.flip ? -1 : 1) * fl; }
     else if (u.tipo === 'apoyar') { pose = 'apoyado'; esc = (u.esc || 0.8) * raiz; capa = 'atras'; }
-    return { x: it.x + dx * ei * fl, y: it.y + (u.dy || 0) * ei, esc, pose, sombra: false, sentado: true, capa, balanceo: u.balanceo || null, flipU };
+    return { x: it.x + dx * ei * fl, y: it.y + (u.dy || 0) * ei, esc, pose, sombra: false, sentado: true, capa, balanceo: u.balanceo || null, flipU, usoUid: it.uid };
   }
   function pintarPersonajes() {
     const cont = raizRef && raizRef.querySelector('#personajes-casa');
     const contAtras = raizRef && raizRef.querySelector('#personajes-atras');
+    const contFrente = raizRef && raizRef.querySelector('#frente-casa');
     if (!cont) return;
     posRuntime = {};
     if (contAtras) contAtras.innerHTML = '';
+    if (contFrente) contFrente.innerHTML = '';
     if (modo === 'diseno') { cont.innerHTML = ''; return; }
     const p = piso(), porU = {};
     p.items.forEach(it => { porU[it.uid] = it; });
@@ -239,6 +241,19 @@
     };
     cont.innerHTML = lista.filter(o => o.pos.capa !== 'atras').map(htmlDe).join('');
     if (contAtras) contAtras.innerHTML = lista.filter(o => o.pos.capa === 'atras').map(htmlDe).join('');
+    // Frente de los asientos (silla, pupitre, sillas, banca, banqueta, puff): se dibuja ENCIMA del personaje sentado
+    // para que quede "dentro" del asiento (el respaldo y las patas detrás, el frente del asiento delante).
+    if (contFrente) {
+      const vistos = {};
+      contFrente.innerHTML = lista.filter(o => {
+        const pos = o.pos, it = pos.sentado && pos.usoUid ? porU[pos.usoUid] : null, def = it && ITEMS[it.t];
+        if (!def || !def.frente || vistos[it.uid]) return false;
+        vistos[it.uid] = true; return true;
+      }).map(o => {
+        const it = porU[o.pos.usoUid], def = ITEMS[it.t], ei = it.esc || 1, fl = it.flip < 0 ? -1 : 1;
+        return `<g class="item-frente item-${it.t}" transform="translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) scale(${(ei * fl).toFixed(3)} ${ei.toFixed(3)})">${def.frente(it)}</g>`;
+      }).join('');
+    }
   }
   function wrapperDe(idx) { return raizRef && raizRef.querySelector(`.pj-casa[data-pj="${idx}"]`); }
 
@@ -968,7 +983,7 @@
         <g class="zona-juego">
           <g class="camara"><g id="fondo-casa"></g><g id="personajes-atras"></g><g id="items-casa"></g></g>
           <rect id="filtro-noche" x="-600" y="-350" width="2800" height="1600" fill="#1B1F4A" opacity="0" pointer-events="none"/>
-          <g class="camara"><g id="luces-casa" pointer-events="none"></g><g id="personajes-casa"></g></g>
+          <g class="camara"><g id="luces-casa" pointer-events="none"></g><g id="personajes-casa"></g><g id="frente-casa" pointer-events="none"></g></g>
           <defs>
             <clipPath id="clip-cli-casa"><circle cx="0" cy="0" r="27"/></clipPath>
             <radialGradient id="grad-luz" cx="50%" cy="50%" r="50%">

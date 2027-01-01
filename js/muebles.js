@@ -1372,15 +1372,32 @@
       ${K(-58, -24, 9, '#FF6B57')}${K(58, -24, 9, '#FF6B57')}`,
   };
 
+  // ---------------------------------------------------------------- partes delanteras de los asientos
+  // Cuando un personaje se sienta, estas partes se vuelven a dibujar encima suyo: así queda "dentro" de la silla
+  // (el respaldo y las patas quedan detrás y el frente del asiento lo tapa un poco por delante).
+  const ARTE_FRENTE = {
+    silla: () => `<rect x="-72" y="-120" width="144" height="46" rx="20" fill="#E36C98"/><rect x="-72" y="-128" width="144" height="44" rx="20" fill="#FF8FB8"/><rect x="-54" y="-116" width="108" height="26" rx="13" fill="#FFB6D2"/>`,
+    pupitre: () => `<rect x="-72" y="-118" width="144" height="22" rx="9" fill="#C9965C"/><rect x="-72" y="-126" width="144" height="22" rx="9" fill="#E7B07A"/>
+      <rect x="-58" y="-104" width="116" height="44" rx="10" fill="#B98A55"/><rect x="-52" y="-98" width="104" height="32" rx="8" fill="#D9A76C"/><circle cx="0" cy="-82" r="6" fill="#FFF7E8"/>
+      <rect x="-66" y="-108" width="22" height="14" rx="5" fill="#FF6B57"/><path d="M-64 -112 L-52 -100" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-66" y="-82" width="12" height="84" rx="6" fill="#C9965C"/><rect x="54" y="-82" width="12" height="84" rx="6" fill="#C9965C"/>`,
+    sillasEspera: () => `<rect x="-88" y="-70" width="80" height="22" rx="10" fill="#3694CF"/><rect x="8" y="-70" width="80" height="22" rx="10" fill="#3694CF"/>`,
+    sillasBanco: () => `<rect x="-88" y="-70" width="80" height="22" rx="10" fill="#2E8B7E"/><rect x="8" y="-70" width="80" height="22" rx="10" fill="#2E8B7E"/>`,
+    bancaPlaza: () => `<rect x="-104" y="-64" width="100" height="22" rx="10" fill="#6648BF"/><rect x="4" y="-64" width="100" height="22" rx="10" fill="#6648BF"/>`,
+    banqueta: () => `<ellipse cx="0" cy="-88" rx="44" ry="14" fill="#C8432F"/><ellipse cx="0" cy="-98" rx="44" ry="14" fill="#FF6B57"/><ellipse cx="0" cy="-100" rx="28" ry="7" fill="#FF8B7B" opacity=".8"/>`,
+    puff: () => `<ellipse cx="0" cy="-56" rx="44" ry="22" fill="#FFB6D2"/><path d="M-40 -52 Q0 -72 40 -52" stroke="#FFD3E3" stroke-width="6" fill="none" stroke-linecap="round"/>${A.estrella(-22, -62, 9, '#FFF7E8')}${A.estrella(24, -48, 8, '#FFF7E8')}`,
+  };
+
+
   // ---------------------------------------------------------------- definiciones
-  const D = (id, nombre, pack, ancho, alto, capa, extra = {}) => Object.assign({ id, nombre, pack, ancho, alto, capa, esc: 1, uso: null, accion: null, arte: ARTE[id] || (() => '') }, extra);
+  const D = (id, nombre, pack, ancho, alto, capa, extra = {}) => Object.assign({ id, nombre, pack, ancho, alto, capa, esc: 1, uso: null, accion: null, arte: ARTE[id] || (() => ''), frente: ARTE_FRENTE[id] || null }, extra);
   const LISTA = [
     // muebles
     D('sofa', 'Sillón', 'muebles', 540, 300, 'piso', { uso: { tipo: 'sentar', n: 2, sep: 204, dx: 0, dy: -102 } }),
     D('cama', 'Cama', 'muebles', 400, 292, 'piso', { uso: { tipo: 'acostar', dx: -62, dy: -148, esc: 0.7 } }),
     D('mesaGalletas', 'Mesa de galletas', 'muebles', 230, 150, 'piso', { accion: 'galletas' }),
     D('mesa', 'Mesa ratona', 'muebles', 230, 130, 'piso'),
-    D('silla', 'Silla', 'muebles', 150, 250, 'piso', { uso: { tipo: 'sentar', n: 1, dx: 0, dy: -120 } }),
+    D('silla', 'Silla', 'muebles', 150, 250, 'piso', { uso: { tipo: 'sentar', n: 1, dx: 0, dy: -114, esc: 0.78 } }),
     D('sillon', 'Sillón chico', 'muebles', 220, 230, 'piso', { uso: { tipo: 'sentar', n: 1, dx: 0, dy: -100 } }),
     D('tele', 'Tele con mueble', 'muebles', 340, 530, 'piso', { accion: 'tv' }),
     D('ascensor', 'Ascensor', 'muebles', 280, 482, 'piso', { accion: 'ascensor' }),
@@ -1450,7 +1467,7 @@
     D('pizarron', 'Pizarrón', 'escuela', 390, 244, 'pared'),
     D('cartelera', 'Cartelera', 'escuela', 310, 206, 'pared'),
     D('reloj', 'Reloj', 'escuela', 124, 144, 'pared'),
-    D('pupitre', 'Pupitre', 'escuela', 150, 204, 'piso', { uso: { tipo: 'sentar', dx: 0, dy: -66, esc: 0.7 } }),
+    D('pupitre', 'Pupitre', 'escuela', 150, 204, 'piso', { uso: { tipo: 'sentar', dx: 0, dy: -100, esc: 0.72 } }),
     D('globo', 'Globo terráqueo', 'escuela', 124, 200, 'piso'),
     D('libros', 'Pila de libros', 'escuela', 136, 102, 'piso'),
     D('mochila', 'Mochila', 'escuela', 110, 160, 'piso'),
