@@ -15,12 +15,27 @@
   const X_MIN = 92, X_MAX = 3108, Y_MIN = 700, Y_MAX = 882;
   const escalaDe = y => 0.74 + clamp((y - Y_MIN) / (Y_MAX - Y_MIN), 0, 1) * 0.12;
   const FONDOS = [
+    // 0..4: fondos base (los de siempre; Mi Casa usa estos)
     { nombre: 'Crema', pared: '#FFEFD9', patron: '#FFE2BE', zocalo: '#FFF8EC', borde: '#F2E0C8', piso: '#E8BC8D', tabla: '#D2A071' },
     { nombre: 'Menta', pared: '#DDF3E9', patron: '#CDEBDD', zocalo: '#F7FFFB', borde: '#E3F2EA', piso: '#E7C9A3', tabla: '#CFA87F' },
     { nombre: 'Rosa', pared: '#FFE3EC', patron: '#FFD3E1', zocalo: '#FFF7FA', borde: '#F6E0E8', piso: '#F3DFCB', tabla: '#DDC1A6' },
     { nombre: 'Lila', pared: '#ECE4FA', patron: '#DFD3F5', zocalo: '#FAF7FF', borde: '#EAE1F7', piso: '#E4C7A8', tabla: '#CBA688' },
     { nombre: 'Cielo', pared: '#DFF1FB', patron: '#CDE8F7', zocalo: '#F7FCFF', borde: '#E3F0F8', piso: '#D9E4EA', tabla: '#C0D0DA' },
+    // 5..16: un fondo temático por edificio
+    { nombre: 'Aula', pared: '#EAF6E4', patron: '#DBEFD0', zocalo: '#F9FFF4', borde: '#D6EAC8', piso: '#DDB987', tabla: '#C49B69' },      // 5 escuela
+    { nombre: 'Hospital', pared: '#E6F6FA', patron: '#D2ECF4', zocalo: '#F6FDFF', borde: '#CBE6EF', piso: '#DCE8EC', tabla: '#BFD3DA' },     // 6 hospital
+    { nombre: 'Súper', pared: '#FFF4D9', patron: '#FFE7B3', zocalo: '#FFFBF0', borde: '#F5DFAE', piso: '#EDE3CE', tabla: '#D3C6AC' },        // 7 super
+    { nombre: 'Biblioteca', pared: '#F3E7D3', patron: '#E8D7BC', zocalo: '#FBF3E4', borde: '#E0CEB0', piso: '#BF906F', tabla: '#9C6E51' },// 8 biblioteca
+    { nombre: 'Comisaría', pared: '#E3ECF9', patron: '#CFDDF2', zocalo: '#F4F8FF', borde: '#C7D8EF', piso: '#CFD6DE', tabla: '#B3BCC8' },   // 9 policia
+    { nombre: 'Banco', pared: '#F4EFE2', patron: '#E7DFCB', zocalo: '#FFFDF7', borde: '#DED4BE', piso: '#E3D6BD', tabla: '#C9B995' },       // 10 banco
+    { nombre: 'Estación', pared: '#EEF2F5', patron: '#DCE4EA', zocalo: '#F8FAFC', borde: '#D2DCE4', piso: '#C9CED4', tabla: '#AAB2BB' },   // 11 gasolinera
+    { nombre: 'Mercadito', pared: '#F1F7E4', patron: '#DDEBC6', zocalo: '#FAFDF4', borde: '#D4E4BC', piso: '#EAE0C8', tabla: '#CFC2A4' },  // 12 minimercado
+    { nombre: 'Almacén', pared: '#F6E9D2', patron: '#EAD6B8', zocalo: '#FFF8EE', borde: '#E1CBAA', piso: '#BF9069', tabla: '#9C6F50' },     // 13 almacen
+    { nombre: 'Paseo', pared: '#F6E9F7', patron: '#EAD3EC', zocalo: '#FDF7FD', borde: '#E3CBE6', piso: '#EDE2EE', tabla: '#D5C3D8' },        // 14 centro
+    { nombre: 'Boutique', pared: '#FFF0F5', patron: '#FFDFEA', zocalo: '#FFF9FB', borde: '#F6D6E2', piso: '#EADBCB', tabla: '#D3BEA9' },    // 15 tienda
+    { nombre: 'Comidas', pared: '#FFF1E0', patron: '#FFE0C2', zocalo: '#FFFAF2', borde: '#F6DBBE', piso: '#E8D9C6', tabla: '#CDB99F' },     // 16 comida
   ];
+  const FONDO_TEMA = { escuela: 5, hospital: 6, super: 7, biblioteca: 8, policia: 9, banco: 10, gasolinera: 11, minimercado: 12, almacen: 13, centro: 14, tienda: 15, comida: 16 };
   const MUSICAS = [{ t: 'fiesta', txt: '¡A bailar!' }, { t: 'rock', txt: '¡Rock!' }, { t: 'circo', txt: '¡Circo!' }, { t: 'cajita', txt: 'Musiquita' }];
 
   let raizRef = null, modo = 'jugar', selUid = null, arrastre = null, notasInterval = null, packActual = 'muebles', edificioId = 'casa';
@@ -314,12 +329,15 @@
     });
     if (!patio) {
       s += `<rect x="952" y="664" width="376" height="52" rx="26" fill="#E0CBA7"/><rect x="952" y="658" width="376" height="52" rx="26" fill="#FFF1D9"/>
-        <text x="994" y="691" text-anchor="middle" font-size="19" font-weight="600" fill="#9A7B55">FONDO</text>`;
-      FONDOS.forEach((F, i) => {
-        const act = p.fondo === i, x = 1058 + i * 52;
+        <text x="982" y="691" text-anchor="middle" font-size="19" font-weight="600" fill="#9A7B55">FONDO</text>`;
+      // En cada edificio se ofrece primero su fondo temático y además los 5 fondos base (Mi Casa: solo los 5 base).
+      const tema = FONDO_TEMA[edificioId];
+      const opcionesFondo = tema !== undefined ? [tema].concat(FONDOS.map((_, i) => i).filter(i => i < 5)) : [0, 1, 2, 3, 4];
+      opcionesFondo.forEach((i, k) => {
+        const F = FONDOS[i], act = p.fondo === i, x = 1036 + k * 48;
         s += `<g class="opcion ${act ? 'sel' : ''}" data-accion="fondo" data-val="${i}" role="button" tabindex="0" aria-label="Fondo ${F.nombre}" transform="translate(${x} 684)">
-          <g class="btn-cuerpo"><circle cy="3" r="21" fill="#D9C4A3"/><circle r="21" fill="${F.pared}"/><path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="${F.piso}"/>
-            <circle r="21" fill="none" stroke="${act ? '#FFC83D' : '#FFFDF8'}" stroke-width="${act ? 6 : 4}"/></g></g>`;
+          <g class="btn-cuerpo"><circle cy="3" r="20" fill="#D9C4A3"/><circle r="20" fill="${F.pared}"/><path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="${F.piso}"/>
+            <circle r="20" fill="none" stroke="${act ? '#FFC83D' : '#FFFDF8'}" stroke-width="${act ? 6 : 4}"/></g></g>`;
       });
     } else {
       s += `<rect x="952" y="664" width="376" height="52" rx="26" fill="#CFE8D2"/><rect x="952" y="658" width="376" height="52" rx="26" fill="#E9F8E7"/>
@@ -839,7 +857,7 @@
     const c = casa(), ints = interiores();
     if (ints.length >= MAX_PISOS) { S.nada(); Fx.burbuja(1528, 300, '¡Máximo ' + MAX_PISOS + ' pisos!', { fs: 25, dur: 1500 }); return; }
     const ult = ints[ints.length - 1].p;
-    c.pisos.push({ tipo: 'interior', fondo: (ult.fondo + 1) % 5, items: [], personajes: [] });
+    c.pisos.push({ tipo: 'interior', fondo: ult.fondo < 5 ? (ult.fondo + 1) % 5 : 0, items: [], personajes: [] });
     c.piso = c.pisos.length - 1; selUid = null; camX = 0;
     S.yupi(); S.pop(1.2); guardar();
     refrescar(); actualizarRadio();

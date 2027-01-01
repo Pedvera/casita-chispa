@@ -492,7 +492,9 @@
     const RS = ROPAS_CL[rk] || ROPAS_CL.coral;
     const pose = op.pose || 'parado';
     const esVestido = estilo === 'vestido' || estilo === 'princesa';
-    const cabeza = `<g class="cabeza">${cabezaLocal(cfg)}</g>`;
+    // El pelo de atrás va primero: queda DETRÁS de la ropa y del cuerpo (no tapa el torso ni hace flotar la cabeza).
+    const hairAtras = `<g class="pelo-atras">${(HAIR[ESTILOS_PELO[cfg.pelo] || 'bob'] || HAIR.bob).atras((cfg.colorPelo | 0) % PELOS.length)}</g>`;
+    const cabeza = `<g class="cabeza">${cabezaLocal(cfg, { sinAtras: true })}</g>`;
     const cuello = `<rect x="-24" y="-326" width="48" height="44" rx="18" fill="${PIELES[pi].sombra}"/>`;
 
     if (pose === 'sentado') return figuraSentado(cfg, pi, estilo, RS, rk);
@@ -534,7 +536,7 @@
     const P = piernasPara(estilo, pi, RS, rk);
     const tronco = torsoPara(estilo, pi, RS, rk);
     const manos = mano(bI[4], bI[5], pi) + mano(bD[4], bD[5], pi);
-    return `${detras}${armas}
+    return `${hairAtras}${detras}${armas}
       <g class="pierna-izq">${P.izq}</g><g class="pierna-der">${P.der}</g>
       ${tronco}${cuello}${cabeza}${manos}`;
   }
