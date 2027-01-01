@@ -7,7 +7,7 @@ Esta guía describe el estilo de personajes **elegido y ya aplicado en el juego*
 1. **Sin contorno duro**: las formas se separan por color y por sombra suave, no por tinta. Los rasgos de la cara (ojos, boca, cejas) usan trazos redondeados de color cálido oscuro (`#45324E` / `#7A3F52`), nunca negro puro.
 2. **Volumen en 4 tonos**: cada material tiene `luz` → `base` → `sombra` → `brillo`, aplicados con degradados lineales suaves (arriba luz, medio base, abajo sombra). Las pieles usan un degradado vertical y un rubor radial rosado en las mejillas.
 3. **Cabezas grandes y caritas tiernas**: cabeza redondeada con orejas y cuello; ojos grandes con brillo blanco principal + destello chico, cejas suaves del color del pelo (sombra), naricita apenas insinuada y boca dibujada con trazo redondeado. Rubor rosado en las mejillas.
-4. **Pelo con volumen y brillo**: cada peinado se dibuja en dos capas (`pelo-atras` y `pelo-frente`) con degradado vertical, mechones definidos, brillos curvos claros y sombras suaves de mechón.
+4. **Pelo con volumen y brillo**: cada peinado se dibuja en dos capas (`pelo-atras` y `pelo-frente`) con degradado vertical, mechones definidos, brillos curvos claros y sombras suaves de mechón. La capa de atrás (`pelo-atras`) se dibuja **antes del cuerpo y la ropa** (también al sentarse, acostarse o apoyarse) para que el pelo largo quede por detrás del torso y nunca tape la ropa ni haga flotar la cabeza.
 5. **Cuerpo chibi**: torso y extremidades en trazos gruesos con remate redondo (brazos y piernas dibujados como `stroke-linecap: round`), manos redondas con brillo, zapatillas con suela de color y detalle blanco. La ropa tiene luces, sombras, estrellas y corazones.
 6. **Expresiones**: 6 caras (`feliz`, `risa`, `guino`, `sorpresa`, `lengua`, `enamorado`) y poses (`parado`, `saludando`, `cadera`, `bailando`, `sosteniendo`, `sentado`).
 7. **Sombras de contacto**: elipse tinta suave (`#1E1830` al 16 %) debajo de cada personaje de pie (no en poses sobre muebles).
@@ -38,4 +38,4 @@ Cada uno de los **62 looks** de `js/kpop.js` elige piel, peinado, color de pelo,
 ## 5. Cómo verlo
 
 - En el juego: pantalla de inicio, Vestidor, Salón Mágico, Mi Casa, barrio, cuentos y Tienda.
-- Galería de referencia: `piloto/index.html` (pestañas Personajes, Peinados, Ropas, Extras, Caras y poses, K-Pop). El piloto anterior quedó como `piloto/v1-rechazado.html`.
+- Galería de referencia: `piloto/index.html` (pestañas Personajes, Peinados, Ropas, Extras, Caras y poses, K-Pop). Usa directamente `js/arte.js` y `js/kpop.js` del juego, así que siempre muestra el arte real. El piloto anterior quedó como `piloto/v1-rechazado.html`.

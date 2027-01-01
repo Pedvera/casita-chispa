@@ -352,7 +352,7 @@
       <path d="M-36 2 Q-52 -36 -26 -64 Q0 -82 26 -64 Q52 -36 36 2 Z" fill="#E7A85C"/><ellipse cx="0" cy="-32" rx="22" ry="28" fill="#FFE9CF"/>
       <path d="M-14 -6 Q-34 0 -34 8 M14 -6 Q34 0 34 8" stroke="#C98F55" stroke-width="12" stroke-linecap="round" opacity=".7"/>
       <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
-        <path d="M-34 -62 Q-70 -52 -64 -10 Q-50 -14 -40 -34 Z" fill="#B9793F"/><path d="M34 -62 Q70 -52 64 -10 Q50 -14 40 -34 Z" fill="#B9793F"/>
+        <path d="M-26 -119 C-60 -126 -76 -96 -68 -58 C-65 -45 -51 -44 -47 -56 C-42 -78 -40 -100 -30 -110 Z" fill="#B9793F"/><path d="M26 -119 C60 -126 76 -96 68 -58 C65 -45 51 -44 47 -56 C42 -78 40 -100 30 -110 Z" fill="#B9793F"/>
         <ellipse cx="0" cy="-88" rx="44" ry="38" fill="#E7A85C"/>
         <ellipse cx="0" cy="-72" rx="21" ry="16" fill="#FFE9CF"/>
         <circle cx="-17" cy="-94" r="6" fill="#2B2233"/><circle cx="17" cy="-94" r="6" fill="#2B2233"/><circle cx="-19" cy="-96" r="2.2" fill="#fff"/><circle cx="15" cy="-96" r="2.2" fill="#fff"/>
@@ -1262,21 +1262,31 @@
       <rect x="-22" y="-140" width="60" height="26" rx="9" fill="#FFF7E8"/><path d="M-10 -127 h36" stroke="#C9D0DC" stroke-width="5" stroke-linecap="round"/>
       <path d="M54 -140 L86 -140 L82 -106 Q70 -96 58 -106 Z" fill="#FFC83D"/><circle cx="70" cy="-122" r="8" fill="#5AB8F0"/>
       <rect x="-120" y="-16" width="240" height="14" rx="7" fill="#2F5999"/>`,
-    perroPolicia: () => `${sombra(52, 9, 4)}
-      <path class="cola-gato" d="M34 -10 Q78 -4 72 -50" stroke="#C99A63" stroke-width="15" fill="none" stroke-linecap="round"/>
-      <ellipse cx="-34" cy="-8" rx="16" ry="8" fill="#A9784A"/><ellipse cx="34" cy="-8" rx="16" ry="8" fill="#A9784A"/>
-      <path d="M-34 2 Q-50 -34 -24 -62 Q0 -80 24 -62 Q50 -34 34 2 Z" fill="#C99A63"/><ellipse cx="0" cy="-32" rx="21" ry="27" fill="#FFE9CF"/>
+    perroPolicia: () => `${sombra(54, 9, 4)}
+      <path class="cola-gato" d="M32 -14 Q78 -8 70 -54" stroke="#C99A63" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-36" cy="-9" rx="17" ry="9" fill="#B9884F"/><ellipse cx="36" cy="-9" rx="17" ry="9" fill="#B9884F"/>
+      <path d="M-36 2 Q-52 -34 -26 -62 Q0 -80 26 -62 Q52 -34 36 2 Z" fill="#C99A63"/>
+      <ellipse cx="0" cy="-32" rx="22" ry="28" fill="#FFE9CF"/>
+      <ellipse cx="-14" cy="-7" rx="11" ry="8" fill="#E7B77F"/><ellipse cx="14" cy="-7" rx="11" ry="8" fill="#E7B77F"/>
+      <path d="M-17 -4 v4 M-11 -4 v4 M17 -4 v4 M11 -4 v4" stroke="#B9884F" stroke-width="2.6" stroke-linecap="round"/>
       <g class="anim-vaiven-suave" style="transform-origin:50% 100%">
-        <path d="M-36 -60 Q-72 -52 -66 -8 Q-48 -14 -40 -36 Z" fill="#8F6438"/><path d="M36 -60 Q72 -52 66 -8 Q48 -14 40 -36 Z" fill="#8F6438"/>
-        <ellipse cx="0" cy="-86" rx="42" ry="36" fill="#C99A63"/>
-        <path d="M-40 -112 Q0 -138 40 -112 L36 -100 H-36 Z" fill="#3F6FB5"/><rect x="-38" y="-104" width="76" height="14" rx="7" fill="#2F5999"/><circle cx="0" cy="-108" r="6" fill="#FFC83D"/>
-        <ellipse cx="0" cy="-70" rx="21" ry="16" fill="#FFE9CF"/>
-        <circle cx="-16" cy="-92" r="6" fill="#2B2233"/><circle cx="16" cy="-92" r="6" fill="#2B2233"/><circle cx="-18" cy="-94" r="2.2" fill="#fff"/><circle cx="14" cy="-94" r="2.2" fill="#fff"/>
-        <path d="M-7 -80 Q0 -76 7 -80 Q4 -70 0 -70 Q-4 -70 -7 -80 Z" fill="#2B2233"/>
-        <path d="M0 -70 V-64 M0 -64 Q-8 -58 -12 -64 M0 -64 Q8 -58 12 -64" stroke="#7A3B3B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M4 -60 Q12 -42 2 -44 Q-4 -46 2 -54 Z" fill="#FF8FB8"/>
-        <circle cx="-26" cy="-72" r="7" fill="#FF9FBC" opacity=".45"/><circle cx="26" cy="-72" r="7" fill="#FF9FBC" opacity=".45"/>
+        <path d="M-26 -118 C-60 -126 -76 -95 -67 -56 C-64 -43 -50 -42 -46 -54 C-41 -76 -39 -99 -29 -110 Z" fill="#8F6438"/>
+        <path d="M26 -118 C60 -126 76 -95 67 -56 C64 -43 50 -42 46 -54 C41 -76 39 -99 29 -110 Z" fill="#8F6438"/>
+        <path d="M-34 -111 Q-58 -108 -63 -78 M34 -111 Q58 -108 63 -78" stroke="#B9884F" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="0" cy="-86" rx="44" ry="38" fill="#C99A63"/>
+        <path d="M-38 -114 Q0 -142 38 -114 Z" fill="#3F6FB5"/>
+        <path d="M-38 -114 Q0 -142 38 -114 L35 -102 H-35 Z" fill="#3F6FB5"/>
+        <path d="M-20 -118 Q0 -130 20 -118" stroke="#7AA6E8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+        <rect x="-37" y="-104" width="74" height="13" rx="6.5" fill="#2F5999"/>
+        <circle cx="0" cy="-106" r="6.2" fill="#FFC83D"/><circle cx="-2" cy="-108" r="2.2" fill="#FFF1B8"/>
+        <ellipse cx="0" cy="-68" rx="23" ry="17" fill="#FFE9CF"/>
+        <circle cx="-17" cy="-90" r="6.4" fill="#2B2233"/><circle cx="17" cy="-90" r="6.4" fill="#2B2233"/><circle cx="-19" cy="-92" r="2.4" fill="#fff"/><circle cx="15" cy="-92" r="2.4" fill="#fff"/>
+        <path d="M-8 -78 Q0 -74 8 -78 Q5 -67 0 -67 Q-5 -67 -8 -78 Z" fill="#2B2233"/>
+        <path d="M0 -67 V-60 M0 -60 Q-8 -54 -13 -60 M0 -60 Q8 -54 13 -60" stroke="#7A3B3B" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <path d="M4 -56 Q13 -38 2 -40 Q-5 -43 2 -51 Z" fill="#FF8FB8"/>
+        <circle cx="-30" cy="-72" r="7" fill="#FF9FBC" opacity=".45"/><circle cx="30" cy="-72" r="7" fill="#FF9FBC" opacity=".45"/>
       </g>`,
+
     // --- banco ---
     columnas: () => `${sombra(80, 12, 4)}
       <rect x="-70" y="-26" width="140" height="24" rx="10" fill="#E3D0AE"/><rect x="-58" y="-42" width="116" height="18" rx="8" fill="#F3E7CC"/>
