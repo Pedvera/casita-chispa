@@ -42,7 +42,7 @@
     estilo: ['camiseta', 'vestido', 'overol', 'pijama', 'superheroe', 'brujita'],
     extra: ['ninguno', 'corona', 'lazo', 'flor', 'gafas', 'gafasSol', 'orejasGato', 'estrellas', 'unicornio', 'gorroNavidad', 'gorroBruja', 'antifaz'],
     color: ['coral', 'amarillo', 'turquesa', 'azul', 'uva', 'rosa', 'verde', 'naranja'],
-    peloColor: ['negro', 'castano', 'cobrizo', 'rubio', 'rosa', 'turquesa', 'violeta', 'lila'],
+    peloColor: ['negro', 'castano', 'cobrizo', 'rubio', 'rosa', 'turquesa', 'violeta', 'lila', 'azul', 'rojo', 'gris'],
     pelo: ['bob', 'coletas', 'mono', 'rizado', 'corto', 'largo', 'chongos', 'trenzas'],
   };
   const ROPA_IDS_ORIGINALES = [];

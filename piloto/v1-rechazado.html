@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violeta's World · Piloto de nueva dirección de arte</title>
+<style>
+  :root { --tinta:#33243F; --crema:#FFF6E6; --papel:#FFFDF8; --coral:#FF6B5E; --amarillo:#FFC83D; --teal:#2EC4B6; --uva:#8A6BE0; --rosa:#FF8FB8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 700px at 15% -10%, #FFE9B8 0%, transparent 60%), radial-gradient(900px 700px at 110% 10%, #FFD9E6 0%, transparent 55%), #FFF3E0; color:var(--tinta); font-family: "Segoe UI", "Fredoka", system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+  .kicker { display:inline-block; font-weight:800; letter-spacing:.14em; font-size:12px; color:#fff; background:var(--uva); padding:6px 14px; border-radius:999px; }
+  h1 { font-size: clamp(28px, 4vw, 46px); margin: 14px 0 6px; line-height:1.05; color: var(--tinta); }
+  h1 span { color: var(--coral); }
+  .lead { font-size: 18px; line-height:1.5; max-width: 880px; opacity:.85; margin: 0 0 22px; }
+  .card { background: var(--papel); border-radius: 30px; padding: 22px 22px 18px; box-shadow: 0 6px 0 #EBD7BC, 0 18px 40px rgba(60,30,80,.10); margin-bottom: 26px; }
+  .card h2 { margin: 0 0 4px; font-size: 26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--amarillo); display:grid; place-items:center; font-weight: 800; font-size: 18px; box-shadow: 0 3px 0 #DDA11E; }
+  .sub { margin: 0 0 14px; opacity:.8; font-size: 16px; line-height:1.45; }
+  .tabs { display:inline-flex; gap:6px; background:#F4E6D0; padding:6px; border-radius:999px; margin: 6px 0 14px; }
+  .tabs button { border:0; background:transparent; font: inherit; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius:999px; cursor: pointer; color:#7A6455; }
+  .tabs button.on { background: var(--coral); color:#fff; box-shadow: 0 3px 0 #D1493F; }
+  .vista { display:none; }
+  .vista.on { display:block; }
+  .marco { border-radius: 22px; overflow:hidden; box-shadow: inset 0 0 0 4px #F2E2CB; background:#FFF3E0; line-height:0; }
+  .marco svg, .marco img { width: 100%; height: auto; display:block; }
+  .nota { font-size: 14px; opacity:.75; margin: 10px 2px 0; line-height:1.45; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 6px 0 16px; }
+  .chip { font-size: 13px; font-weight: 700; background:#FFF1D9; border-radius:999px; padding: 6px 12px; box-shadow: inset 0 0 0 2px #F1DDBE; }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .caja { background:#FFF1D9; border-radius: 20px; padding: 16px 16px 12px; box-shadow: inset 0 0 0 3px #F3E1C4; }
+  .caja h3 { margin: 0 0 8px; font-size: 18px; }
+  .caja ul { margin: 0; padding-left: 18px; line-height: 1.5; font-size: 15px; }
+  .pal { display:flex; flex-wrap:wrap; gap:10px; margin-top: 4px; }
+  .pal .sw { display:flex; flex-direction: column; align-items:center; gap:4px; font-size:11.5px; font-weight:700; opacity:.95; width: 74px; text-align:center; line-height:1.15; }
+  .pal i { width: 46px; height: 46px; border-radius: 14px; display:block; box-shadow: inset 0 0 0 3px rgba(255,255,255,.55), 0 3px 0 rgba(60,30,80,.18); }
+  .foot { text-align:center; font-size: 14px; opacity:.7; margin-top: 8px; }
+  code { background:#F4E6D0; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">PILOTO · DIRECCIÓN DE ARTE</span>
+  <h1>Violeta's World <span>· nueva piel “Toca-like”</span></h1>
+  <p class="lead">Así se verían los personajes y las salas si llevamos todo el juego a un acabado más profesional: contorno suave, sombras y brillos en 4 tonos, materiales con volumen, salas con perspectiva 3/4, luz de ventana y rincones temáticos. Todo sigue siendo <b>SVG original hecho por código</b>, sin imágenes externas y 100 % sin conexión.</p>
+
+  <!-- ============ 1) PERSONAJES ============ -->
+  <section class="card">
+    <h2><span class="num">1</span> Personajes</h2>
+    <p class="sub">Mismo sistema de piezas combinables del Vestidor (piel, peinado, color, ropa, accesorio, cara y pose), pero con volumen: degradados, rubor suave, ojos con dos brillos, contorno de tinta plum, ropa con pliegues y zapatillas con suela de color. Abajo a la derecha, 4 combinaciones armadas con las mismas piezas.</p>
+    <div class="tabs" data-tabs="pj">
+      <button data-v="despues" class="on">Después (piloto)</button>
+      <button data-v="antes">Antes (juego actual)</button>
+    </div>
+    <div class="vista on" data-vista="pj-despues"><div class="marco" id="pj-despues"></div></div>
+    <div class="vista" data-vista="pj-antes"><div class="marco"><img src="antes-vestidor.png" alt="Personaje actual del juego"></div><p class="nota">Juego actual: colores planos, sin contorno ni sombras de volumen (Vestidor de Etapa 7).</p></div>
+  </section>
+
+  <!-- ============ 2) ESCUELA ============ -->
+  <section class="card">
+    <h2><span class="num">2</span> Sala piloto: la Escuela</h2>
+    <p class="sub">Interior con vista 3/4: pared con zócalo de madera, ventana en arco con cortinas y cielo, pizarrón de verdad, reloj, cartelera con dibujos de los chicos, lámina del abecedario, casilleros, escritorio de la maestra, pupitres, rincón de lectura con alfombra y puf, planta, mochila y pila de libros. Todo ubicado en <b>toda la sala</b> (antes la mitad derecha quedaba vacía) y con sombras de contacto y luz que entra por la ventana.</p>
+    <div class="tabs" data-tabs="esc">
+      <button data-v="despues" class="on">Después (piloto)</button>
+      <button data-v="antes">Antes (juego actual · izquierda)</button>
+      <button data-v="antes2">Antes (juego actual · derecha)</button>
+    </div>
+    <div class="vista on" data-vista="esc-despues"><div class="marco" id="esc-despues"></div></div>
+    <div class="vista" data-vista="esc-antes"><div class="marco"><img src="antes-escuela.png" alt="Escuela actual, vista izquierda"></div><p class="nota">Juego actual: pared de lunares genérica, piso plano y los muebles amontonados en la mitad izquierda.</p></div>
+    <div class="vista" data-vista="esc-antes2"><div class="marco"><img src="antes-escuela-2.png" alt="Escuela actual, vista derecha"></div><p class="nota">Juego actual: al correr la cámara a la derecha, la sala quedaba vacía.</p></div>
+  </section>
+
+  <!-- ============ 3) GUÍA DE ARTE ============ -->
+  <section class="card">
+    <h2><span class="num">3</span> Guía de arte (resumen)</h2>
+    <p class="sub">Las reglas que seguiría todo el juego a partir de ahora. El documento completo está en <code>GUIA_DE_ARTE.md</code>.</p>
+    <div class="grid2">
+      <div class="caja">
+        <h3>Color y materiales</h3>
+        <ul>
+          <li><b>Contorno:</b> tinta plum <code>#33243F</code> (nunca negro puro), 5–6 px, unión redondeada.</li>
+          <li><b>Volumen en 4 tonos:</b> luz → base → sombra → brillo, con degradados suaves.</li>
+          <li><b>Paleta cálida y pastel:</b> coral, amarillo sol, turquesa, uva, cielo, verde hoja, chicle, madera y crema.</li>
+          <li><b>Sombras de contacto</b> debajo de cada objeto (elipse plum al 16 %) y luz de ventana al 10 %.</li>
+        </ul>
+        <div class="pal" id="paleta"></div>
+      </div>
+      <div class="caja">
+        <h3>Personajes</h3>
+        <ul>
+          <li>Cabeza grande (~40 % de la altura), cuerpo compacto, manos y pies redondos.</li>
+          <li>Ojos grandes con iris en degradado y dos brillos; rubor radial; cejas suaves.</li>
+          <li>Pelo con degradado vertical, banda de brillo y mechones; ropa con pliegues y costuras.</li>
+          <li><b>Modular:</b> las mismas piezas (6 pieles, peinados, colores, ropas, extras, caras y poses) se combinan como en el Vestidor.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Salas y edificios</h3>
+        <ul>
+          <li><b>Perspectiva 3/4:</b> pared al fondo + piso en trapecio con tablas que convergen; los muebles muestran tapa y frente.</li>
+          <li><b>Fondo temático por edificio</b> (escuela, hospital, súper, biblioteca, comisaría, banco, gasolinera, minimercado, almacén, centro comercial, tienda, comida).</li>
+          <li>Dos zonas por sala (izquierda y derecha) para que esté todo el ancho ocupado con sentido.</li>
+          <li>Objetos nuevos por edificio: casilleros, escritorio de la maestra, abecedario, recepción, sillón de ruedas, freezer, carteles, etc.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Qué sigue (si aprobás el piloto)</h3>
+        <ul>
+          <li><b>Fase 1:</b> personajes → reemplazar el dibujo de <code>arte.js</code> manteniendo todos los peinados, ropas y extras actuales.</li>
+          <li><b>Fase 2:</b> 12 interiores temáticos + Mi Casa con el nuevo motor de sala 3/4 y fondos por edificio.</li>
+          <li><b>Fase 3:</b> los 141 objetos + nuevos, íconos y tarjetas de la Tienda.</li>
+          <li><b>Fase 4:</b> fachadas del barrio, cuentos y preparar la publicación (itch.io / portal).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Violeta's World · piloto de arte · todo el arte es original y se dibuja con SVG en el dispositivo (sin fotos, sin recursos de Toca Boca).</p>
+</div>
+
+<script src="personajes.js"></script>
+<script src="escuela.js"></script>
+<script>
+(function () {
+  // ---- personajes del piloto ----
+  const cfgs = {
+    lia:   { piel: 0, pelo: 'bob', colorPelo: 4, ropa: 'coral', estilo: 'vestido', extra: 'lazo', cara: 'feliz' },
+    mateo: { piel: 4, pelo: 'corto', colorPelo: 0, ropa: 'turquesa', estilo: 'camiseta', extra: 'ninguno', cara: 'risa' },
+    sofi:  { piel: 1, pelo: 'largo', colorPelo: 3, ropa: 'rosa', estilo: 'vestido', extra: 'flor', cara: 'guino' },
+    teo:   { piel: 2, pelo: 'chongos', colorPelo: 1, ropa: 'uva', estilo: 'chaqueta', extra: 'auriculares', cara: 'feliz' },
+    amiga: { piel: 5, pelo: 'trenzas', colorPelo: 0, ropa: 'fucsia', estilo: 'deportivo', extra: 'vincha', cara: 'risa' },
+    amigo: { piel: 3, pelo: 'coletas', colorPelo: 2, ropa: 'verde', estilo: 'camiseta', extra: 'ninguno', cara: 'guino' },
+  };
+  const F = (cfg, pose) => PILOTO.figura(cfg, { pose: pose || 'parado' });
+  let s = PILOTO.defsGlobales();
+  s += `<svg viewBox="0 0 1600 760" role="img" aria-label="Personajes rediseñados">
+    <defs>
+      <radialGradient id="pjBg" cx=".3" cy=".15" r=".95"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FFE9C4"/></radialGradient>
+      <radialGradient id="pjFoco" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".75" stop-color="#FFE2A6"/><stop offset="1" stop-color="#FFD58A"/></radialGradient>
+    </defs>
+    <rect width="1600" height="760" rx="4" fill="url(#pjBg)"/>
+    <g opacity=".55" fill="none" stroke="#F7DDB0" stroke-width="26">${Array.from({ length: 9 }, (_, i) => `<path d="M800 380 L${800 + Math.cos((i * 22.5 - 90) * Math.PI / 180) * 1300} ${380 + Math.sin((i * 22.5 - 90) * Math.PI / 180) * 1300}"/>`).join('')}</g>
+    <circle cx="470" cy="360" r="272" fill="url(#pjFoco)"/>
+    <circle cx="470" cy="360" r="248" fill="none" stroke="#FFF7E6" stroke-width="10" stroke-dasharray="4 27" stroke-linecap="round"/>
+    ${[['#FFC83D', 150, 150, 26], ['#FF8FB8', 790, 210, 20], ['#2EC4B6', 96, 560, 18], ['#8A6BE0', 820, 560, 16]].map(e => `<path d="M${e[1]} ${e[2] - e[3]} l${e[3] * 0.42} ${e[3] * 0.62} ${e[3] * 0.58} ${e[3] * 0.1} -${e[3] * 0.44} ${e[3] * 0.46} ${e[3] * 0.12} ${e[3] * 0.58} -${e[3] * 0.68} -${e[3] * 0.34} -${e[3] * 0.68} ${e[3] * 0.34} ${e[3] * 0.12} -${e[3] * 0.58} -${e[3] * 0.44} -${e[3] * 0.46} ${e[3] * 0.58} -${e[3] * 0.1} Z" fill="${e[0]}"/>`).join('')}
+    <!-- tarima -->
+    <ellipse cx="470" cy="708" rx="300" ry="34" fill="#D69C14"/><ellipse cx="470" cy="698" rx="300" ry="34" fill="#FFD45C"/><ellipse cx="470" cy="694" rx="240" ry="22" fill="#FFE08A" opacity=".7"/>
+    <g transform="translate(300 700) scale(0.985)">${F(cfgs.lia, 'saludando')}</g>
+    <g transform="translate(640 704) scale(0.985)">${F(cfgs.mateo, 'parado')}</g>
+    <!-- variantes -->
+    <text x="1240" y="84" text-anchor="middle" font-size="26" font-weight="800" fill="#B0672A">Piezas modulares</text>
+    <text x="1240" y="112" text-anchor="middle" font-size="16" font-weight="600" fill="#8A6B62">piel · peinado · color · ropa · extra · cara · pose</text>
+    <ellipse cx="1120" cy="400" rx="90" ry="14" fill="#F3DDB8"/><ellipse cx="1360" cy="400" rx="90" ry="14" fill="#F3DDB8"/>
+    <ellipse cx="1120" cy="700" rx="90" ry="14" fill="#F3DDB8"/><ellipse cx="1360" cy="700" rx="90" ry="14" fill="#F3DDB8"/>
+    <g transform="translate(1120 392) scale(0.40)">${F(cfgs.amigo, 'parado')}</g>
+    <g transform="translate(1360 392) scale(0.40)">${F(cfgs.sofi, 'cadera')}</g>
+    <g transform="translate(1120 690) scale(0.40)">${F(cfgs.teo, 'parado')}</g>
+    <g transform="translate(1360 690) scale(0.40)">${F(cfgs.amiga, 'cadera')}</g>
+    <text x="1240" y="736" text-anchor="middle" font-size="16" font-weight="700" fill="#7A5F52">4 combinaciones con las mismas piezas</text>
+  </svg>`;
+  document.getElementById('pj-despues').innerHTML = s;
+
+  // ---- escuela ----
+  document.getElementById('esc-despues').innerHTML = PILOTO.escuela();
+
+  // ---- pestañas antes / después ----
+  document.querySelectorAll('.tabs').forEach(t => {
+    t.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      t.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      const grupo = t.getAttribute('data-tabs'), v = b.getAttribute('data-v');
+      document.querySelectorAll('[data-vista^="' + grupo + '-"]').forEach(d => d.classList.toggle('on', d.getAttribute('data-vista') === grupo + '-' + v));
+    });
+  });
+
+  // ---- paleta ----
+  const pal = [['Tinta', '#33243F'], ['Coral', '#FF6B5E'], ['Sol', '#FFC83D'], ['Turquesa', '#2EC4B6'], ['Uva', '#8A6BE0'], ['Cielo', '#5AB8F0'], ['Hoja', '#74C365'], ['Chicle', '#FF8FB8'], ['Madera', '#C98F55'], ['Crema', '#FFF6E6']];
+  document.getElementById('paleta').innerHTML = pal.map(p => `<span class="sw"><i style="background:${p[1]}"></i>${p[0]}<br>${p[1]}</span>`).join('');
+})();
+</script>
+</body>
+</html>

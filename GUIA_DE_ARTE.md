@@ -1,91 +1,41 @@
-# Guía de arte — Violeta's World (dirección “Toca-like” profesional)
+# Guía de arte — Violeta's World (personajes chibi "Toca-like" sin contorno)
 
-Esta guía define el acabado al que llevamos todo el juego a partir del piloto (`piloto/index.html`). Todo el arte es **original**, se dibuja con **SVG generado por código** y funciona **100 % sin conexión**. No se usan fotos, sprites ni recursos de Toca Boca (u otros juegos): solo se toma la *filosofía* visual (formas mullidas, color plano enriquecido, muñecos articulados por piezas).
+Esta guía describe el estilo de personajes **elegido y ya aplicado en el juego** (`js/arte.js`). Reemplaza al piloto v1 de contorno grueso (`piloto/v1-rechazado.html`), que se descartó porque en el tamaño real del juego se veía duro y con caras rígidas. Todo el arte es **original**, se dibuja con **SVG generado por código** y funciona **100 % sin conexión**. No se usan fotos, sprites ni recursos de Toca Boca (u otros juegos): solo se toma la *filosofía* visual (formas mullidas, color enriquecido, muñecos articulados por piezas, ojos grandes y expresivos).
 
 ## 1. Principios
 
-1. **Contorno de tinta plum** (`#33243F`, nunca negro puro): 5–6 px en personajes y muebles, unión y remate redondeados. Separa las piezas del fondo y da el aspecto “sticker” limpio.
-2. **Volumen en 4 tonos**: para cada material se definen `luz` → `base` → `sombra` → `brillo`.
-   - `sombra` = base oscurecido ~18 % (con corrimiento cálido/plum, no gris).
-   - `luz` = base aclarado ~22 %.
-   - `brillo` = blanco al 60–85 % para reflejos puntuales.
-   - Degradados lineales suaves (arriba `luz`, medio `base`, abajo `sombra`).
-3. **Sombras de contacto**: elipse plum (`#3B2140`) al 15–17 % debajo de cada objeto y personaje. Da apoyo y profundidad sin sombras duras.
-4. **Luz de ambiente**: un haz cálido suave desde la ventana (10–15 % de opacidad) y una viñeta plum muy leve en los bordes (18 %).
-5. **Formas mullidas**: esquinas generosas, proporciones redondas, nada de ángulos rectos secos; los objetos “crecen” desde su base con peso y apoyo.
+1. **Sin contorno duro**: las formas se separan por color y por sombra suave, no por tinta. Los rasgos de la cara (ojos, boca, cejas) usan trazos redondeados de color cálido oscuro (`#45324E` / `#7A3F52`), nunca negro puro.
+2. **Volumen en 4 tonos**: cada material tiene `luz` → `base` → `sombra` → `brillo`, aplicados con degradados lineales suaves (arriba luz, medio base, abajo sombra). Las pieles usan un degradado vertical y un rubor radial rosado en las mejillas.
+3. **Cabezas grandes y caritas tiernas**: cabeza redondeada con orejas y cuello; ojos grandes con brillo blanco principal + destello chico, cejas suaves del color del pelo (sombra), naricita apenas insinuada y boca dibujada con trazo redondeado. Rubor rosado en las mejillas.
+4. **Pelo con volumen y brillo**: cada peinado se dibuja en dos capas (`pelo-atras` y `pelo-frente`) con degradado vertical, mechones definidos, brillos curvos claros y sombras suaves de mechón.
+5. **Cuerpo chibi**: torso y extremidades en trazos gruesos con remate redondo (brazos y piernas dibujados como `stroke-linecap: round`), manos redondas con brillo, zapatillas con suela de color y detalle blanco. La ropa tiene luces, sombras, estrellas y corazones.
+6. **Expresiones**: 6 caras (`feliz`, `risa`, `guino`, `sorpresa`, `lengua`, `enamorado`) y poses (`parado`, `saludando`, `cadera`, `bailando`, `sosteniendo`, `sentado`).
+7. **Sombras de contacto**: elipse tinta suave (`#1E1830` al 16 %) debajo de cada personaje de pie (no en poses sobre muebles).
 
-## 2. Paleta
+## 2. Paleta de personajes
 
-| Uso | Nombre | Hex |
+| Uso | Cantidad | Detalle |
 |---|---|---|
-| Contorno / texto | Tinta | `#33243F` |
-| Acento principal | Coral | `#FF6B5E` |
-| Acento cálido | Sol | `#FFC83D` |
-| Acento frío | Turquesa | `#2EC4B6` |
-| Acento dulce | Uva | `#8A6BE0` |
-| Cielo | Cielo | `#5AB8F0` |
-| Naturaleza | Hoja | `#74C365` |
-| Rosa | Chicle | `#FF8FB8` |
-| Madera | Madera | `#C98F55` (luz `#E8BC86`, sombra `#A56C3A`) |
-| Fondo | Crema | `#FFF6E6` |
+| Pieles | 6 | de muy clara (`#FFE0C6`) a morena oscura (`#6E4530`), cada una con `base`, `sombra`, `luz` y `rubor` |
+| Colores de pelo | 11 | negro, castaño, cobrizo, rubio, rosa, turquesa, violeta, lila, azul, rojo y gris (cada uno con `base`, `sombra`, `luz`, `brillo`) |
+| Colores de ropa | 12 | coral, amarillo, turquesa, azul, uva, rosa, verde, naranja, fucsia neón, dorado, plateado y negro |
+| Peinados | 10 | bob, coletas, moño, rizado, corto, largo, chongos, trenzas, coleta alta y ondas |
+| Estilos de ropa | 10 | camiseta, vestido, overol, pijama, superhéroe, brujita, deportivo, chaqueta, princesa y astronauta |
+| Accesorios | 15 | ninguno, corona, lazo, flor, gafas, gafas de sol, orejas de gato, estrellas, unicornio, gorro navideño, gorro de bruja, antifaz, auriculares, vincha y corona de flores |
 
-- **Pieles (6)**: `#FFE0C4`, `#F8C79E`, `#ECA877`, `#CB8757`, `#9A633F`, `#6C432E` (con sombra y luz propias).
-- **Pelo (8 colores)**: Negro, Castaño, Cobrizo, Rubio, Rosa, Turquesa, Violeta y Lila, cada uno con `sombra`, `luz` y `brillo`.
-- **Ropa (12 colores)**: los 8 originales + fucsia neón, dorado, plateado y negro.
+## 3. Contrato técnico (`js/arte.js`)
 
-## 3. Personajes
+- Coordenadas locales del personaje: `x` de 0 a 240 (centro en 120), pies en `y = 414`. `personaje(cfg, op)` envuelve la figura con `translate(120 414) scale(0.66)` dentro de `.cuerpo`.
+- Clases CSS que usan las escenas: `.personaje .cuerpo`, `.respira`, `.pop`, `.salta`, `.soplado .pelo-frente/.pelo-atras`, `.lamiendo .cabeza`, `.caminando .pierna-izq/.pierna-der/.brazo-izq/.brazo-der`.
+- Colores de pelo por clave (`clave` en `PELOS`) y de ropa por clave (`clave` en `ROPAS`); los looks de K-Pop (`js/kpop.js`) usan los índices numéricos de siempre.
+- Exportaciones: `personaje`, `mini`, `cabezaSVG`, `peloAtras`, `peloFrente`, `extraSVG`, `caraSVG`, `baseCabeza`, `estrella`, `estrellaPuntos`, `corazon`.
+- Los degradados se crean una sola vez (`instalarDefs()` agrega un `<svg id="av-defs">` con los gradientes `v2Skin*`, `v2Rubor*`, `v2Hair*`, `v2Cl_*`, `v2Shoe`).
 
-- **Proporción**: cabeza ≈ 40 % de la altura total (óvalo 260 × 248), cuerpo compacto, brazos y piernas gruesos con manos y pies redondos.
-- **Ojos**: elipse oscura con iris en degradado radial, pupila y **dos brillos** (uno grande arriba-izquierda, uno chico abajo-derecha); pestaña/arco superior. Caras: feliz, risa, guiño, sorpresa…
-- **Cara**: rubor radial suave, cejas curvas, nariz mínima, boca con contorno de tinta; lengua y brillo en la risa.
-- **Pelo**: silueta trasera + flequillo/capota delantera con degradado vertical, **banda de brillo** y líneas de sombra; estilos: bob, largo, coletas, trenzas, chongos, corto (y los que se sumen).
-- **Ropa**: corpiño, falda con vuelo y pliegues, cintura, mangas abullonadas o mangas cortas/largas con puño; costuras y estrellas como detalles. Zapatillas blancas con **suela del color de la ropa** y brillo.
-- **Accesorios**: lazo, flor, auriculares, vincha, corona… siempre con contorno y brillo.
-- **Poses**: `parado`, `saludando` (brazo levantado), `cadera` (mano en la cadera). Se combinan con las piezas modulares.
-- **Regla de oro**: cualquier combinación de piezas del Vestidor (piel × pelo × color × ropa × extra × cara × pose) debe verse bien sin retoques.
+## 4. K-Pop con identidad
 
-## 4. Salas y edificios
+Cada uno de los **62 looks** de `js/kpop.js` elige piel, peinado, color de pelo, ropa, estilo, accesorio y cara buscando parecerse a la integrante o integrante real: mismo tono de piel, color y forma del pelo, y ropa/color/objeto característico (por ejemplo Rosé rubia con vestido rosa, Lisa con coleta alta dorada, V de negro con gafas de sol, Yeonjun con pelo azul, Giselle con pelo rojo, Jihyo trigueña con vestido dorado y corona, Felix rubio con chaqueta dorada).
 
-- **Vista 3/4**: pared al fondo (0–500 px de alto) + piso en trapecio (borde trasero 1300 px, delantero 1720 px) con tablas que convergen hacia el punto de fuga. Los muebles muestran **tapa y frente** (paralelogramo superior + panel frontal) y crecen con la profundidad.
-- **Proyección**: `wx ∈ [-1, 1]` (izquierda → derecha) y `wz ∈ [0, 1]` (fondo → frente): `x = 800 + wx · (640 + 170·wz)`, `y = 500 + 400·wz`, `escala = 0,80 + 0,30·wz`. Los objetos se dibujan de atrás hacia adelante (`wz` creciente).
-- **Fondo temático por edificio** (ninguno repite lunares genéricos):
-  - Escuela: pared cuaderno crema con estrellas tenues, guardapolvo de madera, piso de tablas cálido.
-  - Hospital: azulejos menta muy claros y piso damero celeste/glaciar.
-  - Súper: franjas crema y piso damero rojo/blanco.
-  - Biblioteca: estantes de libros de colores en la pared y piso de madera oscura.
-  - Comisaría: placas/escudos azul marino sobre celeste y piso damero gris azulado.
-  - Banco: mármol crema con vetas, pilastras doradas y piso damero mármol.
-  - Gasolinera: chapa acanalada gris con banda amarilla de seguridad y piso de hormigón.
-  - Minimercado: toldo rayado y piso de baldosas crema.
-  - Almacén: ladrillo cálido y piso de piedra.
-  - Centro comercial: arcos tipo vitral lila y piso damero pastel.
-  - Tienda de ropa: boutique rosa con franjas y piso de madera clara.
-  - Comida rápida: diner con franjas rojas/crema y piso damero oscuro.
-- **Dos zonas por sala**: la mitad izquierda y la derecha bien ocupadas (nada de media sala vacía), cada una con su foco temático.
-- **Decoración de pared**: pizarrón, reloj, cartelera, láminas, ventanas en arco con cortinas, carteles propios del lugar.
+## 5. Cómo verlo
 
-## 5. Objetos y materiales
-
-- **Madera**: degradado cálido `#F5D3A4 → #C58C55`, contorno tinta, brillos alargados en las tapas.
-- **Metal / plástico**: base + franja de brillo clara + remaches.
-- **Tela / fieltro**: bordes redondeados, costura punteada, pliegues en el tono sombra.
-- **Comida**: siempre con brillo y una sombra de contacto; colores saturados.
-- **Carteles**: fondo de color con texto en tinta o crema y borde de tinta; tipografía redondeada.
-
-## 6. Interfaz
-
-- Botones redondos con **labio** (sombra dura abajo) y contorno claro; píldoras crema; íconos de línea 2,4 px con remates redondeados.
-- Los paneles mantienen la paleta crema/madera; los acentos (coral, sol, turquesa, uva) marcan la acción principal.
-
-## 7. Proceso de trabajo
-
-1. Piezas y medidas en código (`piloto/personajes.js`, `piloto/escuela.js` como referencia).
-2. Para arte más elaborado se puede dibujar en **Inkscape** (instalado en la PC; SVG limpio, gradientes y nodos) y pegar el resultado como SVG optimizado.
-3. Revisar siempre con capturas (Playwright + Edge headless) antes / después y con la grilla de contacto.
-
-## 8. Plan de adopción (por fases)
-
-- **Fase 1 — Personajes:** nuevo dibujo en `js/arte.js` con todas las piezas actuales (10 peinados, 10 estilos, 15 extras, 8 colores de pelo, 6 pieles, 6 caras) y poses; el editor y los looks de K-Pop siguen funcionando igual.
-- **Fase 2 — Interiores:** nuevo fondo temático por edificio (12) y rediseño 3/4 de los 12 interiores por defecto + Mi Casa; migración automática de guardados viejos que no hayan sido personalizados.
-- **Fase 3 — Objetos e interfaz:** renovar los 141 objetos y sumar los temáticos nuevos; tarjetas de la Tienda, íconos y paneles.
-- **Fase 4 — Mundo y cuentos:** fachadas del barrio, ilustraciones de cuentos y publicación (itch.io / portal de juegos).
+- En el juego: pantalla de inicio, Vestidor, Salón Mágico, Mi Casa, barrio, cuentos y Tienda.
+- Galería de referencia: `piloto/index.html` (pestañas Personajes, Peinados, Ropas, Extras, Caras y poses, K-Pop). El piloto anterior quedó como `piloto/v1-rechazado.html`.
