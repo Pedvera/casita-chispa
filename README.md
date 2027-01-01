@@ -167,7 +167,7 @@ La casa es **más ancha que la pantalla**: se recorre arrastrando el fondo, con 
 
 Mantené **Mayúsculas** y apretá **R** dos veces seguidas: vuelven los cuatro personajes originales (la casa armada no se toca).
 
-- **Instalables fijos:** en modo Jugar ya no se mueven los objetos instalados (ventana, estante, guirnaldas, puerta, ascensor, tele, cocina, heladera, columpio, parrilla, mesa con sombrilla, casita de perro, rascador): al tocarlos hacen su acción; sí se pueden mover los personajes, mascotas y muebles sueltos (sillón, sillas, camas, mesas, lámparas, plantas, radio, alfombras, etc.).
+- **En modo Jugar los muebles quedan fijos:** para acomodar, mover, agrandar o cambiar muebles y objetos está **Diseñar**. En **Jugar** los muebles y objetos no se arrastran: al tocarlos hacen su acción (o su brillito); lo único que se puede arrastrar son los **personajes**, las **mascotas** y la **comida** (hamburguesa y refresco, para llevarlos a la boca de un personaje).
 - **Comida y refresco:** el paquete Fiesta suma **hamburguesa** y **refresco**. En modo Jugar, arrastralos hasta la boca de un personaje: come o bebe, hace su sonido y la comida desaparece. Se pueden volver a agregar desde el catálogo.
 
 ---

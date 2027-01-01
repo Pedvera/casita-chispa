@@ -688,13 +688,17 @@
     }
     return limitarItem({ esc }, def, base, capa === 'pared' ? 360 : capa === 'alfombra' ? 770 : 700);
   }
+  // En modo Jugar solo se mueven los personajes, las mascotas y la comida.
+  // Los muebles y objetos quedan fijos (se tocan para usarlos, pero no se arrastran): para acomodarlos está Diseñar.
+  const MASCOTAS_MOVIBLES = ['perrito', 'gatito', 'conejito', 'panda', 'zorro', 'dinoBebe', 'unicornio', 'koala', 'pinguino', 'erizo', 'buho', 'tortuga', 'dragonBebe'];
+  const COMIDAS_MOVIBLES = ['hamburguesa', 'refresco'];
+  const movibleEnJuego = t => MASCOTAS_MOVIBLES.indexOf(t) >= 0 || COMIDAS_MOVIBLES.indexOf(t) >= 0;
   function iniciarItem(e, el) {
     const uid = el.getAttribute('data-uid');
     const it = porUid(uid), def = it && ITEMS[it.t];
     if (!it || !def) return;
     const pos = puntoMundo(e);
-    const instalado = def.capa === 'pared' || ['ascensor', 'puerta', 'tele', 'nevera', 'cocina', 'casitaPerro', 'rascador', 'columpio', 'mesaJardin', 'parrilla', 'estante'].indexOf(it.t) >= 0;
-    if (modo === 'jugar' && instalado) {
+    if (modo === 'jugar' && !movibleEnJuego(it.t)) {
       if (def.accion) accionCasa(def.accion, it);
       else { S.pop(0.95); fx.estrellitas(it.x, it.y - def.alto * (it.esc || 1) * 0.5, 4); }
       return;
@@ -816,7 +820,7 @@
     S.pop(m === 'diseno' ? 1.25 : 0.9); S.tap();
     refrescar();
     if (m === 'diseno') Fx.burbuja(800, 560, 'Tocá un mueble para moverlo · flechas o mouse en los bordes para recorrer', { fs: 25, dur: 2400 });
-    else Fx.burbuja(800, 600, '¡A jugar!', { fs: 30, dur: 1000 });
+    else Fx.burbuja(800, 548, '¡A jugar! Los muebles quedan fijos: mové personajes, mascotas y comida', { fs: 25, dur: 2200 });
   }
   function toggleNoche() {
     casa().noche = !casa().noche;
