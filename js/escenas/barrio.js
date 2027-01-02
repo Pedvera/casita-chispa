@@ -449,78 +449,58 @@
     camX = ((camX % L_MUNDO) + L_MUNDO) % L_MUNDO; arrastreCam = null; aplicarCam();
   }
 
-  // ---------------------------------------------------------------- cielo: noche y clima
-  const ICONO_CLIMA_B = ['sol', 'lluvia', 'nieve'];
-  const NOMBRE_CLIMA_B = ['¡Sol!', '¡Lluvia!', '¡Nieve!'];
-  const SIGUE_CLIMA_B = ['Poner lluvia', 'Poner nieve', 'Poner sol'];
-  function climaBarrioHTML() {
-    let s = '<g class="lluvia">';
-    for (let i = 0; i < 26; i++) {
-      const x = (i * 67 + 24) % 1780, dl = -(((i * 37) % 100) / 100 * 1.2), dur = 0.7 + ((i * 29) % 40) / 100;
-      s += `<g class="gota" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><line x1="${x}" y1="-60" x2="${x - 16}" y2="-16" stroke="#E3F2FF" stroke-width="5" stroke-linecap="round" opacity=".8"/><line x1="${x + 34}" y1="-160" x2="${x + 18}" y2="-116" stroke="#E3F2FF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>`;
-    }
-    s += '</g><g class="nieve">';
-    for (let i = 0; i < 36; i++) {
-      const x = (i * 73 + 40) % 1740, dl = -(((i * 41) % 100) / 100 * 4), dur = 3.2 + ((i * 17) % 30) / 10, r = 4 + (i % 4) * 2;
-      s += `<g class="copo" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><circle cx="${x}" cy="-30" r="${r}" fill="#FFFFFF" opacity=".92"/></g>`;
-    }
-    return s + '</g>';
+  // ---------------------------------------------------------------- cielo dinámico: momento del día y clima automáticos
+  // Sin botones: se calcula con la hora local del dispositivo (zona horaria) y cambia solo.
+  let suscCielo = null;
+  function aplicarCieloBarrio(aviso) {
+    const e = CC.Cielo.estado();
+    const esc = raizRef && raizRef.querySelector('.escena-barrio'); if (!esc) return;
+    CC.Cielo.aplicarClases(esc, e, 'barrio-noche');
+    CC.fondo(e.momento.fondo);
+    const pill = raizRef.querySelector('#cielo-barrio'); if (pill) pill.innerHTML = CC.Cielo.pildora(e, 0, 0);
+    if (aviso) Fx.burbuja(800, 470, aviso, { fs: 30, dur: 1700 });
   }
-  function botonesCieloHTML() {
-    const m = CC.estado.mundo || { noche: false, clima: 0 }, cl = m.clima || 0;
-    return CC.botonUI({ x: 1100, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: m.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: m.noche ? 'Cambiar a día' : 'Cambiar a noche' }) +
-      CC.botonUI({ x: 1184, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA_B[cl], accion: 'clima', etiqueta: SIGUE_CLIMA_B[cl] });
-  }
-  function pintarBotonesCielo() { const c = raizRef && raizRef.querySelector('#botones-cielo'); if (c) c.innerHTML = botonesCieloHTML(); }
-  function aplicarCieloBarrio() {
-    const e = raizRef && raizRef.querySelector('.escena-barrio'); if (!e) return;
-    const m = CC.estado.mundo || { noche: false, clima: 0 };
-    e.classList.toggle('barrio-noche', !!m.noche);
-    e.classList.toggle('clima-lluvia', m.clima === 1);
-    e.classList.toggle('clima-nieve', m.clima === 2);
-  }
-  function toggleNocheB() {
-    const m = CC.estado.mundo; m.noche = !m.noche; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo(); CC.fondo(m.noche ? '#24356A' : '#8FD7F2');
-    if (m.noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
-  }
-  function cambiarClimaB() {
-    const m = CC.estado.mundo; m.clima = ((m.clima || 0) + 1) % 3; CC.guardar(); aplicarCieloBarrio(); pintarBotonesCielo();
-    if (m.clima === 1) { S.whoosh(); S.burbujas(); } else if (m.clima === 2) { S.campana(); S.chispa(); } else { S.campana(); S.yupi(); }
-    Fx.burbuja(1050, 520, NOMBRE_CLIMA_B[m.clima], { fs: 32, dur: 1300 });
+  function escucharCielo() {
+    if (suscCielo) { suscCielo(); suscCielo = null; }
+    suscCielo = CC.Cielo.escuchar((e, antes) => aplicarCieloBarrio(CC.Cielo.avisoDe(e, antes)));
   }
 
   // ---------------------------------------------------------------- montaje
   CC.registrar('barrio', {
     montar(raiz, params) {
       raizRef = raiz; camX = 0; bordeCam = 0; arrastreCam = null; entrando = false;
-      const mm = CC.estado.mundo || { noche: false, clima: 0 };
-      CC.fondo(mm.noche ? '#24356A' : '#8FD7F2');
+      CC.fondo(CC.Cielo.estado().momento.fondo);
       const copias = [0, 1, 2].map(() => `<g class="mundo-copia">${CC.BarrioIso ? CC.BarrioIso.html() : mundoHTML()}</g>`).join('');
       raiz.innerHTML = `
-      <g class="escena-barrio${mm.noche ? ' barrio-noche' : ''}${mm.clima === 1 ? ' clima-lluvia' : mm.clima === 2 ? ' clima-nieve' : ''}">
+      <g class="escena-barrio">
         <defs>
-          <linearGradient id="grad-cielo-b" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5FBBEF"/><stop offset=".42" stop-color="#8FD7F2"/><stop offset=".7" stop-color="#C4ECF8"/><stop offset="1" stop-color="#E3F6FB"/>
-          </linearGradient>
+          <linearGradient id="grad-cielo-amanecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E8FD8"/><stop offset=".38" stop-color="#A9B8EA"/><stop offset=".64" stop-color="#FFC4A0"/><stop offset=".86" stop-color="#FFDDB8"/><stop offset="1" stop-color="#FFF1D8"/></linearGradient>
+          <linearGradient id="grad-cielo-manana" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FBBEF"/><stop offset=".42" stop-color="#8FD7F2"/><stop offset=".7" stop-color="#C4ECF8"/><stop offset="1" stop-color="#E3F6FB"/></linearGradient>
+          <linearGradient id="grad-cielo-mediodia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA9F0"/><stop offset=".45" stop-color="#6CC6F5"/><stop offset=".75" stop-color="#B3E6FA"/><stop offset="1" stop-color="#DDF5FC"/></linearGradient>
+          <linearGradient id="grad-cielo-siesta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DB8EA"/><stop offset=".42" stop-color="#A2D2EA"/><stop offset=".72" stop-color="#F6E2B8"/><stop offset="1" stop-color="#FFEBCB"/></linearGradient>
+          <linearGradient id="grad-cielo-tardenoche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34386F"/><stop offset=".34" stop-color="#6A4A88"/><stop offset=".58" stop-color="#C9626E"/><stop offset=".78" stop-color="#FF9F58"/><stop offset="1" stop-color="#FFD08A"/></linearGradient>
+          <linearGradient id="grad-cielo-madrugada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131A3A"/><stop offset=".5" stop-color="#1F2C5C"/><stop offset=".82" stop-color="#2B3D74"/><stop offset="1" stop-color="#3A4F8A"/></linearGradient>
         </defs>
-        <rect x="-600" y="0" width="2800" height="900" fill="url(#grad-cielo-b)"/>
-        <g class="anim-girar-lento" style="transform-origin: 1240px 168px">
-          ${Array.from({ length: 12 }, (_, k) => `<rect x="1234" y="58" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`).join('')}
+        <rect class="cielo-b" x="-600" y="0" width="2800" height="900" fill="url(#grad-cielo-manana)"/>
+        <g id="estrellas-barrio" fill="#FFF3C4">${Array.from({ length: 46 }, (_, k) => `<circle cx="${(k * 173 + 40) % 2500}" cy="${26 + ((k * 97) % 430)}" r="${2 + (k % 3)}"/>`).join('')}</g>
+        <g class="luna-grupo"><circle cx="1240" cy="168" r="104" fill="#FFF3C4" opacity=".16"/><g class="luna-barrio"><circle cx="1240" cy="168" r="62" fill="#FFF3C4"/><circle cx="1212" cy="146" r="13" fill="#F1DFA2"/><circle cx="1272" cy="190" r="17" fill="#F1DFA2"/><circle cx="1264" cy="134" r="8" fill="#F1DFA2"/><circle cx="1222" cy="198" r="9" fill="#F1DFA2"/></g></g>
+        <g class="sol-grupo">
+          <g class="anim-girar-lento" style="transform-origin: 1240px 168px">
+            ${Array.from({ length: 12 }, (_, k) => `<rect x="1234" y="58" width="12" height="30" rx="6" fill="#FFE08A" transform="rotate(${k * 30} 1240 168)"/>`).join('')}
+          </g>
+          <g class="sol-barrio"><circle cx="1240" cy="168" r="78" fill="#FFD65C"/><circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/></g>
         </g>
-        <g class="sol-barrio"><circle cx="1240" cy="168" r="78" fill="#FFD65C"/><circle cx="1240" cy="168" r="58" fill="#FFE08A" opacity=".55"/></g>
         <g class="anim-flotar"><g transform="translate(104 306)">${A.nube(0, 0, 0.56, '#FFFFFF', 0.9)}</g></g>
         <g class="anim-flotar" style="animation-delay:-2.2s"><g transform="translate(610 150)">${A.nube(0, 0, 0.58)}</g></g>
         <g class="anim-flotar" style="animation-delay:-3.4s"><g transform="translate(1062 262)">${A.nube(0, 0, 0.52, '#FFFFFF', 0.85)}</g></g>
+        ${CC.Cielo.nubesHTML()}
         <g id="fondo-lejos">${[0, 1, 2].map(() => `<g class="capa-lejos">${CC.BarrioIso && CC.BarrioIso.skyline ? CC.BarrioIso.skyline() : ''}</g>`).join('')}</g>
         <g id="fondo-medio">${[0, 1, 2].map(() => `<g class="capa-medio">${CC.BarrioIso && CC.BarrioIso.colinas ? CC.BarrioIso.colinas() : ''}</g>`).join('')}</g>
-        <rect id="cielo-noche" x="-600" y="0" width="2800" height="1000" fill="#27356A"/>
-        <g id="estrellas-barrio" fill="#FFF3C4">${Array.from({ length: 34 }, (_, k) => `<circle cx="${(k * 173 + 40) % 1560}" cy="${30 + ((k * 97) % 430)}" r="${2 + (k % 3)}"/>`).join('')}</g>
-        <g class="luna-barrio"><circle cx="1240" cy="168" r="62" fill="#FFF3C4"/><circle cx="1214" cy="152" r="54" fill="#27356A"/><circle cx="1300" cy="210" r="10" fill="#FFE08A"/></g>
         <g id="capa-mundo">${copias}</g>
         <rect class="piso-nieve" x="-600" y="688" width="2800" height="612" fill="#FFFFFF"/>
         <rect class="filtro-lluvia" x="-600" y="-300" width="2800" height="1500" fill="#2B3A55"/>
         <rect id="filtro-noche-b" x="-600" y="-300" width="2800" height="1500" fill="#1B1F4A"/>
-        <g id="clima-barrio">${climaBarrioHTML()}</g>
+        <g id="clima-barrio" pointer-events="none">${CC.Cielo.climaHTML(1760)}</g>
         <g transform="translate(62 34)">
           <rect x="2" y="7" width="376" height="64" rx="32" fill="#D9C4A3"/><rect x="0" y="0" width="376" height="64" rx="32" fill="#FFF7E8"/>
           <text x="188" y="44" text-anchor="middle" font-size="41" font-weight="700" stroke="#FFF7E8" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan fill="#FF6B57">Violeta's</tspan><tspan dx="9" fill="#E0A31C">World</tspan></text>
@@ -539,7 +519,7 @@
         ${CC.htmlGrano(0.5)}
         ${CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Recorrer a la izquierda' })}
         ${CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Recorrer a la derecha' })}
-        <g id="botones-cielo">${botonesCieloHTML()}</g>
+        <g id="cielo-barrio" transform="translate(64 166)" pointer-events="none"></g>
         <g id="cartel-zona" transform="translate(22 824)" pointer-events="none">
           <rect x="0" y="6" width="300" height="62" rx="24" fill="#D9C4A3"/>
           <rect x="0" y="0" width="300" height="62" rx="24" fill="#FFF7E8"/>
@@ -554,6 +534,8 @@
       </g>`;
       aplicarCam();
       dibujarCrew();
+      aplicarCieloBarrio();
+      escucharCielo();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (overlay || entrando) return;
@@ -562,8 +544,6 @@
         if (acc) {
           const a = acc.getAttribute('data-accion');
           if (a === 'cam') moverCam(Number(acc.getAttribute('data-val')) || 1);
-          else if (a === 'noche') toggleNocheB();
-          else if (a === 'clima') cambiarClimaB();
           else if (a === 'mapa') toggleMapa();
           return;
         }
@@ -602,6 +582,7 @@
       S.musica('barrio');
     },
     desmontar() {
+      if (suscCielo) { suscCielo(); suscCielo = null; }
       if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
       if (rafCamViaje) { cancelAnimationFrame(rafCamViaje); rafCamViaje = null; }
       arrastreCam = null; bordeCam = 0; camX = 0; entrando = false;

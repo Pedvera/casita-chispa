@@ -121,9 +121,10 @@
     const estrellas = [[140, 120, 3], [360, 80, 2.4], [640, 150, 2.8], [980, 90, 2.2], [1320, 170, 3], [1660, 110, 2.4], [2040, 140, 2.8], [2380, 80, 2.2], [2720, 130, 3], [3060, 100, 2.4], [250, 240, 2], [880, 250, 2.2], [1500, 260, 2], [2200, 230, 2.2], [2900, 250, 2]];
     for (let x = 20; x < ANCHO; x += 58) pasto += `<rect x="${x}" y="404" width="34" height="86" rx="17" fill="#FFF7E8"/><path d="M${x + 4} 404 L${x + 17} 388 L${x + 30} 404 Z" fill="#FFF7E8"/>`;
     for (let x = 0; x < ANCHO; x += 130) pasto += `<g stroke="#6FCB6A" stroke-width="6" stroke-linecap="round" fill="none"><path d="M${x + 30} 610 l-8 -18 M${x + 30} 610 l4 -22 M${x + 30} 610 l12 -14"/><path d="M${x + 76} 760 l-8 -16 M${x + 76} 760 l4 -20 M${x + 76} 760 l11 -13"/></g>`;
-    return `<rect width="${ANCHO}" height="560" fill="#8FD7F2"/>
+    return `<rect class="patio-cielo" width="${ANCHO}" height="560" fill="#8FD7F2"/>
       <g class="patio-dia"><circle cx="1480" cy="150" r="80" fill="#FFE08A" opacity=".45"/><circle cx="1480" cy="150" r="52" fill="#FFD65C"/>${nubes}</g>
-      <g class="patio-noche"><rect width="${ANCHO}" height="520" fill="#27356A"/>${estrellas.map(e => `<circle cx="${e[0]}" cy="${e[1]}" r="${e[2]}" fill="#FFF3C4"/>`).join('')}<circle cx="1480" cy="150" r="52" fill="#FFF3C4"/><circle cx="1458" cy="136" r="46" fill="#27356A"/></g>
+      <g class="patio-noche"><rect width="${ANCHO}" height="520" fill="#27356A"/>${estrellas.map(e => `<circle cx="${e[0]}" cy="${e[1]}" r="${e[2]}" fill="#FFF3C4"/>`).join('')}<circle cx="1480" cy="150" r="86" fill="#FFF3C4" opacity=".16"/><circle cx="1480" cy="150" r="52" fill="#FFF3C4"/><circle cx="1462" cy="134" r="11" fill="#F1DFA2"/><circle cx="1498" cy="166" r="13" fill="#F1DFA2"/><circle cx="1494" cy="122" r="6" fill="#F1DFA2"/></g>
+      ${CC.Cielo.nubesHTML()}
       <path d="M0 400 Q300 330 640 392 T1340 380 T2040 388 T2700 376 T${ANCHO} 386 L${ANCHO} 500 L0 500 Z" fill="#A8E39A"/>
       <path d="M0 436 Q380 390 760 428 T1540 424 T2340 430 T${ANCHO} 420 L${ANCHO} 520 L0 520 Z" fill="#8CD47F"/>
       <g>${pasto}</g>
@@ -131,7 +132,8 @@
       <rect x="0" y="500" width="${ANCHO}" height="400" fill="#8CD47F"/>
       <path d="M0 520 Q300 500 640 524 T1360 518 T2080 526 T2760 516 T${ANCHO} 522 L${ANCHO} 548 L0 548 Z" fill="#7ACC6E" opacity=".6"/>
       ${pasto.replace(/610|760/g, m => String(Number(m) + 40))}
-      <g>${flores}</g>`;
+      <g>${flores}</g>
+      <rect class="manto-nieve" x="0" y="522" width="${ANCHO}" height="400" fill="#FFFFFF"/>`;
   }
 
   // ---------------------------------------------------------------- límites y orden
@@ -296,8 +298,8 @@
     // flechas de cámara
     s += CC.botonUI({ x: 592, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: A.iconoSVG('flecha', -15, -15, 30, C.tinta), accion: 'cam', datos: 'data-val="-1"', etiqueta: 'Mirar hacia la izquierda' });
     s += CC.botonUI({ x: 1030, y: 74, r: 30, fill: '#FFF7E8', labio: '#D9C4A3', contenido: `<g transform="rotate(180)">${A.iconoSVG('flecha', -15, -15, 30, C.tinta)}</g>`, accion: 'cam', datos: 'data-val="1"', etiqueta: 'Mirar hacia la derecha' });
-    s += CC.botonUI({ x: 1100, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: c.noche ? 'sol' : 'luna', accion: 'noche', etiqueta: c.noche ? 'Cambiar a día' : 'Cambiar a noche' });
-    s += CC.botonUI({ x: 1184, y: 74, r: 34, fill: '#FFF7E8', labio: '#D9C4A3', icono: ICONO_CLIMA[c.clima || 0], accion: 'clima', etiqueta: SIGUE_CLIMA[c.clima || 0] });
+    // Píldora informativa (no clickeable): momento del día y clima actuales, calculados solos
+    s += `<g id="cielo-casa" transform="translate(1064 44)" pointer-events="none">${CC.Cielo.pildora(CC.Cielo.estado(), 0, 0, { compacta: true })}</g>`;
     // pisos interiores (de abajo hacia arriba)
     ints.forEach((o, k) => {
       const y = 586 - k * 58, act = o.i === c.piso;
@@ -396,38 +398,24 @@
       ${CC.botonUI({ x: 882, y, r, fill: '#FFC83D', labio: '#D69C14', icono: 'menos', colorIcono: C.tinta, accion: 'menos', etiqueta: 'Hacer más chico' })}
       ${CC.botonUI({ x: 964, y, r, fill: '#FF6B57', labio: '#C8432F', icono: 'basura', colorIcono: '#FFFDF8', accion: 'borrar', etiqueta: 'Borrar mueble' })}`;
   }
-  const ICONO_CLIMA = ['sol', 'lluvia', 'nieve'];
-  const NOMBRE_CLIMA = ['¡Sol!', '¡Lluvia!', '¡Nieve!'];
-  const SIGUE_CLIMA = ['Poner lluvia', 'Poner nieve', 'Poner sol'];
+  // Cielo dinámico: momento del día y clima automáticos según la hora local (sin botones)
+  let suscCielo = null;
   function aplicarClima() {
     const e = escenaEl(); if (!e) return;
-    const cl = casa().clima || 0;
-    e.classList.toggle('clima-lluvia', cl === 1);
-    e.classList.toggle('clima-nieve', cl === 2);
-    e.classList.toggle('en-patio', esPatio(piso()));
-    const p = piso(), noche = !!casa().noche;
-    if (esPatio(p)) CC.fondo(noche ? '#27356A' : '#8FD7F2');
-    else { const F = FONDOS[p.fondo] || FONDOS[0]; CC.fondo(noche ? A.mezcla(F.pared, '#1B1F4A', 0.34) : F.pared); }
+    const ci = CC.Cielo.estado(), p = piso();
+    CC.Cielo.aplicarClases(e, ci, 'casa-noche');
+    e.classList.toggle('en-patio', esPatio(p));
+    if (esPatio(p)) CC.fondo(ci.momento.patio);
+    else { const F = FONDOS[p.fondo] || FONDOS[0]; CC.fondo(ci.noche ? A.mezcla(F.pared, '#1B1F4A', 0.34 * ci.luz) : F.pared); }
+    const pill = raizRef && raizRef.querySelector('#cielo-casa'); if (pill) pill.innerHTML = CC.Cielo.pildora(ci, 0, 0, { compacta: true });
   }
-  function climaHTML() {
-    let s = '<g class="lluvia">';
-    for (let i = 0; i < 30; i++) {
-      const x = (i * 61 + 20) % 1760, dl = -(((i * 37) % 100) / 100 * 1.2), dur = 0.7 + ((i * 29) % 40) / 100;
-      s += `<g class="gota" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><line x1="${x}" y1="-60" x2="${x - 16}" y2="-16" stroke="#E3F2FF" stroke-width="5" stroke-linecap="round" opacity=".8"/><line x1="${x + 34}" y1="-160" x2="${x + 18}" y2="-116" stroke="#E3F2FF" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>`;
-    }
-    s += '</g><g class="nieve">';
-    for (let i = 0; i < 40; i++) {
-      const x = (i * 73 + 40) % 1740, dl = -(((i * 41) % 100) / 100 * 4), dur = 3.2 + ((i * 17) % 30) / 10, r = 4 + (i % 4) * 2;
-      s += `<g class="copo" style="animation-delay:${dl.toFixed(2)}s;animation-duration:${dur.toFixed(2)}s"><circle cx="${x}" cy="-30" r="${r}" fill="#FFFFFF" opacity=".92"/></g>`;
-    }
-    return s + '</g>';
-  }
-  function cambiarClima() {
-    const c = casa();
-    c.clima = ((c.clima || 0) + 1) % 3;
-    guardar(); aplicarClima(); pintarBarra();
-    if (c.clima === 1) { S.whoosh(); S.burbujas(); } else if (c.clima === 2) { S.campana(); S.chispa(); } else { S.campana(); S.yupi(); }
-    Fx.burbuja(1050, 520, NOMBRE_CLIMA[c.clima], { fs: 32, dur: 1300 });
+  function escucharCielo() {
+    if (suscCielo) { suscCielo(); suscCielo = null; }
+    suscCielo = CC.Cielo.escuchar((e, antes) => {
+      aplicarClima();
+      const av = CC.Cielo.avisoDe(e, antes);
+      if (av && esPatio(piso())) Fx.burbuja(800, 430, av, { fs: 28, dur: 1700 });
+    });
   }
   function refrescar() {
     aplicarClima(); aplicarCamara(); pintarFondo(); pintarItems(); pintarLuces(); pintarPersonajes(); pintarBarra(); pintarPanel(); pintarAccionesSel();
@@ -902,18 +890,10 @@
     if (m === 'diseno') Fx.burbuja(800, 560, 'Tocá un mueble para moverlo · flechas o mouse en los bordes para recorrer', { fs: 25, dur: 2400 });
     else Fx.burbuja(800, 548, '¡A jugar! Los muebles quedan fijos: mové personajes, mascotas y comida', { fs: 25, dur: 2200 });
   }
-  function toggleNoche() {
-    casa().noche = !casa().noche;
-    const e = escenaEl(); if (e) e.classList.toggle('casa-noche', casa().noche);
-    guardar(); aplicarClima(); pintarBarra();
-    if (casa().noche) { S.reloj(); S.bostezo(); } else { S.campana(); S.reloj(); }
-  }
   function accionUI(accion, val) {
     switch (accion) {
       case 'modo': cambiarModo(val === 'diseno' || val === 'jugar' ? val : (modo === 'jugar' ? 'diseno' : 'jugar')); break;
       case 'cam': moverCamara(Number(val) || 1); break;
-      case 'noche': toggleNoche(); break;
-      case 'clima': cambiarClima(); break;
       case 'piso': cambiarPiso(Number(val)); break;
       case 'addPiso': agregarPiso(); break;
       case 'borrarPiso': borrarPiso(); break;
@@ -979,7 +959,7 @@
       const c = casa();
 
       raiz.innerHTML = `
-      <g class="escena-casa${c.noche ? ' casa-noche' : ''}${(c.clima || 0) === 1 ? ' clima-lluvia' : (c.clima || 0) === 2 ? ' clima-nieve' : ''}">
+      <g class="escena-casa">
         <g class="zona-juego">
           <g class="camara"><g id="fondo-casa"></g><g id="personajes-atras"></g><g id="items-casa"></g></g>
           <rect id="filtro-noche" x="-600" y="-350" width="2800" height="1600" fill="#1B1F4A" opacity="0" pointer-events="none"/>
@@ -994,7 +974,7 @@
             </radialGradient>
           </defs>
         </g>
-        <g id="clima-casa" pointer-events="none">${climaHTML()}</g>
+        <g id="clima-casa" pointer-events="none">${CC.Cielo.climaHTML(1760)}</g>
         <g id="barra-casa"></g>
         <g id="acciones-sel"></g>
         <g id="panel-casa"></g>
@@ -1002,7 +982,7 @@
         ${CC.htmlControles({ volver: true })}
       </g>`;
 
-      refrescar(); actualizarRadio();
+      refrescar(); actualizarRadio(); escucharCielo();
 
       CC.util.escuchar(raiz, 'pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
@@ -1034,6 +1014,7 @@
       });
     },
     desmontar() {
+      if (suscCielo) { suscCielo(); suscCielo = null; }
       if (notasInterval) { clearInterval(notasInterval); notasInterval = null; }
       if (rafCam) { cancelAnimationFrame(rafCam); rafCam = null; }
       arrastre = null; selUid = null; modo = 'jugar'; raizRef = null; posRuntime = {}; bordeCam = 0; camX = 0; ultimoPuntero = null; edificioId = 'casa';
